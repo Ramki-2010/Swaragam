@@ -294,3 +294,198 @@ Phase 1-D is explicitly barred from doing so.
 
 That investigation is the natural successor and has **not** been designed.
 Sequencing is a decision for the researcher, not an inference from this plan.
+
+> **Update 2026-11-19:** the successor is now designed as Phase 1-E, below,
+> **not executed and not authorised**.
+
+---
+
+## Phase 1-E — pre-registration (DESIGNED, **NOT EXECUTED, NOT AUTHORISED**)
+
+**Question.** Why does the **PCD channel** put Saveri or Thodi above Bhairavi on
+the six clips Bhairavi gets wrong? This is the gap left open by Phase 1-A
+(overlap eliminated), 1-C (PCD selects all six winners) and 1-D (barred from
+explaining them).
+
+**Status.** Designed 2026-11-19 at the researcher's request. Designing a phase
+does not authorise running it (CLAUDE.md §17a). The script does not exist yet; it
+is written and committed **before** the run, as in Phase 1-D. ADR-005 blocks any
+production change regardless of outcome: **diagnostic only.**
+
+### Starting evidence (read from `run_20261119_182322_phase1d/per_clip_by_condition.csv`, condition C0)
+
+*Observed fact.* The six wrong clips under the canonical C1 run are
+`Bhairavi_clean_3`, `Bhairavi_clean_5`, `Nee Sari evvaramma`,
+`Rithvik Raja - Chintayama Kanda`, `Sanjay Subrahmanyan - Sri Raghuvara Sugunaal`,
+`Vignesh Ishwar - Amba Kamakshi`. On the PCD score alone (C0 score = 0.8 x
+weighted PCD similarity) Bhairavi is **rank 2 in five of the six** and rank 5 in
+`clean_5`; the gap to the winner is 0.0009-0.0030 in score units. Winners: Saveri
+4 (`clean_3`, `clean_5`, `Chintayama`, `Amba Kamakshi`), Thodi 2 (`Nee Sari`,
+`Sri Raghuvara`). *Not established:* why.
+
+### Relation to the earlier record (checked 2026-11-19, not silently reconciled)
+
+- **Phase 1-B, mechanisms A and B ("weighted PCD magnitude / similarity: NOT
+  SUPPORTED").** E2 and E5 below partly revisit this, at **per-clip rank** level
+  rather than 1-B's mean similarity and n = 6 correlations. 1-B measured a
+  weighted-PCD L2 ratio Saveri/Bhairavi of **1.12x** (vs 1.76x for dyads), so a
+  weak E2 signal is the prior expectation; this phase does not assume it.
+- **Tension, reported not edited.** 1-B concluded "PCD similarity is not the
+  mechanism" from Bhairavi's *mean* weighted PCD similarity (0.020005 vs Saveri
+  0.019748). Its own per-clip table shows PCD ranks Bhairavi first in only 4 of 11
+  clips, and Phase 1-C then showed PCD selects all six wrong winners. 1-B's
+  sentence therefore holds for the mean and not per clip. The log is append-only;
+  a correction note is a separate decision for the researcher.
+- Phases 1-A (overlap), 1-C (dyad channel) and Corrections C-6/C-7/C-8 were read;
+  none is repeated or contradicted by E1-E5 apart from the point above.
+
+### Hypotheses (distinct; the run selects none)
+
+| ID | Statement | Measurement |
+|---|---|---|
+| `H_TONIC` | The clip's PCD is rotated relative to the model (Sa error) | E1 |
+| `H_PCDSCALE` | PCD dot-product rewards model concentration, as the dyad channel does (1-C) | E2 |
+| `H_WEIGHT` | The IDF x Variance weighting, unique to the PCD channel, is what favours the winner | E5 |
+| `H_MEANMODEL` | Bhairavi is not well described by one mean PCD; single clips would match | E4 |
+| `H_CLIP` | The wrong clips differ in measurable signal quality | E3 (descriptive) |
+| `H_NULL` | None implicated | all |
+
+### Common machinery
+
+Imported, never re-declared (ADR-015): `N_BINS, EPS, PCD_WEIGHT` from
+`recognize_raga_v12`; `load_clips, compute_features, idf_var_weights` from
+`confusion_matrix_audit`; run scaffolding (`BASE_DIR, RESULTS_ROOT, _versions,
+_git_commit`) from the Phase 1-D script. Exhaustive LOO over the canonical 70
+clips; per fold, models and IDF x Variance weights are rebuilt from the other 69
+clips (as in `run_loo_cm` of `confusion_matrix_audit.py`). numpy only
+(`scipy.stats` is blocked on this machine). Deterministic, no seed. Output to a new
+timestamped `run_<ts>_phase1e/` (never overwritten).
+
+### Measurements
+
+**E1 — tonic-shift scan (`H_TONIC`).** A tonic error rotates the *whole* clip, so
+the test is applied to the clip against **all seven** models at the same shift.
+For each held-out clip, roll its raw PCD by every integer shift s in -36..+35
+bins (1 bin = 1200/72 cents; s = 0 is the unshifted clip), apply the fold weights
+and score against each raga model exactly as production does.
+- *Calibration, computed and logged first, before any wrong clip's E1 values:*
+  for each of the 25 clips correct under C1, s* = the shift that maximises the
+  similarity to its **true** raga (ties to the smaller |s|); `R_null` = max
+  circular |s*| over those 25. All 25 values are logged. **Degenerate case:** if
+  `R_null` = 36 (the maximum possible) the flag below cannot be satisfied and E1 is
+  reported **"not testable"**, not "not implicated".
+- *Implicated, per wrong clip:* there is a shift s with circular |s| > `R_null`
+  at which Bhairavi has the highest similarity of the seven ragas.
+- *Also recorded, never flagged:* whether Bhairavi ranks first at some shift with
+  0 < |s| <= `R_null` (ordinary jitter range).
+- *Permissivity control:* the same rule applied, for the true raga, to every
+  non-correct clip that is **not Bhairavi** (the 8 non-Bhairavi wrongs and the 27
+  non-Bhairavi UNKNOWNs). E1 is reported **specific** only if the Bhairavi-wrong
+  implicated fraction is strictly greater than the control fraction; otherwise
+  **non-specific** (a 72-shift scan can raise any score).
+- *E1b, descriptive calibration, no flag:* `datasets/carnatic_varnam_1.0/
+  Notations_Annotations/annotations/tonics.yaml` lists one tonic (Hz) for each of
+  six performers. For the 18 feature files whose filenames name one of those
+  performers (**provenance by filename, an inference**; no Bhairavi clip is among
+  them), report the circular octave-folded difference in cents between `sa_hz` and
+  that tonic. The yaml gives one value per performer, so a disagreement is **not**
+  evidence of extractor error: the performer may have used another tonic.
+
+**E2 — scale-free PCD rank (`H_PCDSCALE`).** Per fold, replace the weighted dot
+product with the weighted cosine (clip and model vectors as produced by the
+production weighting, divided by their L2 norms). Only the **rank** is read, so no
+scale matching is needed. Record the true raga's cosine rank, whether the cosine
+top differs from the dot top, and per-raga mean model L2 norm.
+- *Implicated, per wrong clip:* Bhairavi is cosine rank 1.
+- *Base rate:* over all 70 clips, how often the cosine top differs from the dot top
+  and how often that change lands on the true raga.
+
+**E3 — clip covariates (`H_CLIP`, descriptive only).** For the 11 Bhairavi clips:
+gated-frame count (`len(cents_gated)`), `gating_ratio`, `sa_hz`. Six wrong vs five
+others, rank-biserial effect size only. No p-value, no threshold, no flag; n = 6
+vs 5.
+
+**E4 — nearest clip vs mean model (`H_MEANMODEL`).** Per fold, weighted-normalise
+every training clip's PCD with the fold weights and compute its **cosine**
+similarity to the held-out clip (so that E4 does not inherit the concentration
+effect E2 tests); report the dot-product 1-NN beside it as description only. Read
+the 1-NN raga.
+- *Implicated, per wrong clip:* the cosine 1-NN raga is Bhairavi.
+- *Base rate:* 1-NN correct / wrong over all 70 clips beside the centroid
+  baseline. A nearest neighbour is a maximum over each class's clips, which favours
+  larger classes (Kalyani 14 vs Saveri 8); recorded as a confound.
+- *Leakage caveat, applied in advance:* `Bhairavi_clean_1..6` have no recoverable
+  source identity (PROJECT_STATUS composition-identity audit), so a neighbouring
+  clip may come from the same recording. An E4 flag on `clean_3` or `clean_5` is
+  recorded but labelled **leakage-possible**.
+
+**E5 — unweighted PCD rank (`H_WEIGHT`).** Rank the true raga using the plain mean
+PCD models with **no** IDF x Variance weighting, by dot product and by cosine.
+- *Implicated, per wrong clip:* Bhairavi is rank 1 under the unweighted **cosine**
+  (the unweighted dot product is reported beside it).
+- *Base rate:* over all 70 clips, the number whose top raga changes relative to the
+  weighted dot top, and how many of those land on the true raga.
+
+### Reporting rules (fixed now, so nothing is defined after the result)
+
+- Per wrong clip: one row of E1, E2, E4, E5 flags plus E3 covariates. Summaries are
+  counts k out of 6, **reported twice for E4: k_all, and k excluding the two
+  leakage-possible clips (out of 4)**. Terms: **k = 0** "not implicated";
+  **0 < k < n** "partial"; **k = n** "consistent with being the sole mechanism".
+  These describe a count; no hypothesis is accepted or rejected on k.
+- `H_NULL` (k = 0 on E1, E2, E4, E5) is a valid result and is reported as such. It
+  would leave `H_DATA` and `H_SHARED-intrinsic` untested, not confirmed.
+- **Abstention is not improvement** (researcher decision 2026-11-19): E1, E2, E4
+  and E5 read ranks and per-clip similarities, so no wrong-to-UNKNOWN conversion
+  enters any flag. Correct, wrong and UNKNOWN are never pooled.
+- No significance test is run (n = 6, several measurements). Effect sizes only
+  where stated (E3). No threshold is introduced anywhere except `R_null`, whose
+  formula is fixed above.
+
+### Stop conditions
+
+1. C1 does not reproduce 25 correct / 14 wrong / 31 unknown, or the wrong set is
+   not exactly the six clips named above.
+2. 0.8 x weighted-PCD similarity does not reproduce the Phase 1-D C0 score for
+   every raga on every clip (absolute difference <= 1e-9, a floating-point
+   tolerance), or shift s = 0 does not reproduce the unshifted similarity exactly.
+3. Dirty git tree at start, or the feature-cache fingerprint (file count and
+   hashes) differs before vs after.
+4. `R_null` is not logged before the wrong clips' E1 values are computed.
+5. Any non-finite similarity or zero-norm vector in E2, E4 or E5.
+6. Nothing modified (production code, features, datasets, thresholds, weights).
+7. On completion: report and stop. No successor phase is proposed as authorised.
+
+### Confounds (stated, not solved)
+
+- Clip identity: 6 of 11 Bhairavi clips have no recoverable source; E4 leakage
+  caveat. n = 11, so one clip moves a rate by 9 points.
+- E1 uses 72 shifts: a best-shift score is a maximum over many, hence the
+  permissivity control. A shift that helps a clip is not shown to be a tonic
+  *error*. Independent tonic evidence is limited to what was checked: Saraga
+  `.ctonic.txt` files are described as automatically extracted, and `tonics.yaml`
+  gives six per-performer values, none for a Bhairavi clip. A tonic cross-check
+  for Bhairavi clips is therefore **excluded**.
+- E2, E4 and E5 hold the 69-clip fold weights fixed (E5 removes them), so none of
+  them speaks to the weighting's *construction*, only to its presence.
+- A flag shows that a hypothesis *could* account for a clip, not that it does.
+
+### Required artifacts and reproducibility
+
+`per_clip_pcd_diagnostic.csv`, `e1_shift_scan.csv`, `phase1e_measurements.json`,
+`run_metadata.json` (git commit, script sha256, Python and numpy versions,
+feature-cache fingerprint), preserved per CLAUDE.md §11. Script:
+`scripts/sandbox_q003_phase1e_pcd_winner.py` (to be written and committed before
+execution).
+
+### Exact execution command (after approval and after the script is committed)
+
+```
+D:\Swaragam\my_virtual_env_swarag\Scripts\python.exe scripts\sandbox_q003_phase1e_pcd_winner.py
+```
+
+### Open decisions for the researcher
+
+1. Authorise writing the script, committing it, and executing Phase 1-E.
+2. Whether to append a correction note to Phase 1-B for the mean-vs-per-clip
+   tension above.
