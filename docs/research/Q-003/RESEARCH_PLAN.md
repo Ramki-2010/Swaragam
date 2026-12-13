@@ -499,6 +499,11 @@ D:\Swaragam\my_virtual_env_swarag\Scripts\python.exe scripts\sandbox_q003_phase1
 
 ## Phase 1-F — pre-registration (DRAFT 2026-12-13, **NOT EXECUTED, NOT AUTHORISED**)
 
+> **Update 2026-12-13: EXECUTED** on the researcher's authorisation (script
+> `2408e88`). The text below is the unchanged pre-registration; results are in
+> `PHASE_LOG.md` ("Phase 1-F"); verdict **Refuted**. "DRAFT / NOT AUTHORISED"
+> describes the state at design time.
+
 **Status.** Draft for the researcher's review. Designing a phase does not
 authorise running it (CLAUDE.md §17a). No script exists. Verdict rules below are
 the drafter's proposal and are the researcher's to change *before* any run.

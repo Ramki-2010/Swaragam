@@ -927,3 +927,71 @@ scale-free PCD score survives fusion with the dyad channel (an end-to-end test o
 the kind Phase 1-D was); whether the Sa extractor disagrees with annotation in a
 way that matters (E1b); and whether to append a Phase 1-B correction note. Each
 needs the researcher's decision.
+
+---
+
+## Phase 1-F — scale-free PCD channel, end to end (EXECUTED 2026-12-13)
+
+Pre-registration `7604e00` (RESEARCH_PLAN.md, "Phase 1-F"); script `2408e88`
+(sha256 `a6f3e6bf...e581a`); researcher authorisation "Approved, write the Phase
+1-F script and run it". Run on a clean tree at `2408e88`, Python 3.14.7, output
+`Q003 Bhairavi Diagnosis results/run_20261213_231204_phase1f/` (gitignored).
+Diagnostic only; ADR-005 blocks production change. **Exploratory:** the cosine
+choice followed Phase 1-E on the same 70 clips (disclosed in the pre-registration).
+
+### Controls (all passed)
+L-056 assertions passed (70 clips, 70 folds, 7 ragas, models non-empty and
+finite); cosine zero-norm count 0; F0 reproduced 25/14/31 and Bhairavi 1/6/4;
+feature cache unchanged (76 files). `kappa` = 0.0308468 (per-fold ratio range
+0.01635 to 0.07826), logged before any outcome.
+
+### Observed facts (correct / wrong / UNKNOWN; argmax top-1; Saveri as top raga)
+| Arm | c/w/u | argmax-correct | Saveri-top |
+|---|---|---|---|
+| F0 dot (control) | 25/14/31 | 40/70 | 16 |
+| F1 cosine, literal thresholds | 40/29/1 | 41/70 | 10 |
+| F2 cosine x kappa (primary) | 25/11/34 | 41/70 | 13 |
+| F3 unweighted cosine (descr.) | 36/33/1 | 36/70 | 6 |
+
+Paired F2 vs F0: gained-correct 5, lost-correct 5 (net 0); wrong->UNKNOWN 5,
+correct->UNKNOWN 5, UNKNOWN->wrong 2, UNKNOWN->correct 5; correct->wrong 0,
+wrong->correct 0. Lost-correct by raga: Abhogi 1, Kalyani 2, Saveri 1, Thodi 1.
+Bhairavi under F2: 3/4/4 (F0 1/6/4). Of the six Bhairavi wrongs under F2:
+three became UNKNOWN (clean_3, Chintayama, Amba Kamakshi), three stayed wrong
+(clean_5, Nee Sari, Sri Raghuvara); none became correct.
+
+### Verdict (rule fixed before the run): **Refuted**
+Net correct +0 (rule: Refuted if <= 0). The wrong condition passed (11 <= 14);
+the per-raga condition (<= 1 lost per raga) also failed (Kalyani lost 2), though
+it was moot once net <= 0.
+
+### Reading (labelled)
+- *Observed.* With thresholds held fixed, scale-matching the cosine leaves
+  correct unchanged and lowers wrongs from 14 to 11 only through abstention
+  (decided accuracy 25/36 = 69.4% vs 25/39 = 64.1%). Per the Phase 1-D decision
+  this is not an improvement in recognition. Argmax top-1 moves 40 -> 41, i.e. the
+  ranking is essentially unchanged end to end.
+- *Observed, F1.* Literal cosine collapses UNKNOWN (31 -> 1): correct 40 but
+  wrong 29 (decided accuracy 40/69 = 58.0%, below baseline). This is the
+  scale/threshold effect the pre-registration predicted; F1 carries no verdict.
+- *Observed, F3.* Unweighted cosine: Bhairavi 9/2/0 but overall 36/33/1 and
+  argmax 36/70 (below F0); Phase 1-E's E5 signal does not survive as a better
+  classifier.
+- *Interpretation (not a diagnosis).* Phase 1-E's channel-level PCD cosine signal
+  (3 to 5 of 6 Bhairavi winners displaced) does not translate into an end-to-end
+  gain once fused with the dyad channel under the frozen thresholds. Saveri's
+  top count falls (16 -> 13 under F2) without raising correct.
+- *Not established.* Whether a different dyad weight or threshold recovers the
+  channel-level gain; that would be a new pre-registered phase, and any such
+  retuning after seeing these results is barred by §19.
+
+### Limits
+n = 70, 11 Bhairavi clips; one clip is 1.4 points. `kappa` is label-free but is
+computed on the same 70 held-out score vectors it is applied to (stated in the
+plan); the per-fold ratio varies about 5x, so a single constant is a coarse
+match. Exploratory (forking path disclosed). Phase 1-D carried caveats unchanged.
+
+### Decision
+**Phase 1-F COMPLETE.** Nothing modified, no production change, **no successor
+phase authorised.** Hubness (BUG-010) is not reopened; that remains the
+researcher's decision.
