@@ -302,6 +302,11 @@ Sequencing is a decision for the researcher, not an inference from this plan.
 
 ## Phase 1-E — pre-registration (DESIGNED, **NOT EXECUTED, NOT AUTHORISED**)
 
+> **Update 2026-12-13: EXECUTED** on the researcher's authorisation (script
+> `096d226`). The text below is the unchanged pre-registration; results are in
+> `PHASE_LOG.md` ("Phase 1-E"). "NOT AUTHORISED" in the heading describes the
+> state at design time.
+
 **Question.** Why does the **PCD channel** put Saveri or Thodi above Bhairavi on
 the six clips Bhairavi gets wrong? This is the gap left open by Phase 1-A
 (overlap eliminated), 1-C (PCD selects all six winners) and 1-D (barred from

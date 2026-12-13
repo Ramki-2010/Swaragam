@@ -812,3 +812,118 @@ The "not forced" paragraph above left the matrix reading to the researcher. On
 - **For future pre-registrations:** define "improves", "flat" and "degrades"
   before the run, with correct and wrong tracked in separate columns.
 - No successor phase is authorised by this entry.
+
+---
+
+## Phase 1-E — PCD winner diagnostic for the six Bhairavi wrongs (EXECUTED 2026-12-13)
+
+**Provenance.** Pre-registration `docs/research/Q-003/RESEARCH_PLAN.md`, commit
+`4582e76`. Script `scripts/sandbox_q003_phase1e_pcd_winner.py`, commit `096d226`,
+sha256 `6a0279803f85dff75c79ea33566ae82ae63c60bc50c6696d52818b4e474c055f`.
+Run on a clean tree at `096d226` (feature cache 76 files, fingerprint unchanged
+after the run), Python 3.14 / numpy only, deterministic, no seed. Artifacts:
+`Q003 Bhairavi Diagnosis results/run_20261213_012254_phase1e/` (gitignored).
+Authorised by the researcher in session, 2026-12-13. Diagnostic only; ADR-005
+blocks any production change.
+
+**Controls (all passed before any interpretation).** C1 reproduces 25 / 14 / 31
+and Bhairavi 1 / 6 / 4; the wrong set is exactly the six clips named in the plan;
+0.8 x weighted-PCD similarity reproduces the Phase 1-D C0 scores (max difference
+4.985e-11 over 70 clips x 7 ragas); shift 0 reproduces the unshifted similarity
+exactly; nothing modified.
+
+### Results (per-clip flags as fixed in the plan; counts are k of 6)
+
+| Measurement | Result | Pre-registered term |
+|---|---|---|
+| E1 tonic-shift scan | 0/6 | "not implicated"; control 4/35 = 0.114, Bhairavi fraction 0.000 not above it, so "non-specific" |
+| E2 weighted-cosine rank | **3/6** (`clean_3`, `Chintayama`, `Amba Kamakshi`: Bhairavi cosine rank 1) | partial |
+| E4 nearest clip (cosine) | 1/6; excluding the two leakage-possible clips 1/4 (`Amba Kamakshi` -> `Bhairavi_clean_4`) | partial |
+| E5 unweighted PCD, cosine | **5/6** (all but `Amba Kamakshi`: Thodi top, Bhairavi rank 2) | partial |
+| E3 covariates | gated frames r = +0.067, gating_ratio r = -0.333, sa_hz r = -0.067 (+ = wrong clips higher; n = 6 vs 5) | descriptive only |
+
+`H_NULL` (k = 0 on E1, E2, E4, E5) is **false**.
+
+**E1 detail.** `R_null` = 35 bins (583 cents), logged before any wrong-clip flag.
+The 25 calibration shifts are widely scattered: `[-25, -18, 2, 2, 3, 3, 3, 3, 3,
+3, 3, 4, 4, 4, 4, 4, 5, 5, 15, 24, 27, 31, 32, 32, 35]`. The plan defined only
+`R_null` = 36 as "not testable"; 35 is not that, so the label above is the
+pre-registered one. *Observed fact, recorded for reading the result:* with
+`R_null` = 35 the flag needs |s| = 36, a single shift, so it was almost
+unsatisfiable; and the true raga ranks first at some shift within range for
+**35/35** control clips and **6/6** Bhairavi wrongs. The 72-shift scan can
+promote any raga. **E1 is therefore not informative either way**; "0/6" is not
+evidence that tonic error is absent.
+
+**E1b (descriptive, no flag).** `sa_hz` against `tonics.yaml` for the 18 varnam
+files whose filename names a listed performer (performer from the filename: an
+inference). No Bhairavi clip is in this set. Octave-folded differences: 4 files
+within 40 cents (-38.0, -17.5, -27.5, -19.9), 5 between 200 and 400 cents (+217.7,
++200.3, +400.6, +352.4, +373.1), **9 between 462 and 500 cents** (+500.3, +487.5,
+-490.3, -492.1, -488.0, -462.4, -464.7, -479.5, -472.0). *Not established:* that
+the extractor is wrong in any file. The yaml holds **one tonic per performer**,
+and a performer may have sung different recordings at different tonics.
+
+### Post-run descriptive counts (NOT pre-registered; read from `per_clip_pcd_diagnostic.csv`)
+
+Recorded because they bear on how to read E2 and E5. They add no flag and no
+threshold.
+
+| PCD-channel top equals the true raga (70 clips) | Count |
+|---|---|
+| weighted dot (production PCD channel) | 36 |
+| weighted cosine | 40 |
+| unweighted cosine | 36 |
+
+Top-raga distribution over the 70 clips under weighted dot: Saveri **17** (it has
+8 clips), Kalyani 16, Thodi 12, Abhogi 11, Shankarabharanam 8, Bhairavi **5**,
+Mohanam 1. Under unweighted cosine: Kalyani 18, Thodi 16, Bhairavi **15**, Saveri
+**6**, Shankarabharanam 8, Abhogi 5, Mohanam 2. Moving from weighted dot to
+unweighted cosine, 12 clips lose a correct top (Kalyani 4, Thodi 3, Abhogi 2,
+Saveri 2, Shankarabharanam 1) and 12 gain one (Bhairavi 5, Kalyani 3, Thodi 2,
+Mohanam 1, Shankarabharanam 1); and Bhairavi becomes the top raga for **6 of the 59
+non-Bhairavi clips** (weighted dot: 1; weighted cosine: 3).
+
+### Reading (labelled)
+
+- *Observed fact.* Replacing the weighted dot product with a scale-free score
+  (E2) moves Bhairavi to first in 3 of the six wrongs, and dropping the IDF x
+  Variance weighting (E5) does so in 5 of 6. In the production PCD channel
+  Saveri is the top raga for 17 of 70 clips although it has 8.
+- *Statistical inference / not made.* No test run. E5's 5/6 is **not specific to
+  Bhairavi's wrongs**: the same change reshuffles correct tops one-for-one (12
+  lost, 12 gained, net 0) and turns Bhairavi into a new attractor for non-Bhairavi
+  clips. E2 is the cleaner of the two: it raises the PCD-channel top-1 count from
+  36 to 40 overall.
+- *Scientific interpretation, tentative.* E2 and E5 are consistent with the PCD
+  dot product carrying a model-dependent bias (a hub effect) that favours Saveri,
+  as the dyad channel did in Phase 1-C. They show a score form **could** account
+  for 3 to 5 of the six wrongs, not that it does, and not that it would survive
+  fusion with the dyad channel and the production margins. **Not established:**
+  any end-to-end accuracy under a scale-free PCD score.
+- *Hypothesis status.* `H_PCDSCALE` and `H_WEIGHT`: partly supported at channel-rank
+  level, specificity unresolved. `H_MEANMODEL` (E4): weakly implicated, 1 clip.
+  `H_TONIC`: **untested in effect** (E1 uninformative). `H_CLIP`: no clear
+  separation at n = 6 vs 5. `H_DATA` / `H_SHARED-intrinsic`: untouched.
+- *Relation to the record.* This partly answers the Phase 1-B question left in the
+  plan ("tension"): per clip, scoring form matters for the PCD channel, which
+  1-B's mean-similarity reading did not show. BUG-010 (hubness, parked 2026-03-12)
+  is **not reopened** here; reopening is a decision for the researcher.
+
+### Limits and carried-forward caveats
+
+- n = 6 wrong clips, n = 11 Bhairavi clips, 70 total. One clip moves a rate by
+  9 points. No significance test is run or claimed.
+- 6 of 11 Bhairavi clips have no recoverable source; E4 leakage caveat stands.
+- The E1b yaml scope is one value per performer; see above.
+- Phase 1-D's carried caveats (Mohanam / kamas clip, 76 vs 75 feature files) are
+  unchanged.
+
+### Decision
+
+**Phase 1-E COMPLETE.** Nothing modified, no production change, **no successor
+phase authorised.** Candidate questions this raises, none designed: whether a
+scale-free PCD score survives fusion with the dyad channel (an end-to-end test of
+the kind Phase 1-D was); whether the Sa extractor disagrees with annotation in a
+way that matters (E1b); and whether to append a Phase 1-B correction note. Each
+needs the researcher's decision.
