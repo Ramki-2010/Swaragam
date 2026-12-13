@@ -105,9 +105,14 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   which scipy modules are affected is **not established**; scripts that need
   `scipy.stats` fail there (`sandbox_q003_dhaivatam_mass.py` implements its own
   Mann-Whitney for this reason). Not checked on the F15.
-- **Not yet verified on 3.14:** aggregation, batch evaluation, the full
-  `run_demucs_batch.py` run. The 64.1% baseline above predates the migration and
-  has not been re-measured on 3.14.
+- **Verified on 3.14.7 (2026-12-13, AR_1309):** `sandbox_loo_v131_canonical.py`
+  reproduced 70 clips, 25 correct / 14 wrong / 31 UNKNOWN (25/39 decided =
+  64.1%); `aggregate_all_v12.py` ran with 75 files seen, 0 skipped, 7 ragas,
+  70 clips (output `pcd_results/aggregation/v1.2/run_20261213_230713`, ignored).
+  Neither run uses an explicit non-empty-input assertion (L-056); the counts
+  above are printed, not asserted.
+- **Not yet verified on 3.14:** batch evaluation, the full `run_demucs_batch.py`
+  run.
 
 ---
 

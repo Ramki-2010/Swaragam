@@ -494,3 +494,87 @@ D:\Swaragam\my_virtual_env_swarag\Scripts\python.exe scripts\sandbox_q003_phase1
 1. Authorise writing the script, committing it, and executing Phase 1-E.
 2. Whether to append a correction note to Phase 1-B for the mean-vs-per-clip
    tension above.
+
+---
+
+## Phase 1-F — pre-registration (DRAFT 2026-12-13, **NOT EXECUTED, NOT AUTHORISED**)
+
+**Status.** Draft for the researcher's review. Designing a phase does not
+authorise running it (CLAUDE.md §17a). No script exists. Verdict rules below are
+the drafter's proposal and are the researcher's to change *before* any run.
+ADR-005 blocks production promotion regardless of outcome: **diagnostic only.**
+
+**Question.** Does replacing the PCD channel's dot product with a cosine
+(scale-free) change the end-to-end fused decision on the 70-clip LOO?
+
+**Why this phase.** Phase 1-E (`PHASE_LOG.md`) observed, on the PCD channel only,
+that cosine puts the true raga on top more often than the dot product
+(40 vs 36 of 70, post-run count) and that Saveri is the dot-product top raga for
+17 of 70 clips while having 8. That was a channel-level observation; no
+end-to-end result exists. **Forking-path disclosure:** the cosine choice was made
+after seeing Phase 1-E on these same 70 clips. This is exploratory, not
+confirmatory.
+
+### Hypotheses
+- **H_SCALEFREE:** the dot product's magnitude sensitivity produces hub errors;
+  a scale-free PCD channel gives more correct decisions without more wrongs.
+- **H_NULL:** no net gain.
+
+### Arms (all on the identical 72-bin IDF x variance weighted, L1-normalised
+vectors and identical LOO folds as Phases 1-D/1-E; dyad channel = raw, unchanged)
+- **F0 (control, dot):** `0.8*dot + 0.2*raw_dyad`. **Must reproduce 25/14/31**
+  and Bhairavi 1/6/4 exactly, else STOP.
+- **F1 (literal cosine):** PCD term = `cos(pcd_w, mw)` where
+  `cos(a,b) = a.b / (||a||2 * ||b||2 + EPS)`, same fusion weights, margin
+  thresholds unchanged (`MARGIN_STRICT=0.003`, `MIN_MARGIN_FINAL=0.001`).
+- **F2 (scale-matched cosine, primary):** as F1 but the PCD cosine term is
+  multiplied by one global constant `kappa`, computed **label-free** before
+  scoring as the mean over the 70 folds of
+  `std_over_ragas(dot score) / std_over_ragas(cos score)`. It is printed and
+  logged before any outcome is tallied, and never adjusted afterwards. It uses
+  only score spreads, never labels, outcomes or margins, and is not tuned to
+  match thresholds. It is computed from the same 70 held-out score vectors being
+  evaluated (no separate reference set exists), which is label-free but not
+  independent of the evaluation data; this is stated as a limit.
+  *Reason:* cosine values are far larger than L1-dot values, so F1's fixed
+  thresholds would nearly eliminate UNKNOWN and convert abstentions into wrongs
+  for scale reasons alone. F1 is kept so that effect is visible, not hidden.
+- **F3 (descriptive only):** unweighted cosine (Phase 1-E's E5 variant).
+
+**Zero-norm rule.** If any vector norm is below `EPS`, the cosine is defined as
+0.0 and the event is counted and logged. Expected count 0; a non-zero count
+STOPs the run for review.
+
+### Reporting (fixed now)
+Per arm: correct / wrong / UNKNOWN, overall and per raga, as separate columns;
+**threshold-free argmax top-1 correct count** (so the scale shift cannot hide a
+result); paired table versus F0 (clips gained correct, lost correct,
+wrong->UNKNOWN, correct->UNKNOWN, UNKNOWN->wrong). Per Phase 1-D's recorded
+decision, **wrong->UNKNOWN is not counted as an improvement**;
+correct->UNKNOWN is a degradation. Sign test on discordant correct pairs is
+reported (numpy, exact binomial; no `scipy.stats`) but the verdict is by counts
+(L-052). Mechanism checks, not success criteria: count of clips with Saveri as
+the top fused raga (F0 vs each arm); the six Bhairavi wrongs' outcomes under each
+arm (post-hoc-selected set, not a verdict input).
+
+### Proposed verdict (on F2 versus F0; researcher may change before the run)
+| Verdict | Condition |
+|---|---|
+| Supported | net correct >= +3, wrong <= F0 wrong, no raga loses more than 1 correct clip |
+| Inconclusive | net correct +1 or +2, or net >= +3 but a wrong/raga condition fails |
+| Refuted | net correct <= 0 |
+
+A one-clip change is 1.4 percentage points at n=70. F1, F3 and argmax counts
+carry no verdict. No threshold, exclusion, weight or null is altered after the
+run (§19).
+
+### Stop conditions
+F0 does not reproduce 25/14/31; dirty working tree; feature-cache fingerprint
+changes; zero-norm count > 0; `kappa` non-finite. **L-056:** the script asserts,
+before scoring, that the clip count is 70, there are 7 ragas, every raga model
+is non-empty and finite, and the fold list is non-empty; any failure stops the
+run so an empty load cannot masquerade as a match.
+
+### Not decided here (researcher-owned)
+Whether to run at all; the verdict table; any fusion or threshold retuning
+(none proposed).
