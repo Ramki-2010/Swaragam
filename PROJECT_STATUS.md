@@ -109,8 +109,11 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   reproduced 70 clips, 25 correct / 14 wrong / 31 UNKNOWN (25/39 decided =
   64.1%); `aggregate_all_v12.py` ran with 75 files seen, 0 skipped, 7 ragas,
   70 clips (output `pcd_results/aggregation/v1.2/run_20261213_230713`, ignored).
-  Neither run uses an explicit non-empty-input assertion (L-056); the counts
-  above are printed, not asserted.
+  Neither of those two runs used an explicit non-empty-input assertion (L-056);
+  the counts above were printed, not asserted. Since `df091b7` (2026-12-14)
+  `sandbox_loo_v131_canonical.py` has L-056 input checks (output on the real
+  data unchanged; an empty feature folder now exits 1). `aggregate_all_v12.py`
+  still has none.
 - **Not yet verified on 3.14:** batch evaluation, the full `run_demucs_batch.py`
   run.
 
