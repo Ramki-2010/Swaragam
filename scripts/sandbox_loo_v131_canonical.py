@@ -94,7 +94,16 @@ def idf_var_weights(models):
 
 
 # ── LOO ─────────────────────────────────────────────────────────────────────
+def _require(cond, msg):
+    """L-056: an empty or degenerate input must fail loudly, never print a
+    plausible-looking result. Explicit raise (not `assert`) so `python -O`
+    cannot strip it."""
+    if not cond:
+        raise SystemExit("L-056 INPUT CHECK FAILED: " + msg)
+
+
 def run_loo(clips):
+    _require(len(clips) > 0, "no clips loaded (check FEAT_DIR / feature version)")
     # Pre-compute features
     processed = []
     for c in clips:
@@ -123,7 +132,17 @@ def run_loo(clips):
             for raga, rclips in raga_data.items()
         }
 
+        _require(len(models) >= 2,
+                 "fold %d has %d raga models (need >= 2 to rank)" % (i, len(models)))
+        for _r, _m in models.items():
+            for _k in ("pcd", "up", "down"):
+                _require(_m[_k].size > 0 and np.all(np.isfinite(_m[_k])),
+                         "empty or non-finite %s model for %s in fold %d"
+                         % (_k, _r, i))
+
         weights = idf_var_weights(models)
+        _require(weights.size == N_BINS and np.all(np.isfinite(weights)),
+                 "non-finite IDF x Variance weights in fold %d" % i)
 
         # Score held-out clip
         pcd_w = held["pcd"] * weights
@@ -165,6 +184,9 @@ def run_loo(clips):
             sym, held["fname"][:52], true_raga, pred, margin))
 
     # ── Summary ──────────────────────────────────────────────────────────
+    _require(total_c + total_w + total_u == len(processed),
+             "outcome counts %d+%d+%d != %d clips scored"
+             % (total_c, total_w, total_u, len(processed)))
     decided = total_c + total_w
     acc     = total_c / decided if decided > 0 else 0.0
 
@@ -202,12 +224,17 @@ def run_loo(clips):
 print("=" * 70)
 print("Loading features from:", FEAT_DIR)
 all_clips = load_clips()
+_require(len(all_clips) > 0,
+         "load_clips() returned 0 clips from %s" % FEAT_DIR)
 
 # Apply MIN_CLIPS guardrail
 from collections import Counter
 raga_counts = Counter(c["raga"] for c in all_clips)
 eligible    = {r for r, n in raga_counts.items() if n >= MIN_CLIPS}
 clips       = [c for c in all_clips if c["raga"] in eligible]
+_require(len(eligible) >= 2 and len(clips) > 0,
+         "%d eligible ragas / %d clips after MIN_CLIPS filter (need >= 2 ragas)"
+         % (len(eligible), len(clips)))
 
 print("All clips loaded: {}".format(len(all_clips)))
 print("After MIN_CLIPS={} filter: {} clips, {} ragas".format(
