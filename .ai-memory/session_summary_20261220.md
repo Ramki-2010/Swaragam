@@ -1,0 +1,40 @@
+# Session handoff -- 2026-12-20 (Q-004 decided; commercial-later design)
+
+> **Handoff, not a source of truth.** It links to state and copies none. If it
+> disagrees with `PROJECT_STATUS.md`, `PROJECT_STATUS.md` wins (CLAUDE.md §4a).
+> When a newer `session_summary_*.md` exists, this one is historical.
+
+## Read first, in this order
+1. `CLAUDE.md`, then `PROJECT_STATUS.md` (Q-003 and Q-004 rows).
+2. `adr.md` ADR-022 (decision), then `docs/research/Q-004/LICENCE_PREP.md`
+   (facts, sources, section 7 commercial-later design).
+3. For the research history: `docs/research/Q-003/PHASE_LOG.md`.
+   Earlier handoff: `.ai-memory/session_summary_20261216.md`.
+
+## What changed since the previous handoff
+- Q-004 decided as ADR-022: manifest, not data; no third-party audio, features or
+  `.npz` in the repo; the 70 clips are research-only. Nothing is being commercialised.
+- LICENCE_PREP section 7 records the commercial-later analysis and the two-track
+  design (Track 1 research benchmark now; Track 2 commercially cleared dataset,
+  future, **not authorised**).
+- README ADR range and `docs/index.html` updated; Q-004 row updated.
+
+## Environment and data needed
+- Interpreter: `D:\Swaragam\my_virtual_env_swarag\Scripts\python.exe` (CLAUDE.md §9),
+  `PYTHONIOENCODING=utf-8`; no `scipy.stats` (blocked; see PROJECT_STATUS).
+- Features `pcd_results/features_v12/` and phase outputs `Q003 Bhairavi Diagnosis
+  results/` are gitignored and not in git.
+
+## Open decisions and next steps (nothing authorised)
+- Q-004 follow-ups (ADR-022 "Consequence"): write the manifest and `benchmark.py`;
+  read the Dunya terms, Zenodo concept record 1256126 and the Saraga site; trace
+  provenance of the "clean wav" and "additional Zenodo" clips; qualified legal advice
+  before any commercial use; any contact with MTG/UPF.
+- Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
+  Phase 1-B correction note remain the researcher's decisions.
+- `scripts/aggregate_all_v12.py` still has no L-056 checks.
+
+## Conventions the user set
+- Update every affected document in the same change; do not ask per document.
+- Commit explicit paths; push only when asked; never `--no-verify`.
+- Do not read `review_board_archive/` (denied by auto-mode rules and ADR-021).

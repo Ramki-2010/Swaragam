@@ -1,3 +1,6 @@
+> **HISTORICAL DOCUMENT -- DO NOT USE AS CURRENT STATE.** Superseded by
+> `session_summary_20261220.md`. Content below is preserved unaltered.
+
 # Session handoff — 2026-12-13 to 2026-12-16 (Q-003 Phases 1-D to 1-F, baseline check, Q-004 prep, L-056)
 
 > **Handoff, not a source of truth.** It links to state and copies none. If it

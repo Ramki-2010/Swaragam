@@ -160,7 +160,7 @@ requirements.txt    Python dependencies
 | [`docs/START_HERE.md`](docs/START_HERE.md) | Navigation and the source-of-truth hierarchy |
 | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) | Canonical current state, gates, accuracy |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Stable conceptual architecture |
-| [`adr.md`](adr.md) | Settled decisions (ADR-001 through ADR-021) |
+| [`adr.md`](adr.md) | Settled decisions (ADR-001 through ADR-022) |
 
 ## Installation and usage
 ```bash

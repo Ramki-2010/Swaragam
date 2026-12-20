@@ -454,6 +454,39 @@ already made and evidenced elsewhere in the memory files. Generated
   synthetic planted credentials and identifiers, and a live export from unredacted logs.
   ADR-019; ADR-020; L-055; `.claude/skills/review-board/SKILL.md` §4 and §10.
 
+### ADR-022: Reproducibility Artifact for Third-Party Dataset Data Is a Manifest, Not Data (refines ADR-016)
+- **Context**: ADR-016 requires one-command reproducibility but records its data
+  requirement as unmet, gated by Q-004. The evaluation clips come from Saraga
+  (repo `LICENSE.md`: CC BY-NC 4.0; Zenodo v1.5 record: CC BY-NC-SA 4.0 -- conflict
+  unresolved), the Carnatic Varnam Dataset (Zenodo: CC BY-NC-ND 4.0), and clips whose
+  provenance is not established. The repository is MIT. The researcher stated on
+  2026-12-20 that nothing is being commercialised yet and that a commercial product is a
+  possible later goal. Detail and sources: `docs/research/Q-004/LICENCE_PREP.md`.
+  This is not a legal opinion.
+- **Decision**: (1) The repository ships **no third-party audio, no derived features and
+  no `.npz` files**. (2) The reproducibility artifact for the research benchmark is a
+  **manifest** (file names, md5 checksums, source record and licence per file) plus
+  written acquisition instructions; the user obtains the data from its official source.
+  This is "Option C" in LICENCE_PREP. (3) Until the Saraga licence conflict is resolved,
+  the stricter reading (CC BY-NC-SA 4.0) is the **working assumption for planning**, and
+  the Varnam dataset is treated as CC BY-NC-ND 4.0. (4) The 70-clip evaluation set and
+  anything derived from it is **research-only**; no commercial use without written
+  permission or replacement by a commercially cleared dataset. (5) A commercially cleared
+  dataset (new recordings of public-domain compositions with written performer releases)
+  is a possible future track. It is **not authorised and not started**, and would be a new
+  dataset definition kept apart from the frozen 70-clip baseline.
+- **Consequence**: ADR-016's "one command from a clean clone" is met only in a weaker
+  form: one command **given user-acquired data that matches the manifest**. ADR-016 is not
+  edited; this ADR refines how its data requirement is met. Not yet done: the manifest
+  itself, `benchmark.py`, reading the Dunya terms, the Zenodo concept record (1256126) and
+  the Saraga site, and tracing the provenance of the "clean wav" and "additional Zenodo"
+  clips. Whether models or features derived from NC/ND data may be used commercially is
+  **not established** and needs MTG/UPF or qualified legal advice before any commercial use.
+- **Status**: ACTIVE as a decision; enforcement OPEN (no manifest, no `benchmark.py`).
+- **Date**: 2026-12-20.
+- **Source**: Q-004; ADR-016; `docs/research/Q-004/LICENCE_PREP.md`; researcher's approval
+  of the recommendation in session, 2026-12-20.
+
 ---
 
 ## Maintenance Rule

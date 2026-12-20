@@ -1,10 +1,11 @@
-# Q-004 — licence preparation and ADR skeleton (DRAFT, NO DECISION)
+# Q-004 -- licence preparation and ADR skeleton
 
-**Status.** Preparation only, written 2026-12-13. It records facts and open
-questions so the researcher can decide. **No decision is made here, no ADR is
-recorded, and `adr.md` is not modified** (CLAUDE.md §13: an ADR needs an actual
-decision). This is not legal advice; interpreting a licence is the researcher's
-call, ideally with qualified advice.
+**Status (updated 2026-12-20).** Sections 1-6 are the preparation written
+2026-12-13 and are kept as written. **The decision is now recorded as ADR-022
+(2026-12-20), Option C: manifest, not data.** Section 7 below adds the
+"commercial later" analysis and the redesigned approach. This is not legal
+advice; interpreting a licence is the researcher's call, ideally with qualified
+advice. Nothing is being commercialised.
 
 **Question (PROJECT_STATUS Q-004).** What is the legally permissible
 reproducibility artifact for Saraga-derived data: audio, or derived features
@@ -94,3 +95,61 @@ a decision is made.*
 3. Trace provenance of the "clean wav" and "additional Zenodo" clips from
    committed manifests.
 4. Only then record an ADR and, if chosen, build `benchmark.py`.
+
+---
+
+## 7. Commercial-later design (added 2026-12-20)
+
+**Researcher's stated position (2026-12-20):** nothing is commercialised yet; a
+commercial product (a recognition app) is a possible later goal. The repository
+is MIT (`LICENSE`).
+
+### What is and is not free to use (general legal knowledge, NOT verified in this
+repository, not legal advice)
+- Ragas and talas as concepts are not owned by anyone.
+- Compositions by composers long dead (e.g. the Trinity) are generally out of
+  copyright; the Indian term is life plus 60 years.
+- **Not free:** each recording (about 60 years from publication), performers'
+  rights (about 50 years), dataset annotations and compilations (the CC terms in
+  section 1), and compositions by recently deceased composers.
+- So "the tradition cannot be copyrighted" is true of the tradition, not of the
+  specific recordings in the 70-clip set.
+
+### Answers needed before any commercial use
+1. Which assets feed the product: the MIT code, the trained prototypes/models,
+   the data. The data is the asset at risk.
+2. Whether a model or features derived from NC/ND data may be used commercially.
+   **Not established**; for MTG/UPF or qualified legal advice.
+3. A written licence or release for every clip kept, including the "clean wav"
+   and "additional Zenodo" clips whose provenance is **not established**.
+4. Which compositions are public domain, and a written release from every
+   performer.
+5. Commercial-use terms of the tools in the pipeline (e.g. the Demucs model
+   weights); **not read**.
+
+### Redesigned approach (two tracks, never mixed)
+- **Track 1, research benchmark (now; ADR-022).** The 70 clips stay research-only.
+  The artifact is a manifest (names, md5, source, licence) plus acquisition
+  instructions; no data in the repo. Option B (fetch via `benchmark.py`) is a
+  possible later addition if the Dunya terms allow automated fetching.
+- **Track 2, commercially cleared dataset (future; NOT authorised, NOT started).**
+  New recordings of public-domain compositions with written performer releases
+  that cover commercial use of the recordings and of models trained on them.
+  It would also address Q-001B-B (Abhogi has only 2 independent compositions).
+  It would be a new dataset definition, kept apart from the frozen 70-clip
+  baseline, and needs its own pre-registration and the §7 duplicate checks.
+
+### Recommendations (adopted as ADR-022 where marked)
+1. Option C for the research benchmark (ADR-022).
+2. Treat the stricter CC BY-NC-SA reading as the working assumption for planning
+   until the unread sources are checked (ADR-022).
+3. Do not use anything derived from the 70 clips commercially without written
+   permission or replacement by Track 2 data (ADR-022).
+4. Keep Track 2 separate from the baseline (ADR-022).
+5. Get qualified legal advice before any launch: models trained on NC data,
+   performer releases, composition terms. Not yet done.
+
+### Still open
+Dunya terms of use, Zenodo concept record 1256126 and the Saraga site (to settle
+CC BY-NC vs BY-NC-SA); provenance of the "clean wav" and "additional Zenodo"
+clips; the manifest and `benchmark.py`; any contact with MTG/UPF.
