@@ -392,3 +392,52 @@ Medium, "Listening with the Eyes", Shreeraam Shankar, 28 Jul 2025).** Summarised
 - A possibly useful, lower-risk ask is a **listing** (raga, composition, performer, venue, year) for
   concerts that include Abhogi, which would show whether any independent Abhogi compositions exist
   before any audio question arises. Whether such a listing exists is not established.
+
+---
+
+## 14. Origin trace of the 25 unestablished clips (2026-12-21)
+
+Method: read-only. Sources: embedded file tags and container metadata (`ffprobe`, ID3), the older
+project copy at `G:\Swaragam\Project` (`Links.docx`, `pcd_results/Metadata/`), and the Dec 2025 chat
+export saved there. Evidence labels: **observed** (read from a file), **inference** (not established).
+
+**The 18 "clean wav" files (`Bhairavi_clean_1-6`, `Kalyani_clean_1-6`, `Shankarabharanam_1-6`)**
+- Observed: stereo, 44.1 kHz, 16-bit WAV, 1 to 28 minutes long, no embedded tags; file dates
+  27-28 Dec 2025; the extraction log shows `Bhairavi_clean_1` first processed 2025-12-28.
+- Observed: the saved chat export shows the early guidance listed "Freesound Carnatic Varnam
+  dataset" or "any clean YouTube rip (for learning only)" as sources, and the researcher writing
+  "ok i have downloaded 2 .wav files for each raga". It names no website or video.
+- `Links.docx` lists no source for them. **Origin: not established.** If they were ripped from
+  streaming sites, that is inference only and would mean no licence applies.
+
+**The two `.mp4` clips**
+- `mohanam kirthi.mp4`: AAC audio only, 48 kHz stereo, 201 s; `creation_time` 2026-03-10;
+  `com.android.version=16`; the header carries a **Google C2PA (content-credentials) signature
+  from the Pixel signing chain**. Observed. **Inference:** recorded on a Google Pixel phone on
+  2026-03-10.
+- `Thodi kirthi.mp4`: AAC audio only, 32 kHz mono, 528 s; `creation_time` 2020-11-29;
+  `com.android.version=11`; no other tags. **Inference:** recorded on an Android phone on 2020-11-29.
+- Both look like **phone recordings**, not downloads. Who performed, and who holds the rights,
+  is **not established**; if they are the researcher's own or a person who consents, they are
+  potentially licensable by that person.
+
+**The five external Thodi mp3s** (files in `G:\Swaragam\Datasets\Audio\Thodi`; tags decoded
+by hand, so treat as indicative)
+- `05-Koluvamaregada-MalladiBros`: encoder tag **"FreeRIP 2.945"** (a CD ripper), track 5.
+  Inference: ripped from a commercial CD (Malladi Brothers).
+- `19b_FILLER_gajavadana_thodi_krithi-ssi-c09`: artist tag "Semmangudi", an album tag, track 6.
+  A `gajavadana-thodi.ram` stream pointer to `http://www.shivkumar.org/music/` sits in the same
+  folder. Inference: from that site's concert collection.
+- `kamalambike`: artist tag **"Shivkumar"**, album "Krithis", track 9, medium tag "MIC".
+  Inference: from the same site; the performer may be the site's owner.
+- `MS Subbulakshmi-Dasharathi Ni Runamu...`: encoded by **ffmpeg (Lavf 60.16.100)** from an
+  MP4 container, so converted from a video file; source video unknown.
+- `nI-vantidaivamu-HydBros`: artist tag "HydBros"; nothing else.
+- None carries a licence. Inference: a CD rip and personal-website recordings are not openly
+  licensed. **No licence established for any.**
+
+**Questions only the researcher can answer** (a short answer to each is enough)
+1. Where did you download the 18 "clean wav" files (site or video, roughly when)?
+2. Are the two `.mp4` clips recordings you made, or someone else's? Who is singing or playing?
+3. For the five Thodi files: where did each come from (site, CD, video)?
+4. Do you still have download history, browser bookmarks or a Downloads folder from Dec 2025?

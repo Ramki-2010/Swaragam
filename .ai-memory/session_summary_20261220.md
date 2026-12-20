@@ -50,6 +50,9 @@
 - Q-001B-B (Abhogi) data: Vaak's site could not be read; a founder's article says it presents archival
   1950s-60s concerts as YouTube videos (no licence terms stated). A permission request is DRAFTED, not sent (contact: Instagram @vaak_foundation confirmed; no email confirmed)
   (`docs/research/Q-004/VAAK_PERMISSION_REQUEST_DRAFT.md`). Sending it is the researcher's step.
+- Origin of the 25 unestablished clips: traced from file tags and the older project copy
+  (`G:\\Swaragam\\Project`); LICENCE_PREP s.14 has the evidence and four questions only the researcher can
+  answer. Next dataset version: PLAN DRAFTED (`docs/research/DATASET-NEXT/PLAN_DRAFT.md`), not authorised.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
   Phase 1-B correction note remain the researcher's decisions.
 - `scripts/aggregate_all_v12.py` still has no L-056 checks.
