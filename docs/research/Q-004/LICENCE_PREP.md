@@ -289,3 +289,35 @@ the record of what was believed at the time.
 of the same title is excluded only by the Saraga metadata and by the extraction
 script, not by bytes. `archive.zip` was checked only against the five Thodi mp3s.
 The origin of the 25 can be recovered only from the researcher's own records.
+
+---
+
+## 11. Manifest and `benchmark.py` built (2026-12-20)
+
+Implements ADR-022's artifact. Files: `scripts/build_benchmark_manifest.py`
+(generator), `docs/benchmark/manifest.csv` (70 rows), `docs/benchmark/README.md`,
+and `benchmark.py` at the repository root.
+
+**What exists.** The manifest holds names, SHA-256 of each seed file, source
+archive and entry, and a licence-status string; no third-party data. `benchmark.py`
+checks your seed files against it, checks a feature file exists per clip, then
+runs the canonical LOO and compares the totals. On the researcher's machine all
+70 seed files verify and the canonical figure is reproduced (25/14/31).
+
+**What this does not do (stated plainly).**
+- It does **not** make ADR-016's "one command from a clean clone" true. A clean
+  clone has neither the audio nor the features; `benchmark.py` then stops at the
+  integrity step (exit 2) and does not claim the figure.
+- It does not run feature extraction from audio. Whether extraction reproduces the
+  stored features is **not established** (not tested).
+- A third party cannot reproduce the figure from the manifest: 25 clips have no
+  established source and 12 are Demucs-derived audio. The manifest still lists all
+  70, because the canonical 64.1% needs all 70; a 45-clip public subset would
+  compute a different number (some ragas fall under the 5-clip guardrail), so it
+  was not offered as "the benchmark".
+- `Nannu Brova Neeku.vocal` (feature file name) is linked to the seed file
+  `Nannu Brova Neeku.demucs-vocal.wav` by title only; the manifest says so.
+
+**Open.** Extraction-determinism test; the 25 unestablished clips; the
+`Brochevarevarura` label; MTG/UPF's position on which Saraga licence governs;
+Dunya terms (503); legal advice before any commercial use.

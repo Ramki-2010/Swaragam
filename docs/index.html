@@ -452,6 +452,8 @@ requirements.txt    Python dependencies</pre>
 my_virtual_env_swarag\Scripts\python.exe scripts\aggregate_all_v12.py         :: 2. Build models
 my_virtual_env_swarag\Scripts\python.exe scripts\batch_evaluate.py            :: 3. Evaluate</pre>
 <p>Run from the repository root. The scripts resolve data paths absolutely, so the working directory does not matter, but the interpreter does.</p>
+<p>Benchmark check (integrity of your seed files against <code>docs/benchmark/manifest.csv</code>, then the canonical LOO figure; third-party data is not in the repository, see <a href="https://github.com/Ramki-2010/Swaragam/blob/main/docs/benchmark/README.md" target="_blank" rel="noopener"><code>docs/benchmark/README.md</code></a>):</p>
+<pre>my_virtual_env_swarag\Scripts\python.exe benchmark.py</pre>
 </section>
 
 <section id="docs">

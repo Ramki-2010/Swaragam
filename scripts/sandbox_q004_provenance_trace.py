@@ -140,13 +140,13 @@ def index_saraga_zip():
 
 
 def saraga_zip_check(raga, name, base, idx):
-    """Return (evidence, note) for a Saraga-derived clip against the zip."""
+    """Return (evidence, note, zip entry name) for a Saraga-derived clip."""
     keys = [norm(base)]
     if " - " in base:
         keys.append(norm(base.split(" - ", 1)[-1]))
     ents = [e for k in keys for e in idx.get(k, [])]
     if not ents:
-        return "NONE", "title not found in the Saraga zip"
+        return "NONE", "title not found in the Saraga zip", ""
     folder = os.path.join(SEED, raga)
     stem_kind = "multitrack-vocal-s" if name.endswith(".vocal-s") else "multitrack-vocal"
     seed_stem = os.path.join(folder, name + ".mp3")
@@ -154,17 +154,18 @@ def saraga_zip_check(raga, name, base, idx):
         c, sz = crc_of(seed_stem), os.path.getsize(seed_stem)
         for kind, i in ents:
             if kind == stem_kind and i.CRC == c and i.file_size == sz:
-                return "RECORD", "seed stem CRC32 and size identical to the zip's %s" % kind
+                return "RECORD", "seed stem CRC32 and size identical to the zip's %s" % kind, i.filename
     seed_mix = os.path.join(folder, base + ".mp3")
     if os.path.isfile(seed_mix):
         c, sz = crc_of(seed_mix), os.path.getsize(seed_mix)
         for kind, i in ents:
             if kind == "mix" and i.CRC == c and i.file_size == sz:
-                return "RECORD", "seed mix copy CRC32 and size identical to the zip's mix"
+                return "RECORD", "seed mix copy CRC32 and size identical to the zip's mix", i.filename
     kinds = sorted({k for k, _ in ents})
+    mix = [i.filename for k, i in ents if k == "mix"]
     return "ZIP-TITLE", ("title present in the Saraga zip (%s) but the seed audio is "
                          "not byte-identical to an entry: derived (e.g. Demucs "
-                         "separation) or re-encoded" % ", ".join(kinds))
+                         "separation) or re-encoded" % ", ".join(kinds)), (mix[0] if mix else "")
 
 
 def seed_file(raga, name):
@@ -177,7 +178,8 @@ def seed_file(raga, name):
     return ""
 
 
-def main():
+def trace():
+    """Return one row per evaluation clip (reused by the manifest builder)."""
     pop = load_population()
     assert len(pop) > 0, "L-056: no clips"
     meta = load_meta()
@@ -206,10 +208,13 @@ def main():
         base = re.sub(r"\.(vocal-s|vocal|demucs-vocal)$", "", name)
         sf = seed_file(raga, name) or seed_file(raga, base)
         cat, ev, note, mrec = "", "NONE", "", ""
+        src_arch, src_entry = "", ""
         if re.match(r"^223\d{3}__gopalkoduri__", name):
             cat = "varnam"
             ent = [i for i in zinfo if os.path.basename(i.filename).startswith(name)]
             seedp = os.path.join(BASE, sf) if sf else ""
+            if ent:
+                src_arch, src_entry = "carnatic_varnam_1.0.zip", ent[0].filename
             if ent and seedp and os.path.isfile(seedp):
                 crc = 0
                 with open(seedp, "rb") as fh:
@@ -261,15 +266,23 @@ def main():
         zev = ""
         stem_style = bool(re.search(r"\.(vocal|vocal-s|demucs-vocal)$", name))
         if sidx is not None and stem_style and cat in ("saraga_derived", "other"):
-            zev, znote = saraga_zip_check(raga, name, base, sidx)
+            zev, znote, zentry = saraga_zip_check(raga, name, base, sidx)
             note += " | zip: " + znote
+            if zentry:
+                src_arch, src_entry = "saraga1.5_carnatic.zip", zentry
             if cat == "other" and zev in ("RECORD", "ZIP-TITLE"):
                 # no staging metadata record, but the Saraga zip holds the title
                 cat, ev = "saraga_derived", "ZIP-ONLY"
                 note = "no staging-metadata record; " + note
         rows.append(dict(raga=raga, clip=name, category=cat, evidence=ev,
                          zip_check=zev, seed_file=sf, metadata_record=mrec,
+                         source_archive=src_arch, source_entry=src_entry,
                          note=note))
+    return rows
+
+
+def main():
+    rows = trace()
 
     out_dir = os.path.join(BASE, "Q003 Bhairavi Diagnosis results",
                            "run_%s_q004_provenance" % time.strftime("%Y%m%d_%H%M%S"))

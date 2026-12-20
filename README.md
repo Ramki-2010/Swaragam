@@ -174,6 +174,11 @@ my_virtual_env_swarag\Scripts\python.exe scripts\batch_evaluate.py            ::
 ```
 Run from the repository root. The scripts resolve data paths absolutely, so the working directory does not matter, but the interpreter does.
 
+Benchmark check (integrity of your seed files against `docs/benchmark/manifest.csv`, then the canonical LOO figure; third-party data is not in the repository, see [`docs/benchmark/README.md`](docs/benchmark/README.md)):
+```bat
+my_virtual_env_swarag\Scripts\python.exe benchmark.py
+```
+
 ## Research documentation
 Research reasoning is not duplicated here — follow the links.
 

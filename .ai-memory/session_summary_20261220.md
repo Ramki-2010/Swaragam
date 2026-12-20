@@ -20,6 +20,8 @@
 - README ADR range and `docs/index.html` updated; Q-004 row updated.
 - Zenodo concept record, Saraga site and Dunya terms read (LICENCE_PREP section 9):
   Saraga licence conflict narrowed, not resolved; Dunya unread (503).
+- Built `docs/benchmark/manifest.csv`, `docs/benchmark/README.md`, `benchmark.py` and
+  `scripts/build_benchmark_manifest.py` (LICENCE_PREP section 11).
 - Clip provenance traced and byte-checked against the researcher's own archives
   (`G:\\Swaragam\\Datasets\\Audio`; `scripts/sandbox_q004_provenance_trace.py`; results in
   LICENCE_PREP sections 8 and 10): 25 of 70 clips have no established source or licence.
@@ -31,7 +33,9 @@
   results/` are gitignored and not in git.
 
 ## Open decisions and next steps (nothing authorised)
-- Q-004 follow-ups (ADR-022 "Consequence"): write the manifest and `benchmark.py`;
+- Q-004 follow-ups (ADR-022 "Consequence"): manifest and `benchmark.py` are built
+  (LICENCE_PREP section 11; they do not satisfy ADR-016's clean-clone requirement);
+  test whether extraction reproduces the stored features;
   retry the Dunya terms (site gave 503 on 2026-12-20); a written MTG/UPF position on which Saraga licence governs; qualified legal advice
   before any commercial use; any contact with MTG/UPF.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
