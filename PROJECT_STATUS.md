@@ -157,6 +157,17 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   Saraga record "Kuldeep Pai - Brochevarevarura" (raga `kamas`; duration
   difference -0.01 s). No accuracy was recomputed and no baseline changed; the
   v1.3.2 figures above stand. Any relabel needs the researcher's decision.
+  **Update 2026-12-20:** the clip is byte-identical to that Saraga stem
+  (`docs/research/Q-004/LICENCE_PREP.md` s.10), and two external pages
+  (Wikipedia "Broche Varevaru Ra", karnatik.com Mysore Vasudevachar) place the
+  kriti in Kamas/Khamas; neither mentions a Mohanam version (fetched by a
+  subagent; a third source, the Parrikar archive, was not read, and the claim
+  that this kriti uses kakali nishada is **not** supported by the two pages
+  read). **Still not relabelled.** Relabelling to Kamas would drop the clip from
+  the 7-raga set (Kamas has fewer than 5 clips), changing Mohanam to 9 clips and
+  the baseline; **not computed.** Proposed handling, not decided: keep it flagged
+  as disputed in the frozen 70-clip baseline and exclude it in a next dataset
+  version.
 
 ---
 

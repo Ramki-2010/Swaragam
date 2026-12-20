@@ -38,6 +38,10 @@
   test whether extraction reproduces the stored features;
   retry the Dunya terms (site gave 503 on 2026-12-20); a written MTG/UPF position on which Saraga licence governs; qualified legal advice
   before any commercial use; any contact with MTG/UPF.
+- `Brochevarevarura` (labelled Mohanam) is byte-identical to a Saraga stem whose Saraga
+  raga is Kamas, and two external pages place the kriti in Khamas (PROJECT_STATUS update
+  2026-12-20). Relabelling is the researcher's decision; the proposed handling (flag it in
+  the frozen baseline, exclude in a next dataset version) is undecided.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
   Phase 1-B correction note remain the researcher's decisions.
 - `scripts/aggregate_all_v12.py` still has no L-056 checks.

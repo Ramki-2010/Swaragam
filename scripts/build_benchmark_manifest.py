@@ -80,8 +80,10 @@ def main():
             group, ev = "unestablished", "not established"
         note = ""
         if r["clip"].startswith("Brochevarevarura"):
-            note = ("DISPUTED LABEL: Saraga metadata gives the raga as Kamas; "
-                    "labelled Mohanam here; not relabelled (researcher's decision)")
+            note = ("DISPUTED LABEL: byte-identical to a Saraga stem whose Saraga "
+                    "raga is Kamas; Wikipedia and karnatik.com also place the kriti "
+                    "in Khamas (Mysore Vasudevachar); labelled Mohanam here; not "
+                    "relabelled (researcher's decision)")
         if how:
             note = (note + "; " if note else "") + how
         out.append(dict(
