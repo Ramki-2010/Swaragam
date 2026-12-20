@@ -358,3 +358,12 @@ key. The real cache fingerprint was identical before and after (76 files).
 **Update 2026-12-20 (later):** the BUG-019 diagnostic measured whether the five ungated Thodi clips
 change the baseline: 25/14/31 became 25/13/32 (label Indeterminate); details in `.ai-memory/bugs.md`.
 The "not computed" statement above is the state at the time it was written.
+
+---
+
+## 13. Outreach for new Abhogi data (2026-12-20)
+
+The Vaak archive site could not be read from this machine (TLS handshake failure, and the built-in
+browser was not approved), so whether it can supply recordings is **not established**. A draft
+permission request is in `docs/research/Q-004/VAAK_PERMISSION_REQUEST_DRAFT.md` (**not sent**; contact
+route not established). Any reply must be recorded here with its date and scope before a clip is used.

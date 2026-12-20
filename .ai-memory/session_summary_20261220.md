@@ -47,6 +47,8 @@
   `scripts/sandbox_bug019_ungated_thodi.py`): 25/14/31 became 25/13/32, label Indeterminate; five clips
   changed outcome near the 0.001 margin boundary (see `.ai-memory/bugs.md`). Cache and baseline untouched;
   fixing the five clips is for the next dataset version.
+- Q-001B-B (Abhogi) data: the Vaak archive could not be read; a permission request is DRAFTED, not sent
+  (`docs/research/Q-004/VAAK_PERMISSION_REQUEST_DRAFT.md`). Sending it is the researcher's step.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
   Phase 1-B correction note remain the researcher's decisions.
 - `scripts/aggregate_all_v12.py` still has no L-056 checks.
