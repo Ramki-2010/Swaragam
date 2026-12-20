@@ -20,8 +20,9 @@
 - README ADR range and `docs/index.html` updated; Q-004 row updated.
 - Zenodo concept record, Saraga site and Dunya terms read (LICENCE_PREP section 9):
   Saraga licence conflict narrowed, not resolved; Dunya unread (503).
-- Clip provenance traced (`scripts/sandbox_q004_provenance_trace.py`; results in
-  LICENCE_PREP section 8): 26 of 70 clips have no established source or licence.
+- Clip provenance traced and byte-checked against the researcher's own archives
+  (`G:\\Swaragam\\Datasets\\Audio`; `scripts/sandbox_q004_provenance_trace.py`; results in
+  LICENCE_PREP sections 8 and 10): 25 of 70 clips have no established source or licence.
 
 ## Environment and data needed
 - Interpreter: `D:\Swaragam\my_virtual_env_swarag\Scripts\python.exe` (CLAUDE.md §9),

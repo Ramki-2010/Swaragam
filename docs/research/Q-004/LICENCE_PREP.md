@@ -229,3 +229,63 @@ Saraga licence governs (a written position from MTG/UPF would settle it);
 provenance of the 26 unestablished clips (researcher's own records); the
 Mohanam/Kamas label; the manifest and `benchmark.py`; qualified legal advice
 before any commercial use.
+
+---
+
+## 10. Byte-level check against the researcher's own copies (2026-12-20)
+
+The researcher already holds the source archives at `G:\Swaragam\Datasets\Audio`
+(`saraga1.5_carnatic.zip`, `carnatic_varnam_1.0.zip`, `archive.zip`, a `Thodi`
+folder). Nothing was downloaded. `scripts/sandbox_q004_provenance_trace.py` was
+extended to compare the seed files with these. **This section corrects
+section 8**, which was written before the zip was checked; section 8 is kept as
+the record of what was believed at the time.
+
+**Observed facts**
+- `saraga1.5_carnatic.zip`: 14,376,627,433 bytes and md5
+  `e4fcd380b4f6d025964cd16aee00273d`, both equal to what the Zenodo record reports
+  (the Zenodo values are second-hand). `carnatic_varnam_1.0.zip` likewise (section 8).
+- `scripts/extract_saraga_audio.py` (committed) reads this zip and writes into
+  `datasets/seed_carnatic/`: an extraction record for the Saraga-derived clips.
+- Of the 27 Saraga-style clips, **15 are byte-identical** (CRC32 and size) to a zip
+  entry (a multitrack vocal stem, or the mix copy), and **12** have their title in
+  the zip but the seed audio is not byte-identical: consistent with the Demucs
+  separation recorded for them (`debug-playbook.md`), not proof of it.
+- Result across the 70 clips: **33 byte-verified** (18 Varnam, 15 Saraga),
+  **12 source recording present in the Saraga zip** (derived audio), and
+  **25 with no established source** (18 "clean wav", 7 other).
+
+**Corrections to section 8**
+- `Shloka Namaste Sarvalokaanam` is in the Saraga zip (stem byte-identical), so it
+  is Saraga-derived. The 8 "other" clips are now 7.
+- `.ai-memory/datasets.md` lists Mohanam as "4 varnam + 2 demucs + 4 additional
+  (Zenodo)". Saraga itself is hosted on Zenodo, so "Zenodo" is consistent with
+  Saraga for 5 of the 6 non-varnam Mohanam clips (Evarura, Brochevarevarura,
+  Mati Matiki, Shloka Namaste byte-identical or title-matched; Rakta Ganapatim
+  title-matched). Only `mohanam kirthi` is unestablished. The conflict reported in
+  section 8 therefore reduces to: that the 4 "additional" clips are Saraga, not
+  Varnam, and that one Mohanam clip has no source.
+- **`Brochevarevarura` is byte-identical to a Saraga stem whose Saraga metadata
+  gives the raga as Kamas, while it is labelled Mohanam here.** The label conflict
+  now rests on a verified source. It is **not relabelled**; relabelling is a
+  methodology change for the researcher (and, for the musicology, a specialist).
+
+**The 25 unestablished clips (not covered by any licence statement)**
+- 18 "clean wav" (`Bhairavi_clean_1-6`, `Kalyani_clean_1-6`, `Shankarabharanam_1-6`):
+  no source record anywhere in the repository or the G: archives.
+- Five Thodi clips whose source mp3s are in `G:\...\Thodi`
+  (`05-Koluvamaregada-MalladiBros`, `19b_FILLER_gajavadana_thodi_krithi-ssi-c09`,
+  `MS Subbulakshmi-Dasharathi Ni Runamu-...`, `kamalambike`, `nI-vantidaivamu-HydBros`).
+  They are **not** in `archive.zip` (CRC/size compared). The folder also holds three
+  `.ram` stream pointers to `http://www.shivkumar.org/music/*.rm`
+  (`gajavadana-thodi`, `kaddanuvariki`, `ninnuvina`). **Inference, not
+  established:** `gajavadana-thodi` may be the origin of the `19b_FILLER_gajavadana`
+  clip; the other two are not among the 70. A personal website's recordings carry
+  whatever copyright its holder has; **no licence is established**, and none
+  should be assumed open.
+- `Thodi kirthi` and `mohanam kirthi` (`.mp4` seed files): no source record.
+
+**Limits.** The 12 ZIP-TITLE clips are not byte-verified; a different performance
+of the same title is excluded only by the Saraga metadata and by the extraction
+script, not by bytes. `archive.zip` was checked only against the five Thodi mp3s.
+The origin of the 25 can be recovered only from the researcher's own records.

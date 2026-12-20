@@ -12,6 +12,11 @@ provenance):
            clip name carries one) AND raga.  This ties the clip to a Saraga
            RECORD ID, not to the audio bytes: the Saraga audio archive is not on
            this machine, so no byte-level check was possible
+  ZIP      (zip_check column) the clip was compared with the Saraga 1.5 Carnatic
+           zip (the researcher's copy, size and md5 equal to the Zenodo record):
+           RECORD = seed file CRC32 and size identical to a zip entry;
+           ZIP-TITLE = the title is in the zip but the seed audio is not
+           byte-identical (Demucs-derived or re-encoded)
   PARTIAL  a source record matches the title but not the raga, or matches a
            title that is ambiguous
   NONE     no source record found; origin NOT ESTABLISHED
@@ -39,6 +44,10 @@ VARNAM = os.path.join(BASE, "datasets", "carnatic_varnam_1.0", "Audio")
 META = os.path.join(BASE, "datasets", "staging_metadata")
 SEED = os.path.join(BASE, "datasets", "seed_carnatic")
 VARNAM_ZIP = os.path.join(BASE, "datasets", "carnatic_varnam_1.0.zip")
+# Saraga 1.5 Carnatic audio zip (not in the repo tree; the researcher's copy).
+# Zenodo record 4301737 lists this file as 14376627433 bytes (second-hand fetch).
+SARAGA_ZIP = r"G:\Swaragam\Datasets\Audio\saraga1.5_carnatic.zip"
+ZENODO_SARAGA_SIZE = 14376627433
 # Zenodo record 1257118 file size / md5, as reported by a fetch of the Zenodo
 # API on 2026-12-13 (second-hand; recorded in docs/research/Q-004/LICENCE_PREP.md)
 ZENODO_VARNAM_SIZE = 247613386
@@ -99,6 +108,65 @@ def load_meta():
     return out
 
 
+def crc_of(path):
+    c = 0
+    with open(path, "rb") as fh:
+        for blk in iter(lambda: fh.read(1 << 20), b""):
+            c = zlib.crc32(blk, c)
+    return c & 0xFFFFFFFF
+
+
+def index_saraga_zip():
+    """key (normalised title) -> list of (kind, ZipInfo) for mp3 entries."""
+    idx = {}
+    if not os.path.isfile(SARAGA_ZIP):
+        return None
+    zf = zipfile.ZipFile(SARAGA_ZIP)
+    for i in zf.infolist():
+        if i.filename.startswith("__MACOSX") or not i.filename.lower().endswith(".mp3"):
+            continue
+        b = os.path.basename(i.filename)
+        b = b[:-4]
+        if b.lower().endswith(".mp3"):
+            b = b[:-4]
+        m = re.search(r"\.multitrack-([a-z0-9-]+)$", b)
+        kind = ("multitrack-" + m.group(1)) if m else "mix"
+        if m:
+            b = b[:m.start()]
+        idx.setdefault(norm(b), []).append((kind, i))
+        if " - " in b:
+            idx.setdefault(norm(b.split(" - ", 1)[-1]), []).append((kind, i))
+    return idx
+
+
+def saraga_zip_check(raga, name, base, idx):
+    """Return (evidence, note) for a Saraga-derived clip against the zip."""
+    keys = [norm(base)]
+    if " - " in base:
+        keys.append(norm(base.split(" - ", 1)[-1]))
+    ents = [e for k in keys for e in idx.get(k, [])]
+    if not ents:
+        return "NONE", "title not found in the Saraga zip"
+    folder = os.path.join(SEED, raga)
+    stem_kind = "multitrack-vocal-s" if name.endswith(".vocal-s") else "multitrack-vocal"
+    seed_stem = os.path.join(folder, name + ".mp3")
+    if os.path.isfile(seed_stem):
+        c, sz = crc_of(seed_stem), os.path.getsize(seed_stem)
+        for kind, i in ents:
+            if kind == stem_kind and i.CRC == c and i.file_size == sz:
+                return "RECORD", "seed stem CRC32 and size identical to the zip's %s" % kind
+    seed_mix = os.path.join(folder, base + ".mp3")
+    if os.path.isfile(seed_mix):
+        c, sz = crc_of(seed_mix), os.path.getsize(seed_mix)
+        for kind, i in ents:
+            if kind == "mix" and i.CRC == c and i.file_size == sz:
+                return "RECORD", "seed mix copy CRC32 and size identical to the zip's mix"
+    kinds = sorted({k for k, _ in ents})
+    return "ZIP-TITLE", ("title present in the Saraga zip (%s) but the seed audio is "
+                         "not byte-identical to an entry: derived (e.g. Demucs "
+                         "separation) or re-encoded" % ", ".join(kinds))
+
+
 def seed_file(raga, name):
     folder = os.path.join(SEED, raga)
     if not os.path.isdir(folder):
@@ -125,6 +193,13 @@ def main():
     print("varnam zip: %d bytes (Zenodo %d) match=%s; md5 %s (Zenodo %s) match=%s"
           % (zsize, ZENODO_VARNAM_SIZE, zsize == ZENODO_VARNAM_SIZE,
              h.hexdigest(), ZENODO_VARNAM_MD5, h.hexdigest() == ZENODO_VARNAM_MD5))
+    sidx = index_saraga_zip()
+    if sidx is None:
+        print("NOTE: Saraga zip not found at %s; byte checks skipped" % SARAGA_ZIP)
+    else:
+        zs = os.path.getsize(SARAGA_ZIP)
+        print("saraga zip: %d bytes (Zenodo %d) size match=%s; %d title keys"
+              % (zs, ZENODO_SARAGA_SIZE, zs == ZENODO_SARAGA_SIZE, len(sidx)))
     rows = []
     for f, raga in pop:
         name = clip_name(f)
@@ -183,8 +258,18 @@ def main():
             elif not cands:
                 cat, ev = "saraga_named_no_record", "NONE"
                 note = "stem-style name but no metadata record found"
+        zev = ""
+        stem_style = bool(re.search(r"\.(vocal|vocal-s|demucs-vocal)$", name))
+        if sidx is not None and stem_style and cat in ("saraga_derived", "other"):
+            zev, znote = saraga_zip_check(raga, name, base, sidx)
+            note += " | zip: " + znote
+            if cat == "other" and zev in ("RECORD", "ZIP-TITLE"):
+                # no staging metadata record, but the Saraga zip holds the title
+                cat, ev = "saraga_derived", "ZIP-ONLY"
+                note = "no staging-metadata record; " + note
         rows.append(dict(raga=raga, clip=name, category=cat, evidence=ev,
-                         seed_file=sf, metadata_record=mrec, note=note))
+                         zip_check=zev, seed_file=sf, metadata_record=mrec,
+                         note=note))
 
     out_dir = os.path.join(BASE, "Q003 Bhairavi Diagnosis results",
                            "run_%s_q004_provenance" % time.strftime("%Y%m%d_%H%M%S"))
@@ -199,6 +284,9 @@ def main():
     print("by category x evidence:")
     for (c, e), n in sorted(Counter((r["category"], r["evidence"]) for r in rows).items()):
         print("  %-24s %-8s %d" % (c, e, n))
+    print("\nSaraga zip byte check (Saraga-derived clips):")
+    for k, n in sorted(Counter(r["zip_check"] for r in rows if r["category"] == "saraga_derived").items()):
+        print("  %-10s %d" % (k, n))
     print("\nnon-RECORD rows:")
     for r in rows:
         if r["evidence"] != "RECORD":

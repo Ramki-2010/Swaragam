@@ -19,6 +19,7 @@
   | Thodi | 11 | 3 stems + 2 demucs (old) + 5 demucs (new external) |
   | Mohanam | 10 | 4 varnam + 2 demucs + 4 additional (Zenodo) |
   <!-- Note 2026-12-20: the provenance trace (docs/research/Q-004/LICENCE_PREP.md section 8) does not support "Zenodo" for the 4 additional Mohanam clips; original line left as written. -->
+  <!-- Correction 2026-12-20: the byte-level check (LICENCE_PREP section 10) shows 5 of the 6 non-varnam Mohanam clips are Saraga recordings (Saraga is hosted on Zenodo, so "Zenodo" was loosely right); only `mohanam kirthi` has no established source. -->
   | Kamboji | 3 | 3 real Kamboji (3 Harikambhoji removed to excluded/, BUG-013) |
   | Abhogi | 7 | 2 demucs + 5 varnams (Zenodo, extracted 2026-03-21) |
   | Saveri | 8 | 3 demucs/stems + 5 varnams (Zenodo, extracted 2026-03-21) |
