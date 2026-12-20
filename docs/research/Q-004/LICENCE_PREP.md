@@ -367,3 +367,25 @@ The Vaak archive site could not be read from this machine (TLS handshake failure
 browser was not approved), so whether it can supply recordings is **not established**. A draft
 permission request is in `docs/research/Q-004/VAAK_PERMISSION_REQUEST_DRAFT.md` (**not sent**; contact
 route not established). Any reply must be recorded here with its date and scope before a clip is used.
+
+**What an article by Vaak's founder says (read 2026-12-20 in the built-in browser;
+Medium, "Listening with the Eyes", Shreeraam Shankar, 28 Jul 2025).** Summarised, not copied:
+- Vaak curates and presents **archival concerts from the 1950s and 60s**, with designed posters.
+  The article's embedded videos indicate the recordings are **published as YouTube videos**; it
+  says 288 videos had been published as of that date and mentions a Vaak "Revive" series on YouTube.
+- Vaak also keeps a repository of concert and portrait **photographs**.
+- Some recordings appear to be **shared by collectors** (one is credited to a named individual), so
+  Vaak may not itself hold the rights to what it publishes. This is an inference.
+- **Not stated:** any licence, copyright statement, permission process, research-use or data-access
+  policy, download option, partner arrangement, or contact route.
+
+**Fit with our needs (assessment, not established):**
+- The material is full-ensemble concert audio from historic tapes (vocal plus violin, mridangam, etc.),
+  not isolated vocals, so it would need vocal separation and may be noisy; the Demucs step already
+  exists but its results on 1950s tapes are untested.
+- Rights are the likelier obstacle than access: unpublished concert tapes can have several
+  rights-holders (performers' estates, the tape owner), and a YouTube video is for streaming. Copying
+  audio from YouTube is not assumed permissible; no step in this repository does it.
+- A possibly useful, lower-risk ask is a **listing** (raga, composition, performer, venue, year) for
+  concerts that include Abhogi, which would show whether any independent Abhogi compositions exist
+  before any audio question arises. Whether such a listing exists is not established.

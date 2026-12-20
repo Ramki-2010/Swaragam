@@ -5,6 +5,10 @@ has been sent by the assistant. **Contact route: not established** (the Vaak sit
 could not be read; use the contact route on their own site). Fill the bracketed
 placeholders. Not legal advice.
 
+**Updated 2026-12-20:** after reading a Vaak founder's article (`LICENCE_PREP.md` s.13): Vaak appears to
+present archival 1950s-60s concerts as YouTube videos, possibly shared by collectors, so questions 4 and
+4b ask about rights ownership and a listing.
+
 **Why this exists.** Q-001B-B (Abhogi) is blocked because all 7 Abhogi clips come
 from 2 compositions; new independent recordings are needed, and any new clip needs a
 written licence or release (ADR-022; `LICENCE_PREP.md`). Whether Vaak's holdings
@@ -19,7 +23,7 @@ Dear [Name / the Vaak team],
 I am [your name], an independent researcher building Swaragam, an open-source system
 that studies how Carnatic ragas can be recognised from audio
 (code: github.com/Ramki-2010/Swaragam). I would be grateful for your guidance on
-whether recordings from your archive could be used in this research, and on what
+whether recordings from the Vaak archive could be used in this research, and on what
 terms.
 
 My need is specific: independent recordings of **public-domain compositions** in
@@ -35,8 +39,13 @@ Could you tell me:
 3. Whether I may keep derived data (for example pitch contours and statistics) and
    publish **results and checksums** without redistributing any audio. My repository
    will not contain third-party audio.
-4. How performers' rights are handled, and whether you can put me in touch with
-   rights-holders where permission is needed.
+4. Whether Vaak holds the rights to the recordings it publishes, or whether they are
+   shared by collectors or families who hold them, and whom I should ask for
+   permission in each case.
+4b. Whether your video descriptions or records list the raga, composition, performers,
+   venue and year, and whether you could share a **listing of concerts that include
+   Abhogi** (no audio), so I can see whether suitable independent compositions exist
+   before asking anything further.
 5. Whether a separate agreement would be possible if the work later became
    commercial. Nothing is commercial now; I would rather ask openly than assume.
 6. How you would like the archive credited.
