@@ -52,7 +52,7 @@ Output: { "final": str, "ranking": list, "margin": float, "confidence_tier": str
 | Script | Responsibility |
 |---|---|
 | `recognize_raga_v12.py` | Inference engine (72-bin, IDF x Variance) |
-| `aggregate_all_v12.py` | Build raga models (with MIN_CLIPS guardrail) |
+| `aggregate_all_v12.py` | Build raga models (with MIN_CLIPS guardrail; L-056 input checks added 2026-12-20, output byte-identical) |
 | `extract_pitch_batch_v12.py` | Pitch extraction + feature creation |
 | `batch_evaluate.py` | Evaluation on seed dataset (with per-file timeout) |
 | `batch_evaluate_random.py` | Evaluation on unknown clips |

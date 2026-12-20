@@ -290,6 +290,31 @@
   still relies on the step being followed, not an actual git hook — a
   real pre-commit hook remains the stronger fix and is not yet built.
 
+### BUG-019: Five Thodi Clips Were Extracted by a Different Pipeline (No Stability Gate) Under the Same Feature Version
+- **Status**: OPEN (recorded 2026-12-20; nothing fixed, no feature or baseline changed)
+- **Found**: 2026-12-20, extraction-reproducibility test (`scripts/sandbox_q004_extraction_reproducibility.py`,
+  commit `e587af1`; results `run_20261220_230018_q004_extraction_repro`, gitignored).
+- **Description**: Re-extracting all 70 clips with the production extractor
+  (`extract_pitch_batch_v12.py`, Python 3.14.7, librosa 0.11.0) reproduced 64 stored
+  feature files byte for byte. Five Thodi clips (`05-Koluvamaregada-MalladiBros`,
+  `19b_FILLER_gajavadana_thodi_krithi-ssi-c09`, `MS Subbulakshmi-Dasharathi Ni Runamu-...`,
+  `kamalambike`, `nI-vantidaivamu-HydBros`) match on `f0`, `voiced_flag` and `sa_hz`
+  but not on `cents_gated` / `gating_ratio`. Their stored `window_size`,
+  `drift_threshold` and `voiced_ratio_threshold` are 0. The committed script
+  `scripts/extract_new_thodi.py` writes exactly that: cents of **all** voiced frames
+  with no stability gate, and `gating_ratio = voiced / frames`. Gated-frame counts,
+  stored vs production: 13347 vs 9994, 9669 vs 7432, 11615 vs 8697, 13519 vs 9308,
+  9947 vs 7263. All five carry `feature_version` v1.2, the same stamp as the gated files.
+- **Effect (not measured)**: 5 of the 70 canonical clips, and 5 of the 11 Thodi clips,
+  enter the canonical LOO with ungated cents, so their PCD and dyads differ from what
+  production extraction gives. Whether this changes 25/14/31 was **not computed**.
+- **Cause**: a second extractor with the same version stamp. Why it was written that
+  way is not established.
+- **Not done**: no file moved or regenerated. A counterfactual (canonical LOO with
+  production-gated features for these five) would be a new experiment needing a
+  pre-registration and the researcher's approval (CLAUDE.md 17a).
+- **Lessons**: L-058.
+
 ### BUG-001: Missing Constants in recognize_raga_v12.py
 - **Resolved**: 2026-02-16
 - **Fix**: Added MIN_STABLE_FRAMES=5, ALPHA=0.5, EPS=1e-8 to CONFIG.

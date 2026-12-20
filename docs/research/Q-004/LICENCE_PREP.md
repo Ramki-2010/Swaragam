@@ -321,3 +321,36 @@ runs the canonical LOO and compares the totals. On the researcher's machine all
 **Open.** Extraction-determinism test; the 25 unestablished clips; the
 `Brochevarevarura` label; MTG/UPF's position on which Saraga licence governs;
 Dunya terms (503); legal advice before any commercial use.
+
+---
+
+## 12. Extraction reproducibility (2026-12-20)
+
+Script `scripts/sandbox_q004_extraction_reproducibility.py` (commit `e587af1`, clean tree);
+results `run_20261220_230018_q004_extraction_repro` (gitignored). It imports the production `process_file` unchanged, re-points
+only its output folder at a new directory, re-extracts all 70 manifest clips on Python
+3.14.7 / numpy 2.3.2 / librosa 0.11.0, and compares each file with the stored cache key by
+key. The real cache fingerprint was identical before and after (76 files).
+
+**Observed**
+- **64 of 70 clips are byte-identical** in every key (all 18 Varnam, 26 of 27 Saraga, 20 of
+  25 unestablished, including the two `.mp4` clips). No value-identical-but-different-bytes
+  case and no small float drift appeared: a clip either matched exactly or differed for a
+  structural reason, below. 72-bin PCD exactly identical for those 64.
+- **5 Thodi clips** (BUG-019): `f0`, `voiced_flag`, `sa_hz` byte-identical (so the stored features
+  do come from the current seed audio), but `cents_gated`, `gating_ratio` and the stored gating
+  parameters differ: they were made by `scripts/extract_new_thodi.py` (no stability gate).
+- **`Nannu Brova Neeku.vocal`**: `f0` differs in 9272 of 15504 frames, so the stored feature
+  was **not** extracted from the current seed file `Nannu Brova Neeku.demucs-vocal.wav`. A
+  follow-up re-extraction from the Saraga zip's `multitrack-vocal.mp3` stem reproduced the
+  stored file **byte for byte in every key**. So its source is established at byte level, but
+  it is the stem, not the seed file the manifest listed.
+
+**Reading**
+- Interpretation: extraction itself is reproducible across the Python 3.10 to 3.14 move for
+  the 64 gated-pipeline clips, which is stronger than the earlier 6-file sample.
+- Not established: whether the 5 ungated Thodi features change the canonical 25/14/31 (not
+  computed), and why the separate extractor was used.
+- **Consequence for `benchmark.py`:** extraction from audio can now be tested end to end
+  for 64 clips, but a full audio-to-figure run would not reproduce the stored features for
+  6 of 70, so it is **not** added; ADR-016's clean-clone requirement stays unmet.

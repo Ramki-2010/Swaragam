@@ -840,3 +840,19 @@
 - **Impact**: The stale conclusion contradicted the project record and the 3.10
   rebuild had to be retired. Recorded in `docs/START_HERE.md` (reading order step
   3) and CLAUDE.md section 9.
+
+### L-058: The Same Version Stamp Does Not Mean the Same Pipeline -- Re-Extract Before Trusting a Cache
+- **Date**: 2026-12-20
+- **Context**: Every stored feature file carries `feature_version` v1.2. Re-extracting the
+  70 canonical clips with the production extractor into a new directory showed 64 byte-identical
+  and 5 Thodi files that were produced by `extract_new_thodi.py`: no stability gate, gating
+  parameters stored as 0 (BUG-019). A sixth, `Nannu Brova Neeku.vocal`, was not made from the
+  seed file now beside it; it reproduces byte for byte from the Saraga zip's multitrack vocal stem.
+  Neither was visible from file names, counts or the version stamp.
+- **Rule**: A version stamp must change when the extraction behaviour changes, and a cache
+  must record enough to show how each file was produced. Before relying on a cache, re-extract
+  into a NEW directory with the production code and compare key by key; read stored parameters
+  of 0 or missing as a red flag; never write into the real cache to test it.
+- **Impact**: 5 of 70 canonical clips use a different feature definition under one stamp. The
+  effect on the baseline is not yet measured. 64 of 70 reproducing exactly is the first
+  full-population evidence that extraction reproduces on Python 3.14.

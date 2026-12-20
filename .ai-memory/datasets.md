@@ -17,6 +17,7 @@
   | Kalyani | 14 | 6 clean wav + 4 varnam + 2 stems + 2 demucs |
   | Shankarabharanam | 9 | 6 clean wav + 1 stem + 2 demucs |
   | Thodi | 11 | 3 stems + 2 demucs (old) + 5 demucs (new external) |
+  <!-- Note 2026-12-20: the 5 external Thodi clips' features were made by scripts/extract_new_thodi.py with no stability gate (BUG-019); the other 65 clips by extract_pitch_batch_v12.py. Their pitch tracks reproduce byte for byte from the current seed audio. -->
   | Mohanam | 10 | 4 varnam + 2 demucs + 4 additional (Zenodo) |
   <!-- Note 2026-12-20: the provenance trace (docs/research/Q-004/LICENCE_PREP.md section 8) does not support "Zenodo" for the 4 additional Mohanam clips; original line left as written. -->
   <!-- Correction 2026-12-20: the byte-level check (LICENCE_PREP section 10) shows 5 of the 6 non-varnam Mohanam clips are Saraga recordings (Saraga is hosted on Zenodo, so "Zenodo" was loosely right); only `mohanam kirthi` has no established source. -->

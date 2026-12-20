@@ -22,6 +22,10 @@
   Saraga licence conflict narrowed, not resolved; Dunya unread (503).
 - Built `docs/benchmark/manifest.csv`, `docs/benchmark/README.md`, `benchmark.py` and
   `scripts/build_benchmark_manifest.py` (LICENCE_PREP section 11).
+- Extraction-reproducibility test run (LICENCE_PREP s.12): 64 of 70 clips re-extract byte-identical;
+  5 external Thodi clips were made by an ungated extractor under the same stamp (BUG-019, L-058);
+  `Nannu Brova Neeku.vocal`'s stored feature comes from a Saraga stem. Effect on the baseline NOT computed.
+- L-056 input checks added to `scripts/aggregate_all_v12.py` (output byte-identical; empty input exits 1).
 - Clip provenance traced and byte-checked against the researcher's own archives
   (`G:\\Swaragam\\Datasets\\Audio`; `scripts/sandbox_q004_provenance_trace.py`; results in
   LICENCE_PREP sections 8 and 10): 25 of 70 clips have no established source or licence.
@@ -35,11 +39,12 @@
 ## Open decisions and next steps (nothing authorised)
 - Q-004 follow-ups (ADR-022 "Consequence"): manifest and `benchmark.py` are built
   (LICENCE_PREP section 11; they do not satisfy ADR-016's clean-clone requirement);
-  test whether extraction reproduces the stored features;
   retry the Dunya terms (site gave 503 on 2026-12-20); a written MTG/UPF position on which Saraga licence governs; qualified legal advice
   before any commercial use; any contact with MTG/UPF.
 - `Brochevarevarura`: **decided 2026-12-20** -- stays flagged in the frozen baseline,
   excluded in the next dataset version (PROJECT_STATUS; dataset-chronicle).
+- BUG-019 follow-up (undecided, needs pre-registration): whether production-gated features for the 5 Thodi clips
+  change the canonical 25/14/31.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
   Phase 1-B correction note remain the researcher's decisions.
 - `scripts/aggregate_all_v12.py` still has no L-056 checks.

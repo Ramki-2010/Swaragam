@@ -14,7 +14,11 @@ It verifies your seed files against the manifest, checks that a feature file
 exists for each clip, then runs `scripts/sandbox_loo_v131_canonical.py` and
 compares the totals with the canonical figure in `PROJECT_STATUS.md`. It does
 **not** extract features from audio, and the figure is reproduced only on a
-machine that holds all 70 seed files and their features. It does not satisfy
+machine that holds all 70 seed files and their features. Re-extraction was tested
+separately (`docs/research/Q-004/LICENCE_PREP.md` s.12): 64 of 70 clips reproduce
+byte for byte; 5 Thodi clips were produced by a different ungated extractor
+(BUG-019) and 1 Abhogi clip's stored feature comes from a Saraga stem, so an
+audio-to-figure run would not reproduce the stored features for those 6. It does not satisfy
 ADR-016's "one command from a clean clone"; that stays unmet (ADR-022).
 
 ## Where the clips come from (by `source_group`)

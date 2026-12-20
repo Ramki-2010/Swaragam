@@ -101,6 +101,13 @@ config changes* chronologically — a distinct axis. Generated 2026-07-11.
   content in the Mohanam profile is an inference; it was not measured.
 - No clip moved, no accuracy recomputed.
 
+## 2026-12-20 -- Extraction-reproducibility test (no composition change)
+- Re-extracting all 70 clips into a new directory reproduced 64 stored feature files byte
+  for byte. 5 external Thodi clips were produced by a different, ungated pipeline
+  (BUG-019); 1 Abhogi clip's stored feature comes from a Saraga stem, not the seed file now
+  beside it. Detail: `docs/research/Q-004/LICENCE_PREP.md` s.12.
+- No clip moved, no feature changed, no accuracy recomputed.
+
 ## Known Gaps in This Chronicle
 
 - Exact clip count/composition at 2026-02-15 project start: [TBD].

@@ -29,6 +29,17 @@ LICENCE = {
                "4301737 v1.5; conflict unresolved (LICENCE_PREP s.9)"),
     "unestablished": "not established; no licence statement covers this clip",
 }
+# Findings of scripts/sandbox_q004_extraction_reproducibility.py (docs/research/Q-004/
+# LICENCE_PREP.md s.12); recorded here so they appear in the manifest.
+UNGATED_THODI = {
+    "05-Koluvamaregada-MalladiBros", "19b_FILLER_gajavadana_thodi_krithi-ssi-c09",
+    "MS Subbulakshmi-Dasharathi Ni Runamu-Adi-Todi-Thyagaraja", "kamalambike",
+    "nI-vantidaivamu-HydBros"}
+UNGATED_NOTE = ("stored features made by extract_new_thodi.py with no stability gate "
+                "(BUG-019); pitch track reproduces from this seed file, gated cents do not")
+NANNU = "Nannu Brova Neeku.vocal"
+NANNU_NOTE = ("stored features reproduce byte-for-byte from the archive's "
+              "multitrack-vocal stem, NOT from this seed file (a different audio)")
 FIELDS = ["clip", "raga_label", "source_group", "evidence", "source_archive",
           "source_entry", "seed_file", "seed_size", "seed_sha256",
           "licence_status", "label_note"]
@@ -87,10 +98,21 @@ def main():
                     "dataset version (researcher decision 2026-12-20)")
         if how:
             note = (note + "; " if note else "") + how
+        if r["clip"] in UNGATED_THODI:
+            note = (note + "; " if note else "") + UNGATED_NOTE
+        entry = r["source_entry"]
+        if r["clip"] == NANNU:
+            sidx = prov.index_saraga_zip()
+            stem = [i.filename for k, i in sidx[prov.norm("Nannu Brova Neeku")]
+                    if k == "multitrack-vocal"]
+            assert len(stem) == 1, "expected one multitrack-vocal entry"
+            entry = stem[0]
+            ev = "stored features byte-reproduce from archive stem entry"
+            note = (note + "; " if note else "") + NANNU_NOTE
         out.append(dict(
             clip=r["clip"], raga_label=r["raga"], source_group=group, evidence=ev,
             source_archive=r["source_archive"] if group != "unestablished" else "",
-            source_entry=r["source_entry"] if group != "unestablished" else "",
+            source_entry=entry if group != "unestablished" else "",
             seed_file=os.path.relpath(sp, SEED).replace("\\", "/"),
             seed_size=os.path.getsize(sp), seed_sha256=sha256(sp),
             licence_status=LICENCE[group], label_note=note))

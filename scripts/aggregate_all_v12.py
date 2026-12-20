@@ -30,6 +30,14 @@ os.makedirs(PCD_DIR, exist_ok=True)
 os.makedirs(DYAD_DIR, exist_ok=True)
 
 
+def _require(cond, msg):
+    """L-056: empty or degenerate input must fail loudly, never produce a
+    plausible-looking (empty) aggregation. Explicit raise, not `assert`, so
+    `python -O` cannot strip it."""
+    if not cond:
+        raise RuntimeError("L-056 INPUT CHECK FAILED: " + msg)
+
+
 # =========================
 # PCD FROM GATED CENTS
 # =========================
@@ -148,6 +156,9 @@ def aggregate_all():
 
         pcd = compute_pcd_from_gated(cents_gated)
         up, down, transitions = compute_directional_dyads_from_gated(cents_gated)
+        _require(np.all(np.isfinite(pcd)) and np.all(np.isfinite(up))
+                 and np.all(np.isfinite(down)),
+                 f"non-finite PCD/dyad for {fname}")
 
         raga_pcds.setdefault(raga, []).append(pcd)
         raga_up.setdefault(raga, []).append(up)
@@ -156,6 +167,12 @@ def aggregate_all():
         raga_transitions.setdefault(raga, []).append(transitions)
 
         clip_counts[raga] = clip_counts.get(raga, 0) + 1
+
+    _require(total_files_seen > 0,
+             f"no .npz feature files in {FEATURES_DIR}")
+    _require(len(raga_pcds) > 0,
+             f"0 usable clips from {total_files_seen} files "
+             f"({skipped_files} skipped: wrong feature version or low gating)")
 
     # =========================
     # FILTER: exclude ragas with too few clips (BUG-011)
@@ -178,6 +195,10 @@ def aggregate_all():
                 raga, count, MIN_CLIPS_PER_RAGA - count))
         print()
 
+    _require(len(raga_pcds) > 0,
+             f"no raga has >= {MIN_CLIPS_PER_RAGA} clips; refusing to write "
+             "an empty aggregation")
+
     # =========================
     # SAVE PER RAGA
     # =========================
@@ -185,6 +206,8 @@ def aggregate_all():
 
         mean_pcd = np.mean(raga_pcds[raga], axis=0)
         std_pcd = np.std(raga_pcds[raga], axis=0)
+        _require(mean_pcd.shape == (N_BINS,) and np.all(np.isfinite(mean_pcd)),
+                 f"bad mean PCD for {raga}")
 
         mean_up = np.mean(raga_up[raga], axis=0)
         mean_down = np.mean(raga_down[raga], axis=0)
