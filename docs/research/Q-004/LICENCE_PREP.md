@@ -386,6 +386,9 @@ Medium, "Listening with the Eyes", Shreeraam Shankar, 28 Jul 2025).** Summarised
 - Rights are the likelier obstacle than access: unpublished concert tapes can have several
   rights-holders (performers' estates, the tape owner), and a YouTube video is for streaming. Copying
   audio from YouTube is not assumed permissible; no step in this repository does it.
+- **Contact route (checked 2026-12-21):** the Instagram account `@vaak_foundation` exists and links to the
+  YouTube channel; no email is printed on the YouTube, Instagram or Facebook pages read, and an email
+  supplied in chat is **unconfirmed**. See the draft's contact section.
 - A possibly useful, lower-risk ask is a **listing** (raga, composition, performer, venue, year) for
   concerts that include Abhogi, which would show whether any independent Abhogi compositions exist
   before any audio question arises. Whether such a listing exists is not established.

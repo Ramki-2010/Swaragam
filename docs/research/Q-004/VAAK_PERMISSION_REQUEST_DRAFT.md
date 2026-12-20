@@ -1,9 +1,18 @@
 # Draft permission request to the Vaak archive (DRAFT -- NOT SENT)
 
-**Status 2026-12-20.** A draft for the researcher to review, edit and send. Nothing
-has been sent by the assistant. **Contact route: not established** (the Vaak site
-could not be read; use the contact route on their own site). Fill the bracketed
-placeholders. Not legal advice.
+**Status 2026-12-21.** A draft for the researcher to review, edit and send. Nothing
+has been sent by the assistant. Fill the bracketed placeholders. Not legal advice.
+
+**Contact route, as checked 2026-12-21** (public pages read by a subagent):
+- **Instagram `@vaak_foundation`: confirmed to exist** (profile content loaded; it links to the
+  YouTube channel `youtube.com/@vaak_foundation`). Direct message is the best-verified route.
+- YouTube channel page and Facebook page: only a placeholder rendered; no contact shown.
+- **No email address is printed on any of the four pages read.** An email address was supplied in
+  chat from a third-party answer; it is **not confirmed** by any official page and is deliberately
+  not recorded here. Confirm it on a Vaak page before using it.
+- Contact the organisation's own channel first; do not use a team member's personal account.
+- An address of a different "VaaK Foundation" (an unrelated environmental organisation) exists;
+  check that you have the Carnatic archive.
 
 **Updated 2026-12-20:** after reading a Vaak founder's article (`LICENCE_PREP.md` s.13): Vaak appears to
 present archival 1950s-60s concerts as YouTube videos, possibly shared by collectors, so questions 4 and
@@ -59,8 +68,16 @@ With respect,
 
 ---
 
+## Short version for a direct message (Instagram), if you prefer to start brief
+> Hello Vaak team, I'm [name], an independent researcher working on an open-source study of Carnatic
+> raga recognition (github.com/Ramki-2010/Swaragam). I'm looking for independent recordings of
+> public-domain compositions, especially in Abhogi, for research use. Could you tell me whether
+> Vaak holds the rights to its concerts or whether collectors do, whether a no-audio listing of
+> concerts that include Abhogi exists, and how research use could be agreed? I would of course
+> credit Vaak and use nothing beyond what you permit. Thank you.
+
 ## Before sending (checklist for the researcher)
-- [ ] Add the contact route from the Vaak site (not established here).
+- [ ] Choose the route (Instagram DM first is the best-verified); confirm any email on a Vaak page.
 - [ ] Decide how to describe future commercial intent (point 5 is deliberately open).
 - [ ] Confirm you are happy to name the public repository.
 - [ ] Keep every reply; record any permission in `docs/research/Q-004/LICENCE_PREP.md`

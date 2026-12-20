@@ -48,7 +48,7 @@
   changed outcome near the 0.001 margin boundary (see `.ai-memory/bugs.md`). Cache and baseline untouched;
   fixing the five clips is for the next dataset version.
 - Q-001B-B (Abhogi) data: Vaak's site could not be read; a founder's article says it presents archival
-  1950s-60s concerts as YouTube videos (no licence terms stated). A permission request is DRAFTED, not sent
+  1950s-60s concerts as YouTube videos (no licence terms stated). A permission request is DRAFTED, not sent (contact: Instagram @vaak_foundation confirmed; no email confirmed)
   (`docs/research/Q-004/VAAK_PERMISSION_REQUEST_DRAFT.md`). Sending it is the researcher's step.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
   Phase 1-B correction note remain the researcher's decisions.
