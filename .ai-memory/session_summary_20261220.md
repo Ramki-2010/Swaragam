@@ -43,8 +43,8 @@
   before any commercial use; any contact with MTG/UPF.
 - `Brochevarevarura`: **decided 2026-12-20** -- stays flagged in the frozen baseline,
   excluded in the next dataset version (PROJECT_STATUS; dataset-chronicle).
-- BUG-019 follow-up (undecided, needs pre-registration): whether production-gated features for the 5 Thodi clips
-  change the canonical 25/14/31.
+- BUG-019 diagnostic: pre-registration DRAFTED (`docs/research/BUG-019/PRE_REGISTRATION.md`), awaiting
+  the researcher's approval and verdict labels; no script exists; nothing run.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
   Phase 1-B correction note remain the researcher's decisions.
 - `scripts/aggregate_all_v12.py` still has no L-056 checks.

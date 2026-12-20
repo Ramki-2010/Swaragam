@@ -311,8 +311,8 @@
 - **Cause**: a second extractor with the same version stamp. Why it was written that
   way is not established.
 - **Not done**: no file moved or regenerated. A counterfactual (canonical LOO with
-  production-gated features for these five) would be a new experiment needing a
-  pre-registration and the researcher's approval (CLAUDE.md 17a).
+  production-gated features for these five) is drafted as a pre-registration,
+  `docs/research/BUG-019/PRE_REGISTRATION.md` (2026-12-20, **not authorised, not run**).
 - **Lessons**: L-058.
 
 ### BUG-001: Missing Constants in recognize_raga_v12.py
