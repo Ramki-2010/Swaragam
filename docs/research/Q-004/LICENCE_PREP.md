@@ -354,3 +354,7 @@ key. The real cache fingerprint was identical before and after (76 files).
 - **Consequence for `benchmark.py`:** extraction from audio can now be tested end to end
   for 64 clips, but a full audio-to-figure run would not reproduce the stored features for
   6 of 70, so it is **not** added; ADR-016's clean-clone requirement stays unmet.
+
+**Update 2026-12-20 (later):** the BUG-019 diagnostic measured whether the five ungated Thodi clips
+change the baseline: 25/14/31 became 25/13/32 (label Indeterminate); details in `.ai-memory/bugs.md`.
+The "not computed" statement above is the state at the time it was written.

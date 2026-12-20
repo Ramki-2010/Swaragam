@@ -43,8 +43,10 @@
   before any commercial use; any contact with MTG/UPF.
 - `Brochevarevarura`: **decided 2026-12-20** -- stays flagged in the frozen baseline,
   excluded in the next dataset version (PROJECT_STATUS; dataset-chronicle).
-- BUG-019 diagnostic: pre-registration DRAFTED (`docs/research/BUG-019/PRE_REGISTRATION.md`), awaiting
-  the researcher's approval and verdict labels; no script exists; nothing run.
+- BUG-019 diagnostic RUN (approved as written; `docs/research/BUG-019/PRE_REGISTRATION.md`, script
+  `scripts/sandbox_bug019_ungated_thodi.py`): 25/14/31 became 25/13/32, label Indeterminate; five clips
+  changed outcome near the 0.001 margin boundary (see `.ai-memory/bugs.md`). Cache and baseline untouched;
+  fixing the five clips is for the next dataset version.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
   Phase 1-B correction note remain the researcher's decisions.
 - `scripts/aggregate_all_v12.py` still has no L-056 checks.

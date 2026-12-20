@@ -107,6 +107,8 @@ config changes* chronologically — a distinct axis. Generated 2026-07-11.
   (BUG-019); 1 Abhogi clip's stored feature comes from a Saraga stem, not the seed file now
   beside it. Detail: `docs/research/Q-004/LICENCE_PREP.md` s.12.
 - No clip moved, no feature changed, no accuracy recomputed.
+- **Later the same day:** the BUG-019 diagnostic (swap in memory only) gave 25/13/32 against 25/14/31,
+  label Indeterminate; the cache and the frozen baseline were not changed (`.ai-memory/bugs.md`).
 
 ## Known Gaps in This Chronicle
 

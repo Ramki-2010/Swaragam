@@ -313,6 +313,28 @@
 - **Not done**: no file moved or regenerated. A counterfactual (canonical LOO with
   production-gated features for these five) is drafted as a pre-registration,
   `docs/research/BUG-019/PRE_REGISTRATION.md` (2026-12-20, **not authorised, not run**).
+- **Diagnostic executed 2026-12-20** (`docs/research/BUG-019/PRE_REGISTRATION.md`, approved as
+  written; script `scripts/sandbox_bug019_ungated_thodi.py`, commit `75b7e49`; results `run_20261220_234344_bug019`,
+  gitignored; all controls passed). D0 = stored cache, D1 = same 70 with the five Thodi clips
+  swapped in memory for the production-gated re-extractions.
+  - **Observed:** D0 25/14/31 (control reproduced; Bhairavi 1/6/4); **D1 25/13/32**; argmax top-1
+    40 vs 39 of 70. Per raga D0 to D1: Bhairavi 1/6/4 to 1/5/5, Kalyani 6/2/6 to 7/2/5, Thodi
+    5/2/4 to 4/2/5, the rest unchanged. Paired: 2 UNKNOWN to correct, 2 correct to UNKNOWN,
+    1 wrong to UNKNOWN; no correct-to-wrong or wrong-to-correct. Five clips change outcome
+    (two Kalyani varnam/clean clips, `Sanjay Subrahmanyan - Sri Raghuvara Sugunaalaya`,
+    `Thappi Bratikipova`); **none of them is one of the five swapped clips**, whose own
+    outcomes are unchanged. Every flipped clip's margin crosses the 0.001 `MIN_MARGIN_FINAL`
+    boundary (for example 0.00101 to 0.00098).
+  - **Pre-registered label: Indeterminate** (change in correct 0, in wrong -1; Benign needs no
+    clip to change; Material needs |change| >= 3). The label is a sensitivity label, not an
+    accuracy verdict. Five clips (7%) changing is more than the table's informal "one or two
+    clips"; the rule as written is applied and not re-labelled.
+  - **Interpretation (not a diagnosis):** the five ungated clips move the totals by one clip, but
+    the UNKNOWN calls near the 0.001 boundary are fragile to a small change in the Thodi model
+    and the IDF x Variance weights. This does not say which featurisation is better and must not
+    be used to choose one.
+  - **Not done:** nothing in the cache or baseline changed; the five are not corrected. The fix
+    belongs to the next dataset version (a decision for the researcher).
 - **Lessons**: L-058.
 
 ### BUG-001: Missing Constants in recognize_raga_v12.py

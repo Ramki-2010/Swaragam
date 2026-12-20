@@ -856,3 +856,7 @@
 - **Impact**: 5 of 70 canonical clips use a different feature definition under one stamp. The
   effect on the baseline is not yet measured. 64 of 70 reproducing exactly is the first
   full-population evidence that extraction reproduces on Python 3.14.
+- **Update 2026-12-20 (later the same day):** the BUG-019 diagnostic measured the effect: swapping
+  the five clips for production-gated features moved the baseline from 25/14/31 to 25/13/32, with
+  five clips changing outcome near the 0.001 margin boundary and none of the five swapped clips
+  changing (`.ai-memory/bugs.md`). Original text above is unchanged.
