@@ -165,9 +165,10 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   that this kriti uses kakali nishada is **not** supported by the two pages
   read). **Still not relabelled.** Relabelling to Kamas would drop the clip from
   the 7-raga set (Kamas has fewer than 5 clips), changing Mohanam to 9 clips and
-  the baseline; **not computed.** Proposed handling, not decided: keep it flagged
-  as disputed in the frozen 70-clip baseline and exclude it in a next dataset
-  version.
+  the baseline; **not computed.** **Researcher decision 2026-12-20:** keep it flagged
+  as disputed in the frozen 70-clip baseline (canonical figure unchanged) and
+  exclude it in the next dataset version (a new dataset definition, needing its own
+  pre-registration; also logged in `.ai-memory/dataset-chronicle.md`).
 
 ---
 

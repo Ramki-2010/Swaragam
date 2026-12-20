@@ -89,6 +89,18 @@ config changes* chronologically — a distinct axis. Generated 2026-07-11.
   overrides remain; uniform 0.8/0.2 global weight.
 - 3 ragas staged below guardrail: Kamboji(3), Madhyamavati(2), Hamsadhvani(1).
 
+## 2026-12-20 -- Brochevarevarura label decision (no composition change)
+- The Mohanam-labelled clip `Brochevarevarura` is byte-identical to a Saraga stem
+  whose Saraga raga is Kamas; two external pages (Wikipedia, karnatik.com) place
+  the kriti in Khamas. Evidence and limits: PROJECT_STATUS (Q-003 row note) and
+  `docs/research/Q-004/LICENCE_PREP.md` s.10.
+- **Researcher decision 2026-12-20:** keep the clip, **flagged as disputed**, in the
+  frozen 70-clip v1.3.2 baseline (canonical figure unchanged); **exclude it in the
+  next dataset version**. The next dataset version is a new dataset definition and
+  needs its own pre-registration. The expectation that removal avoids Kamas pitch
+  content in the Mohanam profile is an inference; it was not measured.
+- No clip moved, no accuracy recomputed.
+
 ## Known Gaps in This Chronicle
 
 - Exact clip count/composition at 2026-02-15 project start: [TBD].

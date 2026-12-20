@@ -82,8 +82,9 @@ def main():
         if r["clip"].startswith("Brochevarevarura"):
             note = ("DISPUTED LABEL: byte-identical to a Saraga stem whose Saraga "
                     "raga is Kamas; Wikipedia and karnatik.com also place the kriti "
-                    "in Khamas (Mysore Vasudevachar); labelled Mohanam here; not "
-                    "relabelled (researcher's decision)")
+                    "in Khamas (Mysore Vasudevachar); labelled Mohanam here; kept "
+                    "flagged in the frozen baseline and to be excluded in the next "
+                    "dataset version (researcher decision 2026-12-20)")
         if how:
             note = (note + "; " if note else "") + how
         out.append(dict(
