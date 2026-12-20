@@ -1,5 +1,11 @@
 # BUG-019 diagnostic -- pre-registration (DRAFT 2026-12-20, **NOT EXECUTED, NOT AUTHORISED**)
 
+> **Update 2026-12-20: APPROVED as written by the researcher** ("Approve the design and
+> labels as-is, and have it write and run the script"), no changes. Script
+> `scripts/sandbox_bug019_ungated_thodi.py`; results will be recorded in
+> `.ai-memory/bugs.md` (BUG-019). The text below is the unchanged pre-registration;
+> "DRAFT / NOT AUTHORISED" describes the state at design time.
+
 **Status.** Draft for the researcher's review. Designing a phase does not
 authorise running it (CLAUDE.md 17a). No script exists; it is written and
 committed **before** the run, as in Phases 1-D to 1-F. Verdict rules in section 7
