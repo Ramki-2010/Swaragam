@@ -195,3 +195,37 @@ added beside the original line in `datasets.md`.
   piece.
 - Origin of the 26 unestablished clips could be recovered from the researcher's
   own records (download history, the `H:` drive); that is not in the repository.
+
+---
+
+## 9. Terms read 2026-12-20 (second-hand: fetched by subagents, not by me)
+
+| Source | What it says | Gaps |
+|---|---|---|
+| Zenodo record 1256126 (concept DOI) | Resolves to the one listed version, v1.5 (recid 4301737): `license.id = cc-by-nc-sa-4.0`, `access_right = open`, no `rights` text, no redistribution or commercial-use statement. The record asks users to email mtg-info@upf.edu about their research use (a request, not a licence term). | `/versions` endpoint returned 404, so no other versions' licences could be listed; only one version appears in `relations.version` |
+| Saraga site (`mtg.github.io/saraga/`, home page last updated 04 Apr 2022) and GitHub `LICENSE.md` | Audio, manual and automatic annotations: **CC BY-NC 4.0** (verbatim from `LICENSE.md`); code: AGPL-3.0. "ShareAlike"/"SA" appears on **no page read**. No separate licence is stated for editorial metadata or derived files (pitch, tonic). The site says the data can be downloaded directly from Zenodo (record 4301737) and lists mirdata and compiam loaders; the PyCompMusic-API scripts are marked discontinued. No API token or form is mentioned on the pages read. Cite Srinivasamurthy et al., Empirical Musicology Review 16(1), 2021. | Contact page and `contributors.md` not read. The repo's local `docs/access.md` still describes the Dunya token/form route, so the local copy is older than the site |
+| Dunya (`dunya.compmusic.upf.edu`) | **Not read.** The site returned HTTP 503 with `Retry-After: 3600`; no retry was made. pycompmusic (MIT code) requires a registered Dunya account and token; its README says nothing on audio download terms, redistribution, commercial use, derived data or rate limits. | Terms of use unknown; whether any exist is **not established** |
+
+### Reading (labelled)
+- **Observed:** the two Saraga licence statements still disagree. GitHub/site
+  say CC BY-NC (no SA); Zenodo v1.5 says CC BY-NC-SA. Reading the three sources
+  did **not** resolve the conflict; it narrowed it to those two statements.
+- **Inference (not established):** the Zenodo record's licence field may have been
+  set differently from the repository text; which one governs the audio is for
+  MTG/UPF to say. ADR-022's working assumption (plan on the stricter BY-NC-SA)
+  stands.
+- **Consequence for ADR-022 Option B:** Saraga audio is available as an open
+  Zenodo download (carnatic zip about 14.4 GB), so a fetch step would not
+  depend on Dunya's terms. That changes the Dunya question from "gates fetching"
+  to "relevant only if the API route is used". The size makes a one-command
+  benchmark heavy; it is a design point, not a decision.
+- **Opportunity:** that Zenodo zip is the source record that would let the 25
+  Saraga-derived clips be byte-verified (section 8). Downloading it needs the
+  researcher's permission (about 14.4 GB).
+
+### Still open (current)
+Dunya terms (retry after the 503 clears, or check the site directly); which
+Saraga licence governs (a written position from MTG/UPF would settle it);
+provenance of the 26 unestablished clips (researcher's own records); the
+Mohanam/Kamas label; the manifest and `benchmark.py`; qualified legal advice
+before any commercial use.
