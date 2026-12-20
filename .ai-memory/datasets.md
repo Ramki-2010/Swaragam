@@ -18,6 +18,7 @@
   | Shankarabharanam | 9 | 6 clean wav + 1 stem + 2 demucs |
   | Thodi | 11 | 3 stems + 2 demucs (old) + 5 demucs (new external) |
   | Mohanam | 10 | 4 varnam + 2 demucs + 4 additional (Zenodo) |
+  <!-- Note 2026-12-20: the provenance trace (docs/research/Q-004/LICENCE_PREP.md section 8) does not support "Zenodo" for the 4 additional Mohanam clips; original line left as written. -->
   | Kamboji | 3 | 3 real Kamboji (3 Harikambhoji removed to excluded/, BUG-013) |
   | Abhogi | 7 | 2 demucs + 5 varnams (Zenodo, extracted 2026-03-21) |
   | Saveri | 8 | 3 demucs/stems + 5 varnams (Zenodo, extracted 2026-03-21) |

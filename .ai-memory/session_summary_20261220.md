@@ -18,6 +18,8 @@
   design (Track 1 research benchmark now; Track 2 commercially cleared dataset,
   future, **not authorised**).
 - README ADR range and `docs/index.html` updated; Q-004 row updated.
+- Clip provenance traced (`scripts/sandbox_q004_provenance_trace.py`; results in
+  LICENCE_PREP section 8): 26 of 70 clips have no established source or licence.
 
 ## Environment and data needed
 - Interpreter: `D:\Swaragam\my_virtual_env_swarag\Scripts\python.exe` (CLAUDE.md §9),
@@ -27,8 +29,7 @@
 
 ## Open decisions and next steps (nothing authorised)
 - Q-004 follow-ups (ADR-022 "Consequence"): write the manifest and `benchmark.py`;
-  read the Dunya terms, Zenodo concept record 1256126 and the Saraga site; trace
-  provenance of the "clean wav" and "additional Zenodo" clips; qualified legal advice
+  read the Dunya terms, Zenodo concept record 1256126 and the Saraga site; qualified legal advice
   before any commercial use; any contact with MTG/UPF.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
   Phase 1-B correction note remain the researcher's decisions.

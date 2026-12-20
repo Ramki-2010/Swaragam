@@ -153,3 +153,46 @@ repository, not legal advice)
 Dunya terms of use, Zenodo concept record 1256126 and the Saraga site (to settle
 CC BY-NC vs BY-NC-SA); provenance of the "clean wav" and "additional Zenodo"
 clips; the manifest and `benchmark.py`; any contact with MTG/UPF.
+
+---
+
+## 8. Clip provenance trace (2026-12-20)
+
+Script: `scripts/sandbox_q004_provenance_trace.py` (read-only; the 70 clips are the
+canonical LOO population; output in the gitignored results folder). Evidence
+labels follow CLAUDE.md section 6: a filename alone never establishes provenance.
+
+| Source group | Clips | Evidence | What was checked |
+|---|---|---|---|
+| Carnatic Varnam (Zenodo 1257118) | 18 | **RECORD (byte-level)** | Each seed file's CRC32 and size equal the entry in the local `carnatic_varnam_1.0.zip`; the zip's size and md5 equal the Zenodo record's (md5 `6875c31c...f7673e`; the Zenodo values are second-hand, from the 2026-12-13 fetch) |
+| Saraga-derived (`.vocal`, `.vocal-s`, `.demucs-vocal`) | 25 | **METADATA** | A Saraga metadata JSON in `datasets/staging_metadata/` matches the title (and artist when the name carries one) and the raga. This ties the clip to a Saraga record, **not** to the audio bytes: the Saraga audio archive is not on this machine |
+| Saraga-derived, raga mismatch | 1 | PARTIAL | `Brochevarevarura.vocal` matches a Saraga record whose raga is `Kamas`; the clip is labelled Mohanam (already open, not relabelled) |
+| "clean wav" (`Bhairavi_clean_1-6`, `Kalyani_clean_1-6`, `Shankarabharanam_1-6`) | 18 | **NONE: origin not established** | Seed files exist; no committed record names who recorded them. `debug-playbook.md` calls them "Original seed ... clean vocal"; the project began 2025-12-26 |
+| Other named clips | 8 | **NONE: origin not established** | `05-Koluvamaregada-MalladiBros`, `19b_FILLER_gajavadana_thodi_krithi-ssi-c09`, `MS Subbulakshmi-Dasharathi Ni Runamu-...`, `kamalambike`, `nI-vantidaivamu-HydBros`, `Thodi kirthi`, `mohanam kirthi`, `Shloka Namaste Sarvalokaanam.vocal-s`. `datasets.md` records the five Thodi ones only as "external" mp3s on an `H:` drive path, with no URL or licence; the two `kirthi` seed files are `.mp4` |
+
+Totals reconcile: 18 + 25 + 1 + 18 + 8 = 70.
+
+### What this means for the licence statement
+- **18 clips** are covered by a verified source: CC BY-NC-ND 4.0 (Zenodo, second-hand).
+- **26 clips** are linked to a Saraga record (CC BY-NC per repo, CC BY-NC-SA per
+  Zenodo; unresolved), 25 by metadata only.
+- **26 clips (37%)** have **no established source or licence**. No licence
+  statement covers them, and nothing here supports a licence claim for them.
+
+### Documentation conflict found (reported, original line not rewritten)
+`.ai-memory/datasets.md` lists Mohanam as "4 varnam + 2 demucs + 4 additional
+(Zenodo)". The trace does not support "Zenodo" for those four: the Mohanam
+clips that are not varnam files are `Ashwath Narayanan - Evarura`,
+`Brochevarevarura`, `Chaitra Sairam - Rakta Ganapatim`, `Mati Matiki` (all
+Saraga-style names; three matched to Saraga records), `Shloka Namaste
+Sarvalokaanam` (no record) and `mohanam kirthi` (no record). A dated note was
+added beside the original line in `datasets.md`.
+
+### Limits
+- The Saraga audio archive and the Saraga Zenodo zip are not on this machine, so
+  the 25 METADATA links are not byte-verified.
+- A title and raga match does not exclude a different performance of the same
+  piece.
+- Origin of the 26 unestablished clips could be recovered from the researcher's
+  own records (download history, the `H:` drive); that is not in the repository.
+
