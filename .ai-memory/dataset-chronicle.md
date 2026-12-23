@@ -115,6 +115,13 @@ config changes* chronologically — a distinct axis. Generated 2026-07-11.
   Figures and limits: `docs/research/DATASET-NEXT/PRE_REGISTRATION.md` s.13.
 - No clip moved; the frozen v1.3.2 baseline is unchanged.
 
+## 2026-12-23 -- 69-clip next version built (separate; canonical unchanged)
+- 70 clips minus `Brochevarevarura`; five Thodi clips re-extracted with the production gate;
+  `Nannu Brova Neeku` recorded against its Saraga stem. Scoring unchanged.
+- Clip list `docs/benchmark/manifest_next.csv`; figures
+  `docs/research/DATASET-NEXT/PRE_REGISTRATION.md` s.14. Placeholder name `next`.
+- v1.3.2 (70 clips) remains the canonical baseline; its cache and manifest are untouched.
+
 ## Known Gaps in This Chronicle
 
 - Exact clip count/composition at 2026-02-15 project start: [TBD].

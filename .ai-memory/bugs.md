@@ -313,6 +313,8 @@
 - **Not done**: no file moved or regenerated. A counterfactual (canonical LOO with
   production-gated features for these five) is drafted as a pre-registration,
   `docs/research/BUG-019/PRE_REGISTRATION.md` (2026-12-20, **not authorised, not run**).
+- **Update 2026-12-23**: the five clips are gated in the separate 69-clip version
+  (`docs/research/DATASET-NEXT/PRE_REGISTRATION.md` s.14). Still OPEN for the frozen v1.3.2 cache.
 - **Diagnostic executed 2026-12-20** (`docs/research/BUG-019/PRE_REGISTRATION.md`, approved as
   written; script `scripts/sandbox_bug019_ungated_thodi.py`, commit `75b7e49`; results `run_20261220_234344_bug019`,
   gitignored; all controls passed). D0 = stored cache, D1 = same 70 with the five Thodi clips

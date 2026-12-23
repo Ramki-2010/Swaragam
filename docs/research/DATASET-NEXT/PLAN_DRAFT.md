@@ -66,3 +66,6 @@ count assertions; ADR-005 still blocks production change.
    section 9 proposes a different handling of the `Nannu Brova Neeku` seed file.
 
 Nothing in this document modifies a dataset, a feature or a baseline.
+
+**Update 2026-12-23:** option A was approved, built and run (`PRE_REGISTRATION.md` s.12-14).
+This plan is kept as the design record.

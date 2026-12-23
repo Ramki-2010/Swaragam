@@ -1,5 +1,9 @@
 # Next dataset version, option A -- pre-registration (DRAFT 2026-12-23, **NOT APPROVED, NOT EXECUTED**)
 
+> **Update 2026-12-23: APPROVED, BUILT AND RUN.** The researcher approved building the
+> 69-clip version with the section 9 handling. Results: sections 13 and 14. The text of
+> sections 1 to 11 is unchanged; "draft / not approved" describes the state at design time.
+
 **Status.** A draft for the researcher. Drafting was approved in session on 2026-12-23;
 building and running were **not** (CLAUDE.md 17a). No script, manifest or feature
 directory for this version exists. Plan and option choice: `PLAN_DRAFT.md`.
@@ -161,3 +165,28 @@ correct with margin 0.00019 -> 0.00129, the largest movement.
 A3 percentage is **not an improvement**: correct stays 25, two wrongs become UNKNOWN, and
 argmax correct falls by one.
 **Not established.** Whether the 223592 change reflects a cleaner Mohanam profile.
+
+## 14. Build and baseline (2026-12-23)
+Built by `scripts/build_dataset_next.py`: `docs/benchmark/manifest_next.csv` (69 rows) and
+`pcd_results/features_next/` (gitignored, so on the researcher's machine only). All 69 files
+carry the same gating parameters (10 / 25 / 0.6). `next` remains a placeholder name.
+Evaluated by `scripts/sandbox_dataset_next_loo.py` with the manifest SHA-256 pinned (LF line
+endings); run `pcd_results/dataset_next/run_20261223_141920_loo`.
+
+**Observed.** 25 correct / 12 wrong / 32 UNKNOWN of 69; 25/37 decided (67.6%); argmax correct
+39. Outcome and prediction match arm A3 on every clip. In the same run A0 gave 25/14/31;
+`benchmark.py` still reproduces v1.3.2, and `features_v12` and `manifest.csv` are unchanged.
+
+| Raga | n | Correct | Wrong | UNKNOWN |
+|---|---|---|---|---|
+| Abhogi | 7 | 1 | 2 | 4 |
+| Bhairavi | 11 | 1 | 4 | 6 |
+| Kalyani | 14 | 6 | 2 | 6 |
+| Mohanam | 9 | 2 | 0 | 7 |
+| Saveri | 8 | 7 | 1 | 0 |
+| Shankarabharanam | 9 | 4 | 1 | 4 |
+| Thodi | 11 | 4 | 2 | 5 |
+| **Total** | **69** | **25** | **12** | **32** |
+
+Version **valid** under section 7. The interpretation in section 13 applies: this is not an
+accuracy improvement. **v1.3.2 stays canonical** until the researcher decides otherwise.

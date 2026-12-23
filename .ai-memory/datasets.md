@@ -19,6 +19,7 @@
   | Thodi | 11 | 3 stems + 2 demucs (old) + 5 demucs (new external) |
   <!-- Note 2026-12-21: origin clues for the clips with no established source (file tags, phone-recording metadata) are in docs/research/Q-004/LICENCE_PREP.md section 14; no licence is established for any of them. Researcher 2026-12-23: the 18 clean wav files came from YouTube (videos not identified). -->
   <!-- Note 2026-12-20: the 5 external Thodi clips' features were made by scripts/extract_new_thodi.py with no stability gate (BUG-019); the other 65 clips by extract_pitch_batch_v12.py. Their pitch tracks reproduce byte for byte from the current seed audio. -->
+  <!-- Note 2026-12-23: a separate 69-clip next version exists (docs/benchmark/manifest_next.csv; docs/research/DATASET-NEXT/PRE_REGISTRATION.md section 14). The table here describes the canonical 70-clip v1.3.2. -->
   | Mohanam | 10 | 4 varnam + 2 demucs + 4 additional (Zenodo) |
   <!-- Note 2026-12-20: the provenance trace (docs/research/Q-004/LICENCE_PREP.md section 8) does not support "Zenodo" for the 4 additional Mohanam clips; original line left as written. -->
   <!-- Correction 2026-12-20: the byte-level check (LICENCE_PREP section 10) shows 5 of the 6 non-varnam Mohanam clips are Saraga recordings (Saraga is hosted on Zenodo, so "Zenodo" was loosely right); only `mohanam kirthi` has no established source. -->
