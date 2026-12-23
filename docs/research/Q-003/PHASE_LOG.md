@@ -1009,3 +1009,8 @@ RESEARCH_PLAN.md (Phase 1-E limits) excluded a tonic cross-check for Bhairavi cl
 Saraga values are automatic. The researcher approved using them on 2026-12-24, after they were
 compared with the labelled scale. This is an observation, not a diagnosis of Bhairavi's failures.
 Work: `docs/research/TONIC/ACTION_BOARD.md`.
+
+**Later the same day.** All six "clean" Bhairavi clips also had an Sa that differs from the drone. With correct Sa,
+Bhairavi still ranks first on only 3 of its 11 clips; Saveri is no longer its main confuser (4 to 2 of its misses in arm T1), Abhogi is
+(`docs/research/TONIC/PRE_REGISTRATION.md` s.7). *Interpretation:* wrong Sa explains part of the Saveri pattern
+described in Phases 1-A to 1-F, not Bhairavi's low result. Q-003 stays open; no phase is authorised.

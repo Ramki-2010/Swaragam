@@ -351,6 +351,10 @@
   recogniser output), the outside Sa fits better on all 26 and is the best of 12 rotations on 24.
   Median fit 0.59 against 0.13 for ours (0 is chance, 1 is every frame).
 - **Not measured**: the effect on accuracy. It may go either way. The other 25 clips are unchecked.
+- **Update 2026-12-24**: the other 25 were measured from the drone; 24 settled, 17 of the 25 differ from ours
+  (`docs/research/TONIC/DRONE_METHOD.md`). In a pre-registered in-memory test, correct Sa raised right raga
+  first from 38 to 47 of 68 and moved 23/15/30 to 35/6/27 (`docs/research/TONIC/PRE_REGISTRATION.md` s.7).
+  Still OPEN: nothing in production or the caches has changed.
 - **Tracking**: `docs/research/TONIC/ACTION_BOARD.md`. **Lessons**: L-059.
 
 ### BUG-021: The Stability Gate Keeps Silence as Sa and Drops Steady Notes Around Sa

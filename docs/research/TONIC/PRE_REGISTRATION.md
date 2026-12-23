@@ -58,3 +58,43 @@ repaired gate stands or falls on being correct.
 ## 6. Stops
 Working tree not clean; T0 features not identical to the stored arrays; the 69-clip control not 25/12/32;
 the frozen cache changed; a population other than 41 or 68; any clip with fewer than 200 kept frames.
+
+## 7. Results (2026-12-24)
+Script and rules committed first (`6be16b2`); run `Tonic results/run_20261224_004546_test`; all controls passed.
+
+| Arm | Set A (41): right raga first | c / w / U | Set B (68): right raga first | c / w / U | Set B, same song held out: first, c / w / U |
+|---|---|---|---|---|---|
+| T0 our Sa, current gate | 24 | 19/10/12 | 38 | 23/15/30 | 36, 23/18/27 |
+| T1 correct Sa, current gate | 32 | 23/2/16 | 47 | 35/6/27 | 47, 36/7/25 |
+| T2 our Sa, repaired gate | 24 | 19/9/13 | 38 | 24/17/27 | 36, 25/22/21 |
+| T3 correct Sa, repaired gate | 32 | 27/1/13 | 46 | 37/5/26 | 46, 37/5/26 |
+| T4 correct Sa, no gate | 32 | 22/0/19 | 43 | 30/2/36 | 42, 28/1/39 |
+| Sham, mean (range of first) | 16.4 (9-26) | 10.3/10.9/19.8 | 24.0 (13-36) | 13.5/18.3/36.2 | not run |
+
+Set B, right raga first and correct / wrong / UNKNOWN per raga:
+
+| Raga | n | T0 first | T1 first | T3 first | T0 c/w/U | T1 c/w/U | T3 c/w/U |
+|---|---|---|---|---|---|---|---|
+| Abhogi | 7 | 4 | 7 | 7 | 1/2/4 | 6/0/1 | 7/0/0 |
+| Bhairavi | 11 | 3 | 3 | 3 | 1/4/6 | 2/4/5 | 1/4/6 |
+| Kalyani | 13 | 8 | 10 | 10 | 5/3/5 | 9/0/4 | 9/0/4 |
+| Mohanam | 9 | 2 | 4 | 3 | 2/1/6 | 0/0/9 | 0/0/9 |
+| Saveri | 8 | 7 | 7 | 7 | 7/1/0 | 6/0/2 | 6/1/1 |
+| Shankarabharanam | 9 | 5 | 6 | 6 | 3/2/4 | 5/1/3 | 6/0/3 |
+| Thodi | 11 | 9 | 10 | 10 | 4/2/5 | 7/1/3 | 8/0/3 |
+| **Total** | **68** | **38** | **47** | **46** | **23/15/30** | **35/6/27** | **37/5/26** |
+
+**Observed.** Against T0 in Set B, T1 gains 15 clips and loses 6 on right raga first; T3 gains 14, loses 6. With T1 five of seven
+ragas rise and none falls; varnams go from 12 to 15 of 18, other clips from 26 to 32 of 50. In Set A Thodi falls (4 to 2 of 5).
+The gate alone (T2) changes little. The sham is far below T0, so the old errors were not random: they were consistent within ragas.
+
+**Interpretation (rule in section 5).** The rise is spread over several ragas, not confined to varnams, and survives holding out the
+same song: this supports Sa as one real limit on accuracy. T1 and T3 differ by one or two clips; that difference is not evidence
+for either gate. T3's decided accuracy is 37/42 (88.1%) with 26 of 68 still UNKNOWN.
+
+**Not explained by Sa.** Bhairavi stays at 3 of 11 (top confusions now Abhogi and Thodi instead of Saveri). Mohanam still never
+passes the margin: 9 of 9 UNKNOWN, usually with Shankarabharanam on top.
+
+**Limits.** Exploratory; heavily inspected clips; no performer-held-out check; Sa is supplied, so this is **not** what the
+recogniser does with a new recording; the UNKNOWN margins predate these features. T0 here is 23/15/30, not 25/12/32, only
+because one Kalyani clip is absent, which shows how fragile the counts near the margin are.

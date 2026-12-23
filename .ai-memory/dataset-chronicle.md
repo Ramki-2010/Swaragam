@@ -129,6 +129,9 @@ config changes* chronologically — a distinct axis. Generated 2026-07-11.
   Kamakshi`, `Ashwath Narayanan - Evarura`): `docs/benchmark/manifest_next.csv` shows each
   byte-identical to the Saraga mix file, not a stem.
 
+- Later the same day: Sa settled for 68 of 69 clips and tested in memory; a corrected version is drafted, not
+  built (`docs/research/TONIC/CORRECTED_VERSION_DRAFT.md`). No composition or baseline change.
+
 ## Known Gaps in This Chronicle
 
 - Exact clip count/composition at 2026-02-15 project start: [TBD].
