@@ -61,7 +61,8 @@ count assertions; ADR-005 still blocks production change.
 ## 6. What the researcher must supply or decide
 1. ~~Option A, B or C~~ -- A chosen for planning (2026-12-23).
 2. ~~Origin of the unsourced clips~~ -- answered (section 4 note); no licence results.
-3. Whether to approve the section 2 fixes as part of this version, and to have the
-   pre-registration drafted.
+3. Whether to approve the section 2 fixes as part of this version. The
+   pre-registration is **drafted** (2026-12-23, `PRE_REGISTRATION.md`; not approved). Its
+   section 9 proposes a different handling of the `Nannu Brova Neeku` seed file.
 
 Nothing in this document modifies a dataset, a feature or a baseline.

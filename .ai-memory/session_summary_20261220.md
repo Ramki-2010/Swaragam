@@ -1,3 +1,6 @@
+> **HISTORICAL DOCUMENT -- DO NOT USE AS CURRENT STATE.** Superseded by
+> `session_summary_20261223.md`. Content below is preserved unaltered.
+
 # Session handoff -- 2026-12-20 (Q-004 decided; commercial-later design)
 
 > **Handoff, not a source of truth.** It links to state and copies none. If it
