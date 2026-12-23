@@ -1,0 +1,40 @@
+# Measuring Sa from the drone: method and rules
+
+**Rules fixed 2026-12-24, before the method was applied to any of our 69 clips.**
+Script: `scripts/sandbox_tonic_drone.py`. Outputs: `Tonic results/drone/` (gitignored).
+Disclosure: on 2026-12-24, during planning, a quick look at steady tones in the 25 clips without an
+outside Sa was taken with a different, simpler calculation. No setting below was chosen from it.
+
+## 1. Method (frozen)
+- Input: the first 360 s of the **full recording** (mix), not the isolated voice. No raga label is used.
+- Profile: the share of 0.74 s frames that have a clear spectral peak in each 10-cent bin, 80-1600 Hz.
+- Folded to one octave in three bands (80-200, 200-450, 450-1600 Hz), smoothed by 10 cents, standardised.
+- A linear score, learnt from recordings with a known Sa, is evaluated at all 120 possible positions of
+  Sa. The best position is Sa (as a pitch class; the octave is not needed). Ridge 0.1, target width 20 cents.
+- **Margin** = best score minus the best score more than 50 cents away.
+
+## 2. Development data
+171 Saraga recordings (19 concerts) that are not among our clips. Settings were chosen by
+concert-held-out checks among 24 combinations, which differed little (84-87% agreement).
+- Saraga's values are automatic and not always consistent: in some concerts single recordings sit a fourth or
+  fifth away from the rest. The final fit uses only the 139 recordings whose value equals their
+  concert's most common one, and leaves out the S Sundar concert (values split 7/4).
+- **Result, concert held out:** right (within 50 cents) on 137 of those 139; median error 1.3 cents,
+  90% within 8.7. The two misses had margins 0.014 and 0.141. Among 21 odd values the method sided with
+  the rest of the concert 15 times and with the odd value 6 times.
+- Limit: "right" means agreeing with a value most of the concert shares, not a listener's judgement.
+
+## 3. Rules for our clips (written before measuring them)
+1. **Settled** = margin >= 0.20.
+2. **Check first on the 44 clips with an outside Sa.** For Saraga clips the fit leaves out that clip's whole
+   concert. The 18 varnams come from another dataset and are the stronger test.
+3. **Go / no-go:** if at least 95% of the settled known clips are within 50 cents of the outside value,
+   the drone value is accepted for settled clips among the 25. Otherwise all 25 go to the listening page.
+   S Sundar's clips are reported separately and not counted, because their outside values are in doubt.
+4. **Not settled** among the 25: the researcher sets Sa by ear on the listening page, blind to raga,
+   file name and computed values.
+5. **Ear and drone disagree** (more than 50 cents) on a clip that was not settled: the ear value is used if
+   the researcher marked it confident; otherwise the clip is left out and listed. Never guessed.
+6. Settled clips where the researcher later hears a different Sa are reopened, not overruled.
+7. For the 44, the **outside value stays the reference** in the pre-registered test; a disagreement with
+   the drone is listed, not silently replaced.
