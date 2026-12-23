@@ -44,6 +44,13 @@ source or licence):
   first. Nothing is added until then; Track 2 (commercially cleared recordings) stays a
   separate partition.
 
+**Researcher's choice for planning (2026-12-23): option A** -- seven ragas, 69 clips,
+research-only. It authorises planning only; nothing runs. Contents of A: the frozen 70
+minus `Brochevarevarura`; the five Thodi clips re-extracted through the production
+extractor; the `Nannu Brova Neeku` seed file restored from the Saraga stem. Origin of the
+25 unsourced clips (LICENCE_PREP s.14): 18 YouTube (researcher recollection, videos not
+identified), 5 external Thodi as tagged, 2 `.mp4` not remembered. None is licensed.
+
 ## 5. Controls when it is eventually pre-registered
 Pin the clip list by manifest SHA-256; verify the frozen v1.3.2 control (25/14/31) still
 reproduces on the old population in the same run; report old and new baselines side by side;
@@ -52,10 +59,9 @@ correct, wrong and UNKNOWN as separate columns; wrong to UNKNOWN is not an impro
 count assertions; ADR-005 still blocks production change.
 
 ## 6. What the researcher must supply or decide
-1. Option A, B or C (or a variant).
-2. Where the clips in `LICENCE_PREP.md` s.14 came from (the 18 "clean wav" files, the two phone
-   recordings, the five external Thodi files). That decides whether option A can say more about
-   them and whether any are your own recordings (which you could license yourself).
-3. Whether to approve the section 2 fixes as part of this version.
+1. ~~Option A, B or C~~ -- A chosen for planning (2026-12-23).
+2. ~~Origin of the unsourced clips~~ -- answered (section 4 note); no licence results.
+3. Whether to approve the section 2 fixes as part of this version, and to have the
+   pre-registration drafted.
 
 Nothing in this document modifies a dataset, a feature or a baseline.

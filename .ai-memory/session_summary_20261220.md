@@ -53,6 +53,8 @@
 - Origin of the 25 unestablished clips: traced from file tags and the older project copy
   (`G:\\Swaragam\\Project`); LICENCE_PREP s.14 has the evidence and four questions only the researcher can
   answer. Next dataset version: PLAN DRAFTED (`docs/research/DATASET-NEXT/PLAN_DRAFT.md`), not authorised.
+- Researcher answered 2026-12-23 (LICENCE_PREP s.14): clean wavs = YouTube; Thodi tags right; `.mp4`
+  not remembered. Option A chosen for planning the next dataset version; pre-registration not yet drafted.
 - Q-003: no successor phase authorised. Mohanam/kamas label, BUG-010 and the
   Phase 1-B correction note remain the researcher's decisions.
 - `scripts/aggregate_all_v12.py` still has no L-056 checks.

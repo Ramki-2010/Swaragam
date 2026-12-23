@@ -26,7 +26,7 @@ ADR-016's "one command from a clean clone"; that stays unmet (ADR-022).
 |---|---|---|---|
 | `varnam` | 18 | Carnatic Varnam Dataset, Zenodo record 1257118 (`carnatic_varnam_1.0.zip`, md5 `6875c31ce027754ef96f1b3412f7673e` per the Zenodo record) | CC BY-NC-ND 4.0 per the Zenodo record |
 | `saraga` | 27 | Saraga 1.5 Carnatic, Zenodo record 4301737 (`saraga1.5_carnatic.zip`, about 14.4 GB, md5 `e4fcd380b4f6d025964cd16aee00273d` per the Zenodo record). 15 seed files are byte-identical to archive entries; 12 are derived (Demucs-separated) audio whose source recording is in the archive | CC BY-NC 4.0 per the Saraga repo; CC BY-NC-SA 4.0 per Zenodo; unresolved |
-| `unestablished` | 25 | **No source established.** Nobody can fetch these from this manifest: 18 "clean wav", 5 external Thodi mp3s, 2 `.mp4` | none; no licence statement covers them |
+| `unestablished` | 25 | **No source established.** Nobody can fetch these from this manifest: 18 "clean wav" (from YouTube per the researcher, videos not identified), 5 external Thodi mp3s, 2 `.mp4` | none; no licence statement covers them |
 
 The 12 derived Saraga clips and the 25 unestablished clips cannot be recreated
 from a public archive by following this manifest, so a third party cannot

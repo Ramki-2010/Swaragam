@@ -441,3 +441,17 @@ by hand, so treat as indicative)
 2. Are the two `.mp4` clips recordings you made, or someone else's? Who is singing or playing?
 3. For the five Thodi files: where did each come from (site, CD, video)?
 4. Do you still have download history, browser bookmarks or a Downloads folder from Dec 2025?
+
+**Researcher's answers (2026-12-23).** These are the researcher's recollection, not
+file-level proof; no video or page URL is recorded.
+1. The 18 "clean wav" files came from **YouTube videos** (which videos: not identified).
+2. The two `.mp4` clips: **does not remember** who made them. The phone-recording reading
+   stays an inference; performer and rights stay not established.
+3. The five external Thodi files: the tag evidence above **is right** (CD rip,
+   `shivkumar.org`, converted video).
+
+Consequence: **no licence is established for any of the 25**, so their status does not
+change. YouTube and CD sources give no permission to redistribute or use commercially
+(general understanding, not legal advice); they remain research-only and outside every
+public licence statement (ADR-022). Note the dependence: 6 of 11 Bhairavi, 6 of 14
+Kalyani and 6 of 9 Shankarabharanam clips are YouTube-sourced.
