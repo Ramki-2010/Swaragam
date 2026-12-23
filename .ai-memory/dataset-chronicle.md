@@ -110,6 +110,11 @@ config changes* chronologically — a distinct axis. Generated 2026-07-11.
 - **Later the same day:** the BUG-019 diagnostic (swap in memory only) gave 25/13/32 against 25/14/31,
   label Indeterminate; the cache and the frozen baseline were not changed (`.ai-memory/bugs.md`).
 
+## 2026-12-23 -- Brochevarevarura removal tested in memory (no composition change)
+- Effect on the other 69 clips is within the range of removing any other single clip.
+  Figures and limits: `docs/research/DATASET-NEXT/PRE_REGISTRATION.md` s.13.
+- No clip moved; the frozen v1.3.2 baseline is unchanged.
+
 ## Known Gaps in This Chronicle
 
 - Exact clip count/composition at 2026-02-15 project start: [TBD].

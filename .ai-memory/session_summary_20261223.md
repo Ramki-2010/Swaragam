@@ -15,7 +15,9 @@
 ## What changed since the previous handoff
 - The researcher answered the four origin questions and chose option A for planning
   (LICENCE_PREP s.14; PLAN_DRAFT s.4).
-- Option A pre-registration drafted. No script, manifest, feature directory or run exists.
+- Option A pre-registration drafted; its four arms were then tested **in memory** at the
+  researcher's request (PRE_REGISTRATION s.12-13, `scripts/sandbox_dataset_next_removal_test.py`).
+  No manifest or feature directory exists; no seed file changed.
 - Correction to the previous handoff: `scripts/aggregate_all_v12.py` **does** have L-056
   checks (its "still has no" line was out of date).
 

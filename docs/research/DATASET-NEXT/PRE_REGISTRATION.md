@@ -138,3 +138,26 @@ One addition, fixed before the run: a **reference scale**. Each of the 70 clips 
 turn from A0 and the effect on the other 69 counted, to show whether removing
 `Brochevarevarura.vocal` is unusual. It is descriptive, not a threshold. The removal was
 decided on the label; the result neither justifies nor reverses it.
+
+## 13. Test result (2026-12-23, commit `15f225a`)
+Run `pcd_results/dataset_next/run_20261223_134923_removal_test` (gitignored). A0 and A1
+controls passed; feature cache unchanged. Correct / wrong / UNKNOWN.
+
+| Arm | n | c/w/u | Decided | Argmax correct |
+|---|---|---|---|---|
+| A0 stored | 70 | 25/14/31 | 25/39 (64.1%) | 40 |
+| A1 Thodi re-gated | 70 | 25/13/32 | 25/38 (65.8%) | 39 |
+| A2 clip removed | 69 | 26/13/30 | 26/39 (66.7%) | 40 |
+| A3 both | 69 | 25/12/32 | 25/37 (67.6%) | 39 |
+
+On the same 69 clips, A0 is 25/14/30: A2 changes 4 clips (26/13/30), A3 changes 6
+(25/12/32).
+
+**Observed.** Removing any one clip changes 0 to 11 others (median 2); this clip changes 4,
+and 19 of 70 clips (itself included) change at least as many. Every changed clip has at
+least one margin near the 0.001 cut-off. In A2, one Mohanam varnam (`223592`) goes UNKNOWN to
+correct with margin 0.00019 -> 0.00129, the largest movement.
+**Interpretation.** The removal is within the range of removing any other clip. The higher
+A3 percentage is **not an improvement**: correct stays 25, two wrongs become UNKNOWN, and
+argmax correct falls by one.
+**Not established.** Whether the 223592 change reflects a cleaner Mohanam profile.
