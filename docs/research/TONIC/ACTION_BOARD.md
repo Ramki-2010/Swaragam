@@ -13,12 +13,12 @@ it is correct, not because accuracy rises. The accuracy effect is reported eithe
 | 1 | Our Sa differs from an outside value on 26 of 44 checkable clips | Test, then correct in the next dataset version | BUG-020 | Logged; test pending |
 | 2 | The stability gate keeps silence as Sa and drops steady notes around Sa | Test a repaired gate | BUG-021 | Logged; test pending |
 | 3 | `recognize_raga()` skips the gate its models were built with | Test which way to align; fix later | BUG-022 | Logged; fix not authorised |
-| 4 | 25 clips have no outside Sa | Measure from the drone; researcher settles unclear ones by ear | this board | Pending |
+| 4 | 25 clips have no outside Sa | Measure from the drone; researcher settles unclear ones by ear | `DRONE_METHOD.md` | 24 of 25 settled 2026-12-24; `Kalyani_clean_3` waits for the researcher |
 | 5 | L-046 looked for Abhogi's absent Pa at 450-517 cents (Pa is about 702) | Dated correction; not reopened | L-046 | Done 2026-12-24 |
 | 6 | Status page: Abhogi "subset of Kalyani"; Q-001A "adequate"; stale lines | Dated corrections | `PROJECT_STATUS.md` | Done 2026-12-24 |
 | 7 | Three `.vocal` clips are full mixes (Kamakshi, Amba Kamakshi, Evarura) | Recorded | `datasets.md` | Done 2026-12-24 |
 | 8 | Batch timeout does not stop a hung file | Logged | BUG-023 | Logged; fix not authorised |
-| 9 | Extraction runs one file at a time | Parallel runner, byte-identical output required | this board | Pending |
+| 9 | Extraction runs one file at a time | Parallel runner, byte-identical output required | `scripts/extract_parallel.py` | Done 2026-12-24: 69 of 69 byte-identical, 1142 s with 8 workers |
 | 10 | Earlier results used an unchecked Sa | One dated caveat; no old number changes | Q-003 PHASE_LOG, `PROJECT_STATUS.md` | Done 2026-12-24 |
 | 11 | "Clean" files had no known source | Likely YouTube matches recorded | `LICENCE_PREP.md` s.15 | Done 2026-12-24 |
 

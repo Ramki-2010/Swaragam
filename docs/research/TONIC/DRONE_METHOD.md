@@ -38,3 +38,17 @@ concert-held-out checks among 24 combinations, which differed little (84-87% agr
 6. Settled clips where the researcher later hears a different Sa are reopened, not overruled.
 7. For the 44, the **outside value stays the reference** in the pre-registered test; a disagreement with
    the drone is listed, not silently replaced.
+
+## 4. Results (2026-12-24, rules above committed first in `4864505`)
+- **Known clips:** 40 of 40 settled clips within 50 cents of the outside value (22 Saraga, 18 varnams): **GO**.
+  S Sundar's four clips, reported separately: all agree with their outside values too; one is not settled.
+- **The 25:** 24 settled. `Kalyani_clean_3` is not (margin 0.164) and goes to the listening page.
+- Our stored Sa differs from the drone by more than 50 cents on 17 of the 25 (one of them,
+  `Kalyani_clean_2`, sits right at the limit), including all six "clean" Bhairavi clips.
+- **Checks not used by the method:** on those 17 the drone value fits the labelled raga's scale better every
+  time (median 0.60 against 0.19). Clips matched to one likely singer (LICENCE_PREP s.15) got the same Sa:
+  M S Subbulakshmi 190.3 twice, VoxGuru 103.8 twice, Sithara Krishnamoorthy 195.8 three times.
+- **Limit:** Saraga's values and this method both read the recording's background, so agreement between
+  them is not fully independent. The scale fit is a different kind of evidence.
+- **Listening page:** `scripts/sandbox_tonic_listen.py`, `http://127.0.0.1:8765/` while it runs. Five
+  recordings: the unsettled clip twice and three known clips.
