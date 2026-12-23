@@ -455,3 +455,34 @@ change. YouTube and CD sources give no permission to redistribute or use commerc
 (general understanding, not legal advice); they remain research-only and outside every
 public licence statement (ADR-022). Note the dependence: 6 of 11 Bhairavi, 6 of 14
 Kalyani and 6 of 9 Shankarabharanam clips are YouTube-sourced.
+
+## 15. Likely YouTube sources of 17 clips (2026-12-24)
+
+Method: YouTube searches by raga name; a video is listed when its raga matches and its length is
+within 1.5 s of the seed file. **INFERENCE, not proof:** no audio was compared, and a few length
+matches could be coincidence. The Thodi file also matches on title and is linked from the
+`shivkumar.org` index page. Singer names are as given by the video title or channel.
+
+| Clip | Likely singer | Video |
+|---|---|---|
+| `Bhairavi_clean_1` | VoxGuru ft. Rathna Prabha | https://www.youtube.com/watch?v=YNvgx_KFiio |
+| `Bhairavi_clean_3` | Sithara Krishnamoorthy | https://www.youtube.com/watch?v=GgNpoSm_AEY |
+| `Bhairavi_clean_4` | Kalyanapuram S Aravind | https://www.youtube.com/watch?v=Skwq-YUyclY |
+| `Bhairavi_clean_5` | T M Krishna | https://www.youtube.com/watch?v=L_GBDkjpYXA |
+| `Kalyani_clean_1` | VoxGuru ft. Rathna Prabha | https://www.youtube.com/watch?v=D58QB7npY-o |
+| `Kalyani_clean_2` | Sruthi Ramesh | https://www.youtube.com/watch?v=ynyBxTl0-FE |
+| `Kalyani_clean_3` | Amrutha Venkatesh | https://www.youtube.com/watch?v=Ol51u5A6yK4 |
+| `Kalyani_clean_4` | Sithara Krishnamoorthy | https://www.youtube.com/watch?v=FuzDhLB-vFg |
+| `kalyani_clean_5` | Abhishek Raghuram | https://www.youtube.com/watch?v=AizTLgTYfnA |
+| `Kalyani_clean_6` | Amrutha Venkatesh | https://www.youtube.com/watch?v=Uy8ZHWiborI |
+| `Shankarabharanam_1` | Trichur Brothers | https://www.youtube.com/watch?v=CcKocZGZSV8 |
+| `Shankarabharanam_2` | Semmangudi Srinivasa Iyer | https://www.youtube.com/watch?v=_pjyGClTg3w |
+| `Shankarabharanam_3` | Sithara Krishnamoorthy | https://www.youtube.com/watch?v=Y1wuCrQSGTc |
+| `Shankarabharanam_4` | Amrutha Venkatesh | https://www.youtube.com/watch?v=zhWsE0xpoKg |
+| `Shankarabharanam_5` | Nedunuri Krishnamurthy ft. Malladi Suri Babu | https://www.youtube.com/watch?v=6I7dzgk69zE |
+| `Shankarabharanam_6` | M S Subbulakshmi | https://www.youtube.com/watch?v=hECvvLVgDIU |
+| `MS Subbulakshmi-Dasharathi Ni Runamu (Thodi)` | M S Subbulakshmi | https://www.youtube.com/watch?v=wHR0_eMIIJc |
+
+Not matched: `Bhairavi_clean_2`, `Bhairavi_clean_6`. **No licence follows from any of this**; the
+section 14 consequence is unchanged. Use: the singer names allow performer-held-out checks later.
+No published Sa value was found for any of the 25 clips (dataset lists were only partly readable).

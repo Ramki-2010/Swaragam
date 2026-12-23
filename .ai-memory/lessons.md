@@ -538,6 +538,10 @@
   may be needed.
 - **Impact**: Adding more Abhogi clips alone won't fix this -- it's a
   structural limitation of PCD-only scoring for subset ragas.
+- **Correction 2026-12-24**: the premise is wrong. By standard theory Abhogi is S R2 G2 M1 D2
+  (derived from Kharaharapriya) and Kalyani is S R2 G3 M2 P D2 N3, so Abhogi is **not** a subset of
+  Kalyani. The project's own scale table (`sandbox_q001a_representation_sufficiency.py`) already had
+  the right notes. The 0% result was observed; this explanation of it is withdrawn.
 
 ### L-045: PCD-Heavy Weights (0.8/0.2) Give Fewest Wrongs at 7+ Ragas
 - **Date**: 2026-03-31
@@ -577,6 +581,11 @@
   Adds to proven dead-end list alongside weight overrides (L-044).
 - **Sandbox scripts**: sandbox_absent_swara.py (v1), sandbox_absent_swara_v2.py (v2),
   _diag_bin_positions.py (diagnostic)
+- **Correction 2026-12-24**: approach (2) defined Pa as bins 27-31 "derived from actual PCD data"
+  (`sandbox_absent_swara_v2.py`), which is 450-517 cents and overlaps M. Pa is about 702 cents. The
+  "6-19% energy at Pa" evidence is therefore unsound, and several Abhogi clips also had a wrong Sa
+  (BUG-020). The rejection stands as history; whether to reopen it is the researcher's decision.
+  By standard theory Abhogi has G2 and M1, so it is also not a subset of Kalyani (see L-044 note).
 
 ### L-047: Production Script Corruption — Prepended Duplicate Block
 - **Date**: 2026-06-24
@@ -860,3 +869,14 @@
   the five clips for production-gated features moved the baseline from 25/14/31 to 25/13/32, with
   five clips changing outcome near the 0.001 margin boundary and none of the five swapped clips
   changing (`.ai-memory/bugs.md`). Original text above is unchanged.
+
+### L-059: Check the Reference Pitch Before Explaining Any Pitch-Based Result
+- **Date**: 2026-12-24
+- **Context**: Every PCD, dyad and phrase result rests on Sa, and Sa was never checked against an
+  outside value until December 2026. It was wrong on 26 of the 44 clips that could be checked
+  (BUG-020). In the meantime wrong rotations were explained as data limits, gamaka or raga
+  similarity, and one script took "Pa" from shifted data instead of from theory (L-046).
+- **Rule**: Validate a normalising reference on its own, using evidence that does not involve the
+  classifier, before diagnosing what depends on it. Take note positions from theory, then compare
+  with data, never the reverse. A sub-chance scale fit means "check Sa first".
+- **Impact**: Raga-level explanations recorded before this date are conditional on an unchecked Sa.

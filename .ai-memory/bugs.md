@@ -339,6 +339,47 @@
     belongs to the next dataset version (a decision for the researcher).
 - **Lessons**: L-058.
 
+### BUG-020: The Tonic Estimator Often Picks Pa (or Another Strong Note) as Sa
+- **Status**: OPEN (recorded 2026-12-24; nothing fixed, no feature or baseline changed)
+- **Where**: `scripts/utils.py` and `choose_best_tonic()` in `extract_pitch_batch_v12.py`. It returns
+  the most-sung of a few histogram peaks. Nothing in it looks for Sa as such.
+- **Observed** (`scripts/sandbox_tonic_evidence.py`): 44 of the 69 clips have an outside Sa value
+  (26 Saraga `.ctonic.txt`, automatic; 18 varnam yaml, one per performer). Ours is within 50 cents
+  on 18 and differs on 26: Abhogi 4 of 7, Bhairavi 4 of 5, Kalyani 3 of 8, Mohanam 7 of 8,
+  Saveri 6 of 8, Shankarabharanam 2 of 3, Thodi 0 of 5.
+- **Which one is right**: scored against the labelled raga's standard scale (labels only, no
+  recogniser output), the outside Sa fits better on all 26 and is the best of 12 rotations on 24.
+  Median fit 0.59 against 0.13 for ours (0 is chance, 1 is every frame).
+- **Not measured**: the effect on accuracy. It may go either way. The other 25 clips are unchecked.
+- **Tracking**: `docs/research/TONIC/ACTION_BOARD.md`. **Lessons**: L-059.
+
+### BUG-021: The Stability Gate Keeps Silence as Sa and Drops Steady Notes Around Sa
+- **Status**: OPEN (recorded 2026-12-24; nothing fixed)
+- **Where**: `apply_pitch_stability_gate()` in `extract_pitch_batch_v12.py`.
+- **Cause (code)**: unvoiced frames are initialised to 0 cents, which is Sa, and a window passes with
+  up to 40% of them; drift is averaged on cents folded at 1200, so a steady note crossing Sa looks
+  like a large drift.
+- **Observed**, on exact replicas of all 69 stored arrays: unvoiced frames are 3.4% of kept frames
+  (median 3.0%, max 10.7%); steady voiced frames lost only to the folding equal 8.6% of kept frames
+  (median 8.2%, max 20.9%).
+- **Not measured**: the effect on accuracy. Because the gate depends on Sa, a changed Sa needs
+  re-gating from `f0`; rotating `cents_gated` is not equivalent.
+
+### BUG-022: recognize_raga() Skips the Stability Gate Its Models Were Built With
+- **Status**: OPEN (recorded 2026-12-24; fix not authorised)
+- **Where**: `recognize_raga_v12.py` uses every voiced frame; `aggregate_all_v12.py` builds models
+  from `cents_gated`. Leave-one-out uses gated input on both sides, so it does not measure what the
+  recogniser does with a new file.
+- **Observed** (69-clip version, same gated models): gated input 25/12/32, right raga first 39;
+  ungated input 23/16/30, right raga first 38.
+- **Not established**: which side should change. Copying the present gate would copy BUG-021.
+
+### BUG-023: The Batch Timeout Does Not Stop a Hung File
+- **Status**: OPEN (recorded 2026-12-24; established by reading the code, not by hanging a file)
+- **Where**: `batch_evaluate.py`. `future.result(timeout=...)` sits inside
+  `with ThreadPoolExecutor(...)`, whose exit waits for the worker, so the batch still blocks.
+  L-039's stated impact does not hold as implemented. A process that can be killed would be needed.
+
 ### BUG-001: Missing Constants in recognize_raga_v12.py
 - **Resolved**: 2026-02-16
 - **Fix**: Added MIN_STABLE_FRAMES=5, ALPHA=0.5, EPS=1e-8 to CONFIG.

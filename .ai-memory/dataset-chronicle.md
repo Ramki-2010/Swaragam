@@ -122,6 +122,13 @@ config changes* chronologically — a distinct axis. Generated 2026-07-11.
   `docs/research/DATASET-NEXT/PRE_REGISTRATION.md` s.14. Placeholder name `next`.
 - v1.3.2 (70 clips) remains the canonical baseline; its cache and manifest are untouched.
 
+## 2026-12-24 -- Sa errors, mixes and likely sources recorded (no composition change)
+- Sa differs from an outside value on 26 of 44 checkable clips (BUG-020). A corrected dataset
+  version is planned; nothing moved and no baseline changed. `docs/research/TONIC/ACTION_BOARD.md`.
+- Three clips named `.vocal` are full mixes (`Sanjay Subrahmanyan - Kamakshi`, `Vignesh Ishwar - Amba
+  Kamakshi`, `Ashwath Narayanan - Evarura`): `docs/benchmark/manifest_next.csv` shows each
+  byte-identical to the Saraga mix file, not a stem.
+
 ## Known Gaps in This Chronicle
 
 - Exact clip count/composition at 2026-02-15 project start: [TBD].

@@ -34,6 +34,10 @@
   - Munnu Ravana (Thodi): entropy 2.4, too concentrated, skewed model
   - Koluvamaregatha (Thodi): low consistency (sim_to_mean=0.050)
 - **All audio is now vocal-only** (no instrument contamination)
+  **Correction 2026-12-24:** not so. `Sanjay Subrahmanyan - Kamakshi.vocal`, `Vignesh Ishwar - Amba
+  Kamakshi.vocal` and `Ashwath Narayanan - Evarura.vocal` are byte-identical to Saraga **mix** files
+  (`docs/benchmark/manifest_next.csv`, `source_entry`), the 18 varnams include a drone (dataset
+  README), and the "clean wav" files show steady background tones. Sa status: BUG-020.
 - **MAX_DURATION_SEC = 360** added to extraction and recognition scripts
 - **Saraga extraction script**: scripts/extract_saraga_audio.py
 - **Saraga zip location**: H:/Swaragam/Datasets/Audio/saraga1.5_carnatic.zip (13.4 GB)

@@ -113,7 +113,7 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   the counts above were printed, not asserted. Since `df091b7` (2026-12-14)
   `sandbox_loo_v131_canonical.py` has L-056 input checks (output on the real
   data unchanged; an empty feature folder now exits 1). `aggregate_all_v12.py`
-  still has none.
+  has them too (corrected 2026-12-24; this line previously said "still has none").
 - **Not yet verified on 3.14:** batch evaluation, the full `run_demucs_batch.py`
   run.
 
@@ -121,7 +121,14 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
 
 ## Known Limitations
 
-- Abhogi: 33% LOO -- STRUCTURAL problem (janya of Kalyani, PCD is strict subset)
+- **Sa (tonic) is wrong on many clips** (2026-12-24, BUG-020): it differs from an outside value on
+  26 of the 44 clips that could be checked, and the outside value fits the raga's scale better on all
+  26. Every accuracy figure and raga-level explanation in this file was produced with the unchecked
+  Sa. The figures stand as measured; the explanations are conditional on it. Two further faults
+  affect the features (BUG-021) and the shipped recogniser (BUG-022). Work and status:
+  `docs/research/TONIC/ACTION_BOARD.md`.
+- Abhogi: 33% LOO -- cause not established (corrected 2026-12-24: previously "STRUCTURAL problem,
+  PCD is strict subset of Kalyani"; Abhogi has G2 and M1, Kalyani G3 and M2, see L-044).
   Weight overrides (L-044) and energy-ratio scoring (L-050) both tested,
   both rejected -- confirmed no signal, not just weak. Next: phrase n-grams.
 - Bhairavi: 14% LOO -- override retired. Cause UNPROVEN: whether the limit is
@@ -173,6 +180,10 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
 ---
 
 ## Priority Plan
+
+**Current first priority (researcher, 2026-12-24): fix Sa, then measure** --
+`docs/research/TONIC/ACTION_BOARD.md`. The numbered items below wait for its result, because each
+rests on features computed from the unchecked Sa.
 
 1. **Diagnose Bhairavi -- Q-003** (weakest raga at 14%). The weight hack is
    disproven (override retired), and data-vs-representation as the root cause
@@ -232,7 +243,7 @@ a promise -- see the Promotion Rule in workflow.md.
 
 | Gate  | Question | Status | Next action |
 |-------|----------|--------|-------------|
-| Q-001A | Does production extraction yield stable, meaningful swaras for Abhogi (representation sufficiency)? | ANSWERED 2026-07 -- no evidence of degradation vs easy ragas (n=7, permutation p=0.39, d=0.38; Abhogi median +0.35 vs refs +0.39). Representation adequate; NOT the bottleneck. | done |
+| Q-001A | Does production extraction yield stable, meaningful swaras for Abhogi (representation sufficiency)? | ANSWERED 2026-07 -- no evidence of degradation vs easy ragas (n=7, permutation p=0.39, d=0.38; Abhogi median +0.35 vs refs +0.39). **Corrected 2026-12-24:** this row previously read "Representation adequate; NOT the bottleneck". The script's own rule gives **INCONCLUSIVE** when the Abhogi median is below the reference median, as here, and six clips scored below chance, five of them with an Sa that differs from the outside value (BUG-020). | Re-read after the Sa correction |
 | Q-001B | Can data-discovered swara phrase (n-gram) features add discriminatory power beyond the current PCD+dyad representation? | ACTIVE -- unblocked by Q-001A; not answered by Q-001B-A | Q-001B-B needed; blocked on data (see below) |
 | Q-001B-A | Do Abhogi stable-note sequences contain trigram structure beyond their own bigram statistics? | COMPLETED 2026-08-17 -- **INCONCLUSIVE**. 7 clips, 50,000 doublet-preserving surrogates, seed 0, alpha 0.05. Raw significant 2/7, Holm-significant 1/7 (223579). Both synthetic controls PASS (positive p=1.99996e-05, negative p=0.328273); sanity A-D PASS on all 7 clips. Measured **sequence-level** higher-order structure only; did **not** establish Abhogi discrimination. | done -- see datasets.md run log and L-054 |
 | Q-001B-B | Does composition-held-out discrimination separate Abhogi from its top confuser? | BLOCKED -- only **2 independent compositional units** across 7 clips (Evvari Bodhana 6 clips, Nannu Brova Neeku 1 clip). Composition-held-out folds are not constructible at this diversity (protocol section 4). | Acquire additional independent Abhogi compositions |
@@ -248,6 +259,8 @@ that scoring-time is exhausted -- nothing about what the real fix is.
 (Vara Leela Gana Lola, Undan Paada Pankayam, Sundari Nee Divya). Well-
 represented ragas should not score below chance -- likely tonic mis-estimation
 or heavy-gamaka passages. Diagnose before relying on this band again.
+**Update 2026-12-24:** all three have an Sa that differs from the Saraga value (BUG-020), and the
+Saraga value fits their raga's scale far better. Mis-estimated Sa explains them.
 
 ---
 

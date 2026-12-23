@@ -995,3 +995,17 @@ match. Exploratory (forking path disclosed). Phase 1-D carried caveats unchanged
 **Phase 1-F COMPLETE.** Nothing modified, no production change, **no successor
 phase authorised.** Hubness (BUG-010) is not reopened; that remains the
 researcher's decision.
+
+---
+
+## Observation 2026-12-24: all phases above rest on an unchecked Sa
+
+No phase is rewritten and no figure changes. On the 69-clip version our Sa differs from an outside
+value on 26 of 44 checkable clips, including 4 of the 5 checkable Bhairavi clips, where ours sits on
+Pa (`.ai-memory/bugs.md` BUG-020; `scripts/sandbox_tonic_evidence.py`). The six "clean" Bhairavi clips
+are unchecked. The phase conclusions are therefore conditional on that Sa.
+
+RESEARCH_PLAN.md (Phase 1-E limits) excluded a tonic cross-check for Bhairavi clips because the
+Saraga values are automatic. The researcher approved using them on 2026-12-24, after they were
+compared with the labelled scale. This is an observation, not a diagnosis of Bhairavi's failures.
+Work: `docs/research/TONIC/ACTION_BOARD.md`.
