@@ -126,3 +126,15 @@ any physical copy is kept outside `seed_carnatic`. No existing file is moved or 
    entails.
 3. A version name.
 4. Authorisation to write the two scripts and run them. Until then nothing runs.
+
+## 12. Test authorised before any build (added 2026-12-23, before the run)
+The researcher asked for a test of the removal's effect **before** any seed file or dataset
+change. Scope: arms A0 to A3 of section 4, computed **in memory** by
+`scripts/sandbox_dataset_next_removal_test.py`. Sections 2, 8 and 9 (new manifest, new
+feature directory, C3) stay **unapproved and unbuilt**, so stop condition 6 does not apply
+to this test; all other stop conditions do.
+
+One addition, fixed before the run: a **reference scale**. Each of the 70 clips is removed in
+turn from A0 and the effect on the other 69 counted, to show whether removing
+`Brochevarevarura.vocal` is unusual. It is descriptive, not a threshold. The removal was
+decided on the label; the result neither justifies nor reverses it.
