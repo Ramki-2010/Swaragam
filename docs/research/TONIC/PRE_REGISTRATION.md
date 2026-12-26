@@ -98,3 +98,10 @@ passes the margin: 9 of 9 UNKNOWN, usually with Shankarabharanam on top.
 **Limits.** Exploratory; heavily inspected clips; no performer-held-out check; Sa is supplied, so this is **not** what the
 recogniser does with a new recording; the UNKNOWN margins predate these features. T0 here is 23/15/30, not 25/12/32, only
 because one Kalyani clip is absent, which shows how fragile the counts near the margin are.
+
+## 8. Repeat with all 69 clips: rules (2026-12-26, before the run)
+Foreseen in the approved plan (Stage 4). `sandbox_tonic_test.py --ear` adds **Set C: 69 clips**, Set B plus
+`Kalyani_clean_3` with the sung value: the midpoint in cents of the two takes, required to be confident and within
+50 cents of each other and of the drone. Same arms, sham and reporting; sections 5 and 6 apply. Outside values come
+from the stored drone run (the drive with the Saraga zip is not connected). **Stop** unless Sets A and B reproduce
+run `20261224_004546` exactly.

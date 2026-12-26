@@ -4,7 +4,11 @@ TONIC test: correct Sa and repaired gate, leave-one-out, in memory.
 Design and rules: docs/research/TONIC/PRE_REGISTRATION.md.  No pass mark, no retuning.
 Writes one timestamped folder under "Tonic results/" (gitignored).
 Usage: python scripts/sandbox_tonic_test.py
+       python scripts/sandbox_tonic_test.py --ear RUN     section 8: adds set C (69 clips, with the clip
+       whose Sa was sung); stops unless sets A and B reproduce RUN/result.json exactly.  Outside values
+       come from the drone run's result_known.csv, so the Saraga zip is not needed.
 """
+import argparse
 import concurrent.futures as cf
 import contextlib
 import csv
@@ -100,12 +104,39 @@ def line(rows):
                              cwu=(st[r]["c"], st[r]["w"], st[r]["u"])) for r in sorted(st)})
 
 
-def main():
+def saved_outside(clips):
+    """Outside Sa as stored by the drone run (44 clips)."""
+    with open(os.path.join(T.RESULTS, "drone", "result_known.csv"), encoding="utf-8") as fh:
+        ref = {r["clip"]: float(r["outside"]) for r in csv.DictReader(fh)}
+    for c in clips:
+        c["ref"] = ref.get(c["clip"])
+    if sum(c["ref"] is not None for c in clips) != 44:
+        stop("expected 44 stored outside values")
+    return clips
+
+
+def ear_value():
+    """Midpoint (in cents) of the sung takes of the one unsettled clip; all must be confident and
+    within 50 cents of each other and of the drone value (DRONE_METHOD.md rule 5)."""
+    from sandbox_tonic_listen import ANSWERS, items
+    with open(ANSWERS, encoding="utf-8") as fh:
+        got = json.load(fh)
+    with open(os.path.join(T.RESULTS, "drone", "result_unknown.csv"), encoding="utf-8") as fh:
+        todo = {r["clip"]: float(r["drone_sa"]) for r in csv.DictReader(fh) if r["settled"] != "True"}
+    (clip, drone), = todo.items()
+    a = [got[str(i["n"])] for i in items() if i["clip"] == clip]
+    c = [float(T.fold(1200 * np.log2(x["hz"] / drone))) for x in a]
+    if len(c) != 2 or any(x["confidence"] != "confident" for x in a) or max(map(abs, c)) > 50 or abs(c[0] - c[1]) > 50:
+        stop("the sung takes do not meet the rules: %s" % c)
+    return {clip: drone * 2 ** (sum(c) / 2400)}
+
+
+def main(ear_run=None):
     t0 = time.time()
     if git_porcelain():
         stop("working tree not clean")
     fp = feature_fingerprint()
-    clips = T.add_outside_sa(T.load_clips())
+    clips = saved_outside(T.load_clips()) if ear_run else T.add_outside_sa(T.load_clips())
     stored = [dict(zip(("pcd", "up", "down"), compute_features(c["cents_gated"]))) for c in clips]
     if line(loo(clips, stored))["cwu"] != (25, 12, 32):
         stop("69-clip control is not 25/12/32")
@@ -123,6 +154,14 @@ def main():
     if [len(sets[k]) for k in "AB"] != [41, 68] or len({c["raga"] for c in sets["B"]}) != 7 \
             or min(Counter(c["raga"] for c in sets["A"]).values()) < 5:
         stop("population differs from the pre-registration")
+    if ear_run:
+        ear = ear_value()
+        print("sung Sa:", {k: round(v, 2) for k, v in ear.items()})
+        for c in clips:
+            c["ok"] = c["ok"] or ear.get(c["clip"])
+        sets["C"] = [c for c in clips if c["ok"]]
+        if len(sets["C"]) != 69:
+            stop("set C is not 69 clips")
 
     print("controls passed: 25/12/32, 69 gate replicas exact")
     result, table = {}, []
@@ -166,6 +205,12 @@ def main():
                     " ".join("%s=%d" % (a, res[a]["loo"]["per"][r]["first"]) for a in ARMS),
                     " ".join("%d/%d/%d" % res[a]["loo"]["per"][r]["cwu"] for a in ARMS)))
 
+    if ear_run:
+        with open(os.path.join(ear_run, "result.json"), encoding="utf-8") as fh:
+            old = json.load(fh)["result"]
+        if json.loads(json.dumps({k: result[k] for k in "AB"}, default=str)) != old:
+            stop("sets A and B do not reproduce " + ear_run)
+        print("\nsets A and B reproduce the earlier run exactly")
     if feature_fingerprint() != fp:
         stop("frozen cache changed")
     out = os.path.join(T.RESULTS, time.strftime("run_%Y%m%d_%H%M%S_test"))
@@ -182,4 +227,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ear")
+    main(ap.parse_args().ear)

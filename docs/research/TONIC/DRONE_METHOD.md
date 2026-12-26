@@ -60,3 +60,19 @@ fallback. Rules 1 to 7 are unchanged: "It sits right" is the *confident* mark of
 Sa is wanted, not a Sa for the raga. A note is refused if under about 1 s is voiced or less than 60% of it
 stays within 40 cents. Tested on 12 synthetic notes: error at most 2.2 cents; silence and a glide were refused.
 Not tested: a real voice, or a live microphone. The voice is not stored.
+
+## 6. Ear result (2026-12-26)
+Five recordings sung by the researcher, all marked confident; cents from the reference:
+
+| Recording | Take | Reference | Difference |
+|---|---|---|---|
+| `Kalyani_clean_3` | 1 | drone (not settled) | -18 |
+| `Kalyani_clean_3` | 2 | drone (not settled) | -32 |
+| varnam 223581 (known) | 1 | outside value | -34 |
+| varnam 223600 (known) | 1 | outside value | +8 |
+| varnam 223593 (known) | 1 | outside value | -522, near Pa |
+
+- Both takes of `Kalyani_clean_3` are within 50 cents of the drone value and 14 cents apart, so ear and drone
+  agree and rule 5 is not needed. **Its Sa is now set.** All 69 clips have one.
+- **One of three known clips was sung near Pa**, not Sa. No rule for failed checks was written beforehand. So
+  the ear alone is not proof of Sa; here it counts because two methods that can fail differently agree.
