@@ -1,4 +1,4 @@
-# Session handoff -- 2026-12-26 (Sa set for all 69 clips; dataset v1.4.0 built)
+# Session handoff -- 2026-12-26 (dataset v1.4.0 built; first test on unseen recordings)
 
 > **Handoff, not a source of truth.** It links to state and copies none. If it
 > disagrees with `PROJECT_STATUS.md`, `PROJECT_STATUS.md` wins (CLAUDE.md §4a).
@@ -9,7 +9,9 @@
 2. `docs/research/TONIC/ACTION_BOARD.md`: every open correction and its status.
 3. `docs/research/TONIC/PRE_REGISTRATION.md` s.7 (68 clips) and s.8 (69 clips),
    `DRONE_METHOD.md` s.5-6 (ear method and result), `CORRECTED_VERSION_DRAFT.md`.
-4. Earlier handoff: `.ai-memory/session_summary_20261224.md`.
+4. `docs/research/TONIC/FRAGILITY_TEST.md`, `BINS_TEST.md`, `UNSEEN_TEST.md`, in that order: why results
+   wobble, the fix tested, and the test on 62 unseen recordings.
+5. Earlier handoff: `.ai-memory/session_summary_20261224.md`.
 
 ## What changed since the previous handoff
 - Review Board run of 2026-12-23 archived and entered in `docs/review-board/PROVENANCE.md`.
@@ -21,7 +23,18 @@
 - Public raga dataset downloaded; fix confirmed and models tested on 62 unseen recordings: `docs/research/TONIC/UNSEEN_TEST.md`.
 - No production code, frozen cache or baseline changed.
 
-## Later the same day: home beta
+## Start here in the next session
+**Proposed, not yet approved:** draft the proposal to adopt the spread histogram (S72). The researcher was asked and has not
+answered; ask before starting. If approved, it is a draft only, and it should cover:
+- an ADR (it changes ADR-002's histogram), a new feature version in `scripts/feature_constants.py`, and what happens to v1.3.2;
+- new UNKNOWN margins, by a rule written first and set on our 69 clips only. **Never tune on the 62** recordings of
+  `UNSEEN_TEST.md`: they are no longer unseen;
+- that S72 is steadier, not shown to be more accurate.
+
+Other open leads, none authorised: Bhairavi is weak on new recordings too, mostly taken for Abhogi, cause not
+established; wrong names for ragas outside our seven are not measured on the new data (34 Carnatic ragas there are unscored).
+
+## Later the same day: home beta (a separate session)
 - Researcher authorised a working beta app, home testing first. Step 1 (recogniser) built and checked:
   `docs/research/TONIC/BETA.md`.
 - Next, not started: a small local server, the Android app from the prototype canvas, consent and saving of
@@ -29,6 +42,12 @@
 
 ## Data and environment
 - Interpreter and versions: `CLAUDE.md` §9. Outputs: `Tonic results/` (gitignored).
+- Public raga dataset: `datasets/raga_recognition_features/features.zip` (gitignored; source and MD5 in
+  `UNSEEN_TEST.md` s.1). Nothing from it goes into the repository (ADR-022).
+- **Two sessions share this folder.** At 23:52 the app session had uncommitted work: `scripts/beta_recognize.py`,
+  `scripts/beta_server.py`, `scripts/sandbox_beta_server_checks.py`. Leave them to it, commit by explicit path, and
+  note that test scripts which require a fully clean tree will stop until it commits.
+- `archive.zip` on `G:` was not opened; whether it is the same public dataset is not established.
 - The drive with the Saraga zip (`G:`) was not connected; outside Sa values were read from the
   drone run's saved output. `sandbox_tonic_test.py` without `--ear` still needs that drive.
 

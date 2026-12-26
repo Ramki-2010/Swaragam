@@ -197,8 +197,10 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
 ## Priority Plan
 
 **Current first priority (researcher, 2026-12-24): fix Sa, then measure** --
-`docs/research/TONIC/ACTION_BOARD.md`. The numbered items below wait for its result, because each
-rests on features computed from the unchecked Sa.
+`docs/research/TONIC/ACTION_BOARD.md`. **Measured 2026-12-26:** Sa set for all 69 clips, dataset v1.4.0 built, and the
+result checked on unseen recordings. **Next, awaiting the researcher's go-ahead:** a draft proposal to adopt the
+steadier histogram (S72) with new UNKNOWN margins. The numbered items below predate the Sa correction and rest on
+features computed from the unchecked Sa; review each before starting it.
 
 1. **Diagnose Bhairavi -- Q-003** (weakest raga at 14%). The weight hack is
    disproven (override retired), and data-vs-representation as the root cause
