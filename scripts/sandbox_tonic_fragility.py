@@ -37,7 +37,7 @@ def shifted(job):
     for s in shifts:
         c = np.mod(cents - s, 1200)
         p, u, d = compute_features(c)
-        out.append((p, spread_pcd(c), np.concatenate([u.ravel(), d.ravel()]).astype(np.float32)))
+        out.append((p, spread_pcd(c), np.concatenate([u.ravel(), d.ravel()])))
     return [np.array(x) for x in zip(*out)]
 
 
@@ -99,8 +99,11 @@ def main():
     unit = rng.uniform(-1, 1, (DRAWS, n))
     shifts = np.vstack([np.zeros((1, n))] + [unit * d for d in DELTAS])        # row 0 = unshifted
     with cf.ProcessPoolExecutor(WORKERS) as ex:
-        feats = list(ex.map(shifted, [(cents[i], shifts[:, i]) for i in range(n)]))
-        H, Q, D = (np.array([f[k] for f in feats]) for k in range(3))          # clip x row x ...
+        def features(rows):
+            f = list(ex.map(shifted, [(cents[i], shifts[rows, i]) for i in range(n)]))
+            return [np.array([x[k] for x in f]) for k in range(3)]             # clip x row x ...
+        row = 1 + 2 * DRAWS                                                    # first +/-9 cent draw
+        H, Q, D = features([0, row])
         G0 = 0.5 * (D[:, 0] @ D[:, 0].T).astype(float)
         base = dict(H=H[:, 0], G=G0)
         S0, base["w"] = score(H[:, 0], G0, raga, names)
@@ -113,15 +116,16 @@ def main():
         if any(a["outcome"] != b[0] or a["argmax"] != b[1] or abs(a["margin"] - b[2]) > 1e-9
                for a, b in zip(std, ref["hist"])):
             stop("fast scorer differs from the standard one")
-        row = 1 + 2 * DRAWS                                                    # first +/-9 cent draw
         for i, c in enumerate(cl):
             k, y = T.gate_repaired(c["f0"], c["sa"] * 2 ** (shifts[row, i] / 1200), c["voiced"])
-            if not np.allclose(compute_features(y[k])[0], H[i, row], atol=1e-3):
+            if not np.allclose(compute_features(y[k])[0], H[i, 1], atol=1e-3):
                 stop("recomputed gate differs under a shift: " + c["clip"])
         print("controls passed: 32/8/29, 48 first; fast scorer and gate checks agree")
 
-        rows = range(1, len(shifts))
-        res = list(ex.map(draw, ((H[:, k], Q[:, k], D[:, k], base, raga, names) for k in rows)))
+        res = []
+        for k in range(1, len(shifts), 50):                                    # batches limit memory
+            H, Q, D = features(list(range(k, min(k + 50, len(shifts)))))
+            res += ex.map(draw, [(H[:, j], Q[:, j], D[:, j], base, raga, names) for j in range(H.shape[1])])
 
     pct = lambda v: "%5.1f (%2.0f-%2.0f)" % (np.mean(v), *np.percentile(v, [5, 95]))
     out = {}
