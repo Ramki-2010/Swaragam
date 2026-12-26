@@ -1,7 +1,9 @@
 """
 Local page for setting Sa by ear (docs/research/TONIC/DRONE_METHOD.md, rules 4-6).
 
-Plays each recording against an adjustable Sa drone.  The page never receives the raga,
+Plays each recording; the researcher sings its Sa (microphone or phone recording) and the page
+measures the sung pitch, then plays it back under the recording as a check.  A slider remains as
+a fallback.  The voice is measured in the browser and never stored or sent.  The page never receives the raga,
 the file name, or any computed Sa.  Items: every clip the drone method left unsettled
 (each twice) plus three known clips as a consistency check, in a fixed shuffled order.
 Runs on 127.0.0.1 only.  Answers: "Tonic results/listening/answers.json" (gitignored).
@@ -39,31 +41,70 @@ h2{font-size:1.05rem;margin:0}audio,input[type=range]{width:100%}input[type=rang
 button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
 button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 output{font-variant-numeric:tabular-nums;font-weight:600}.saved{color:var(--ac);font-weight:600}
-</style><main><h1>Set Sa by ear</h1>
-<p>Play a recording, start the drone, and move the slider until the drone sits on Sa. The octave does not matter.
-Some recordings are there to check consistency. Nothing here tells you which.</p><div id="list" style="display:grid;gap:16px"></div></main>
+.big{font-weight:600}[hidden]{display:none!important}summary{cursor:pointer;color:var(--mute)}details>*+*{margin-top:10px}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+</style><main><h1>Sing the Sa of each recording</h1>
+<p>1. Play the recording until you can feel its Sa. 2. Press Record and sing "Sa", one long steady note. Any octave is fine.
+3. Press Check: your note plays under the recording. If it sits right, save. If not, sing again.</p>
+<p>Your voice is measured on this computer and not kept. Some recordings are there to check consistency.</p>
+<div id="list" style="display:grid;gap:16px"></div></main>
 <script>
-let ctx,osc=[],gain,playing=null;const hz=v=>100*Math.pow(2,v/1200);
+let ctx,osc=[],gain,playing=null,busy=false;const hz=v=>100*Math.pow(2,v/1200),SECS=6;
+const ac=()=>{ctx=ctx||new AudioContext();ctx.resume();return ctx};
 function stop(){osc.forEach(o=>o.stop());osc=[];if(playing)playing.classList.remove('on');playing=null}
+function quiet(){stop();document.querySelectorAll('audio').forEach(a=>a.pause())}
 function tune(v){osc.forEach((o,i)=>o.frequency.setTargetAtTime(hz(v)*[1,2,4][i],ctx.currentTime,.02))}
-function start(v,vol){ctx=ctx||new AudioContext();ctx.resume();gain=ctx.createGain();gain.gain.value=vol;gain.connect(ctx.destination);
+function start(v,vol){ac();gain=ctx.createGain();gain.gain.value=vol;gain.connect(ctx.destination);
  osc=[1,2,4].map((m,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=hz(v)*m;g.gain.value=[.5,.35,.15][i];o.connect(g).connect(gain);o.start();return o})}
+// Pitch of one frame (YIN: first dip of the normalised difference below 0.15), 70-700 Hz, or 0.
+function pitch(x,sr){const W=Math.floor(sr*.03),lo=Math.floor(sr/700),hi=Math.floor(sr/70),d=new Float32Array(hi+2);let sum=0;
+ for(let t=1;t<=hi+1;t++){let e=0;for(let i=0;i<W;i++){const q=x[i]-x[i+t];e+=q*q}sum+=e;d[t]=sum?e*t/sum:1}
+ for(let t=lo;t<=hi;t++)if(d[t]<.15){while(t<hi&&d[t+1]<d[t])t++;const a=d[t-1],b=d[t],c=d[t+1],k=a-2*b+c;return sr/(t+(k?(a-c)/(2*k):0))}
+ return 0}
+// Sung note as cents above 100 Hz within one octave, and the share of voiced frames within 40 cents of it.
+function analyse(x,sr){const N=Math.floor(sr*.03)+Math.floor(sr/70)+2,step=Math.floor(sr*.03),c=[];
+ for(let i=0;i+N<x.length;i+=step){const f=x.subarray(i,i+N);let e=0;for(const v of f)e+=v*v;if(Math.sqrt(e/N)<.004)continue;
+  const h=pitch(f,sr);if(h)c.push(((1200*Math.log2(h/100))%1200+1200)%1200)}
+ if(c.length<33)return{error:'I could not hear a clear note. Sing closer to the microphone, for at least 2 seconds.'};
+ const gap=(a,b)=>((a-b+1800)%1200+1200)%1200-600;let best=0,n=-1;
+ for(const m of c){const k=c.filter(v=>Math.abs(gap(v,m))<=40).length;if(k>n){n=k;best=m}}
+ const near=c.map(v=>gap(v,best)).filter(v=>Math.abs(v)<=40).sort((a,b)=>a-b);
+ const cents=((best+near[near.length>>1])%1200+1200)%1200,steady=n/c.length;
+ return steady<.6?{error:'The note moved too much. Hold one steady Sa, without gamakam.'}:{cents,steady,frames:c.length}}
+const mono=b=>{const o=new Float32Array(b.length);for(let k=0;k<b.numberOfChannels;k++){const y=b.getChannelData(k);for(let i=0;i<o.length;i++)o[i]+=y[i]/b.numberOfChannels}return o};
+async function record(tick){const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ try{const r=new MediaRecorder(st),parts=[];r.ondataavailable=e=>parts.push(e.data);const end=new Promise(k=>r.onstop=k);r.start();
+  for(let i=SECS;i>0;i--){tick(i);await new Promise(k=>setTimeout(k,1000))}r.stop();await end;return await new Blob(parts,{type:r.mimeType}).arrayBuffer()}
+ finally{st.getTracks().forEach(t=>t.stop())}}
 fetch('items').then(r=>r.json()).then(items=>items.forEach(it=>{
- const s=document.createElement('section');let conf=it.saved?it.saved.confidence:null;
+ const s=document.createElement('section');let conf=it.saved?it.saved.confidence:null,how=it.saved?it.saved.method||'slider':null,extra={};
  s.innerHTML=`<h2>Recording ${it.n}</h2><audio controls preload="none" src="audio/${it.n}"></audio>
- <label>Drone pitch <output></output><input class="p" type="range" min="0" max="1200" step="5"></label>
+ <div class="row"><button class="rec big">Record my Sa</button><button class="up">Use a phone recording</button><input class="file" type="file" accept="audio/*,video/mp4" hidden><button class="chk" disabled>Check with recording</button></div>
+ <span class="msg" role="status"></span>
+ <div class="row"><button class="c" data-c="confident">It sits right</button><button class="c" data-c="unsure">Not sure</button><button class="save">Save</button><span class="saved" role="status"></span></div>
+ <details><summary>Adjust by hand instead</summary><label>Drone pitch<input class="p" type="range" min="0" max="1200" step="1"></label>
  <div class="row"><button class="d">Drone on/off</button><button data-s="-100">Semitone down</button><button data-s="-5">Fine down</button><button data-s="5">Fine up</button><button data-s="100">Semitone up</button></div>
- <label>Drone volume <input class="v" type="range" min="0" max="0.5" step="0.01" value="0.15"></label>
- <div class="row"><button class="c" data-c="confident">Confident</button><button class="c" data-c="unsure">Not sure</button><button class="save">Save</button><span class="saved" role="status"></span></div>`;
- const p=s.querySelector('.p'),o=s.querySelector('output'),v=s.querySelector('.v'),d=s.querySelector('.d'),m=s.querySelector('.saved');
- p.value=it.saved?it.saved.cents:it.start;const show=()=>{o.textContent=hz(+p.value).toFixed(1)+' Hz';if(playing===d)tune(+p.value)};show();p.oninput=show;
- v.oninput=()=>{if(playing===d)gain.gain.value=+v.value};
- d.onclick=()=>{const me=playing===d;stop();if(!me){start(+p.value,+v.value);playing=d;d.classList.add('on')}};
- s.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{p.value=((+p.value+ +b.dataset.s)%1200+1200)%1200;show()});
- const cs=[...s.querySelectorAll('.c')],mark=()=>cs.forEach(b=>b.classList.toggle('on',b.dataset.c===conf));mark();cs.forEach(b=>b.onclick=()=>{conf=b.dataset.c;mark()});
- if(it.saved)m.textContent='Saved';
- s.querySelector('.save').onclick=async()=>{if(!conf){m.textContent='Choose Confident or Not sure first';return}
-  try{const r=await fetch('save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:it.n,cents:+p.value,confidence:conf})});m.textContent=r.ok?'Saved':'Not saved, try again'}catch(e){m.textContent='Not saved: the page has lost its server'}};
+ <label>Drone volume<input class="v" type="range" min="0" max="0.5" step="0.01" value="0.2"></label></details>`;
+ const q=x=>s.querySelector(x),p=q('.p'),v=q('.v'),d=q('.d'),m=q('.saved'),g=q('.msg'),k=q('.chk'),au=q('audio');
+ p.value=it.saved?it.saved.cents:it.start;if(it.saved){m.textContent='Saved';k.disabled=false}
+ const cs=[...s.querySelectorAll('.c')],mark=()=>cs.forEach(b=>b.classList.toggle('on',b.dataset.c===conf));mark();
+ const changed=()=>{conf=null;mark();m.textContent='';k.disabled=false};
+ const hand=()=>{how='slider';extra={};changed();if(osc.length)tune(+p.value)};
+ p.oninput=hand;v.oninput=()=>{if(gain)gain.gain.value=+v.value};
+ const drone=(b,go)=>{const me=playing===b;quiet();if(!me){start(+p.value,+v.value);playing=b;b.classList.add('on');if(go)au.play()}};
+ d.onclick=()=>drone(d,false);k.onclick=()=>drone(k,true);
+ s.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{p.value=((+p.value+ +b.dataset.s)%1200+1200)%1200;hand()});
+ cs.forEach(b=>b.onclick=()=>{if(!how){g.textContent='Record your Sa first.';return}conf=b.dataset.c;mark()});
+ const measure=async(buf,kind)=>{g.textContent='Measuring...';const a=await ac().decodeAudioData(buf);await new Promise(r=>setTimeout(r,30));
+  const r=analyse(mono(a).subarray(0,a.sampleRate*20),a.sampleRate);if(r.error){g.textContent=r.error;return}
+  how=kind;extra={steady:+r.steady.toFixed(2),frames:r.frames};changed();p.value=Math.round(r.cents)%1200;g.textContent='Got a clear, steady note. Now press Check with recording.'};
+ q('.rec').onclick=async()=>{if(busy)return;busy=true;quiet();try{await measure(await record(i=>g.textContent='Sing Sa now... '+i),'sung')}
+  catch(e){g.textContent='The microphone is not available here ('+e.name+'). Allow it, or use a phone recording.'}finally{busy=false}};
+ q('.up').onclick=()=>q('.file').click();
+ q('.file').onchange=async e=>{const f=e.target.files[0];if(!f)return;quiet();try{await measure(await f.arrayBuffer(),'sung-file')}catch(_){g.textContent='That file could not be read as audio.'}e.target.value=''};
+ q('.save').onclick=async()=>{if(!how){m.textContent='Record your Sa first';return}if(!conf){m.textContent='Choose It sits right or Not sure first';return}
+  try{const r=await fetch('save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:it.n,cents:+p.value,confidence:conf,method:how,...extra})});m.textContent=r.ok?'Saved':'Not saved, please try again'}
+  catch(_){m.textContent='Not saved: the page is no longer running'}};
  document.getElementById('list').append(s)}));
 </script></html>"""
 
@@ -139,10 +180,15 @@ def serve(port):
                 n, c, conf = int(d["n"]), float(d["cents"]), d["confidence"]
                 if n not in audio or not 0 <= c <= 1200 or conf not in ("confident", "unsure"):
                     raise ValueError
+                how = d.get("method")
+                if how not in ("slider", "sung", "sung-file"):
+                    raise ValueError
+                steady = None if d.get("steady") is None else float(d["steady"])
             except (ValueError, KeyError, TypeError):
                 return self.send(400, "text/plain", b"bad answer")
             got = read(ANSWERS, {})
             got[str(n)] = dict(cents=c, hz=round(100 * 2 ** (c / 1200), 2), confidence=conf,
+                               method=how, steady=steady,
                                saved_at=time.strftime("%Y-%m-%dT%H:%M:%S"))
             with open(ANSWERS + ".tmp", "w", encoding="utf-8") as fh:
                 json.dump(got, fh, indent=1)

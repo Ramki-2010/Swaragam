@@ -52,3 +52,11 @@ concert-held-out checks among 24 combinations, which differed little (84-87% agr
   them is not fully independent. The scale fit is a different kind of evidence.
 - **Listening page:** `scripts/sandbox_tonic_listen.py`, `http://127.0.0.1:8765/` while it runs. Five
   recordings: the unsettled clip twice and three known clips.
+
+## 5. How the ear value is given (2026-12-26, before any answer was saved)
+The researcher asked to sing Sa instead of choosing a frequency. The page now measures a sung note
+(microphone or phone recording), then plays it under the recording as a check; the slider remains as a
+fallback. Rules 1 to 7 are unchanged: "It sits right" is the *confident* mark of rule 5. The recording's own
+Sa is wanted, not a Sa for the raga. A note is refused if under about 1 s is voiced or less than 60% of it
+stays within 40 cents. Tested on 12 synthetic notes: error at most 2.2 cents; silence and a glide were refused.
+Not tested: a real voice, or a live microphone. The voice is not stored.
