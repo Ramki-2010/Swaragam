@@ -40,3 +40,28 @@ run; right raga first, unshifted and over the draws; correct / wrong / UNKNOWN o
 ## 5. Stops
 Tree not clean; unshifted B72 on v1.4.0 is not 32/8/29 with 48 first; the generic features differ from the production ones at 72 bins; unshifted
 S72h is not 31/5/33 with 50 first; a frozen cache changes.
+
+## 6. Results (2026-12-26)
+Run `Tonic results/run_20261226_233322_bins`, commit `b8d7ae9`; all controls passed. A first attempt stopped on an array shape in the
+feature check, before any result. Values are means over 200 draws with 5-95% ranges, correct Sa:
+
+| Arm | Unshifted c/w/U, first | Top raga changes, +/-3 | +/-9 | Outcome changes, +/-3 | +/-9 | Right raga first, +/-3 | +/-9 |
+|---|---|---|---|---|---|---|---|
+| B72 | 32/8/29, 48 | 11.5 (7-16) | 13.2 (9-18) | 15.2 (9-22) | 17.0 (11-23) | 46.6 (43-50) | 45.9 (41-50) |
+| B60 | 34/4/31, 44 | 8.1 (5-11) | 9.8 (6-13) | 7.1 (4-11) | 8.3 (5-13) | 47.6 (45-51) | 48.4 (46-51) |
+| B120 | 26/7/36, 40 | 15.1 (9-21) | 17.1 (12-22) | 16.2 (9-23) | 17.8 (12-25) | 39.4 (36-43) | 39.3 (35-43) |
+| S72h | 31/5/33, 50 | 6.0 (2-10) | 9.4 (6-13) | 5.9 (2-11) | 9.6 (5-15) | 48.4 (46-51) | 47.0 (44-51) |
+| **S72** | 33/4/32, 48 | **5.0 (2-7)** | **8.7 (5-13)** | 2.5 (0-5) | 7.7 (4-12) | 48.1 (46-50) | 47.4 (45-50) |
+
+**Reading by section 4.** B72's 5th percentiles are 7 and 9. Only **S72** is below both (4.95 and 8.65; the second narrowly), and its
+mean right raga first is not below B72's. **S72 is the arm to propose.** B60 (8.1, 9.8) and S72h (6.0, 9.4) do not qualify at both sizes.
+**B120 is worse:** bins that match the step exactly still jump by a whole bin when Sa moves, so fitting the step is not enough;
+spreading the frames is what helps. The rule added to L-060 earlier today is corrected accordingly.
+
+**Correct against old Sa (observed).** Right raga first over the +/-9 draws, correct against old Sa: B72 45.9 (41-50) against 37.3 (33-41); S72
+47.4 (45-50) against 38.0 (35-41). With the same shifts, the gain is 8.6 clips (3 to 15) for B72 and 9.4 (5 to 13) for S72. The gain from correct Sa
+is larger than the spread from tiny shifts, in both.
+
+**Limits.** S72 is steadier, not more accurate: its right-raga-first range overlaps B72's. About 9 of 69 top ragas still change at +/-9 cents. Bhairavi
+stays at 3 of 11. Everything was developed and judged on the same 69 inspected clips, and Saraga holds only about three
+unused recordings in our ragas (metadata count, name matching). Unseen recordings must come from elsewhere before S72 is adopted.

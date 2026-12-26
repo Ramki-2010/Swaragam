@@ -423,4 +423,5 @@
 - **What happens**: a bin holds one or two pitch steps depending on Sa, so equal singing gives unequal counts, and an
   inaudible Sa shift of a few cents changes about 15 of 69 outcomes.
 - **Affects**: every stored PCD and dyad, v1.3.2 included. The size of the effect was measured on v1.4.0 only.
-- **Evidence**: `docs/research/TONIC/FRAGILITY_TEST.md`. **Fix**: a method change; needs its own pre-registered test.
+- **Evidence**: `docs/research/TONIC/FRAGILITY_TEST.md`. **Fix**: tested the same day (`docs/research/TONIC/BINS_TEST.md`):
+  spreading frames over their step (arm S72) is steadier. Not adopted; production unchanged.

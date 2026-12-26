@@ -133,7 +133,8 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   first 39 to 47 (s.8).
   **Dataset v1.4.0 built 2026-12-26** (69 clips, corrected Sa, repaired gate): 32/8/29, right raga first 48.
   Outcomes are fragile: Sa shifts of up to 3 cents change about 15 of 69 (`docs/research/TONIC/FRAGILITY_TEST.md`, L-060).
-  Cause: the pitch tracker's 10-cent steps do not fit the 16.67-cent histogram bins, and margins are thin. Not fixed.
+  Cause: the pitch tracker's 10-cent steps do not fit the 16.67-cent histogram bins, and margins are thin. A steadier
+  histogram is proposed, not adopted (`docs/research/TONIC/BINS_TEST.md`); it needs unseen recordings first.
   Not a new baseline: v1.3.2 stays canonical and the recogniser still estimates Sa the old way.
 - Abhogi: 33% LOO -- cause not established (corrected 2026-12-24: previously "STRUCTURAL problem,
   PCD is strict subset of Kalyani"; Abhogi has G2 and M1, Kalyani G3 and M2, see L-044).

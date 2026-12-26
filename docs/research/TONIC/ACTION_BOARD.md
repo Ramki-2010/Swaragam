@@ -22,7 +22,7 @@ it is correct, not because accuracy rises. The accuracy effect is reported eithe
 | 9 | Extraction runs one file at a time | Parallel runner, byte-identical output required | `scripts/extract_parallel.py` | Done 2026-12-24: 69 of 69 byte-identical, 1142 s with 8 workers |
 | 10 | Earlier results used an unchecked Sa | One dated caveat; no old number changes | Q-003 PHASE_LOG, `PROJECT_STATUS.md` | Done 2026-12-24 |
 | 11 | "Clean" files had no known source | Likely YouTube matches recorded | `LICENCE_PREP.md` s.15 | Done 2026-12-24 |
-| 12 | Sa changes of a few cents change about 15 of 69 outcomes | Find the cause before comparing variants or tuning | `FRAGILITY_TEST.md`, L-060 | Cause found 2026-12-26: 10-cent pitch steps against 16.67-cent bins, plus thin margins; a fix needs its own approved test |
+| 12 | Sa changes of a few cents change about 15 of 69 outcomes | Find the cause before comparing variants or tuning | `FRAGILITY_TEST.md`, L-060 | Cause found 2026-12-26: 10-cent pitch steps against 16.67-cent bins, plus thin margins. Fix tested (`BINS_TEST.md`): spreading frames over their step (S72) is steadier; proposed, not adopted; needs unseen recordings and an ADR |
 
 **Each needs its own go-ahead:** the app fix (one shared feature function, plus an Sa source for new
 audio); the public benchmark download (Zenodo 7278506, 3.6 GB); more Abhogi data; a narrower pitch

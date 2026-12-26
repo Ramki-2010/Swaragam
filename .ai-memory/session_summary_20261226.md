@@ -17,7 +17,7 @@
 - Sa test repeated on all 69 clips, rules committed first.
 - Dataset v1.4.0 approved, built and scored once (`CORRECTED_VERSION_DRAFT.md`); results proved fragile to
   tiny Sa changes (L-060).
-- Cause tested: `docs/research/TONIC/FRAGILITY_TEST.md`, BUG-024.
+- Cause tested: `docs/research/TONIC/FRAGILITY_TEST.md`, BUG-024. Fix tested: `BINS_TEST.md`.
 - No production code, frozen cache or baseline changed.
 
 ## Data and environment
@@ -26,6 +26,7 @@
   drone run's saved output. `sandbox_tonic_test.py` without `--ear` still needs that drive.
 
 ## Open, researcher's
-- Whether to test a histogram that fits the pitch steps (BUG-024) before any comparison or tuning.
+- Whether to confirm the steadier histogram (S72, `docs/research/TONIC/BINS_TEST.md`) on unseen recordings: needs the public
+  benchmark download. Adoption needs an ADR.
 - Whether v1.4.0 should ever replace v1.3.2: needs an ADR and a decision on the UNKNOWN margins.
 - Not authorised: app fix, public benchmark download, more Abhogi data, any baseline change.
