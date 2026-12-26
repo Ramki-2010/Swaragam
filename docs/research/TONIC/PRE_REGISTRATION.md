@@ -136,5 +136,5 @@ Bhairavi does not move and Mohanam is still always UNKNOWN. Correct answers are 
 added (T1 33 against 35, T3 36 against 37): one more Kalyani clip shifts other clips across the 0.001 margin.
 **Limits** of section 7 apply unchanged.
 
-**Added later on 2026-12-26.** Building v1.4.0 showed that Sa changes of about 1 cent move many outcomes
-(`CORRECTED_VERSION_DRAFT.md`, "Build and score"). Read the per-arm counts in sections 7 and 8 with that in mind.
+**Added later on 2026-12-26.** Building v1.4.0 showed that Sa changes of a few cents move many outcomes
+(`CORRECTED_VERSION_DRAFT.md`, "Build and score"; cause in `FRAGILITY_TEST.md`). Read the per-arm counts in sections 7 and 8 with that in mind.

@@ -54,4 +54,4 @@ outcome of 19 of 69 clips (8 of them clips whose own Sa did not change) and the 
 scoring code gives 36/5/28 again, so it is not a build fault. All changed clips had margins below 0.003.
 **Interpretation.** Differences of a few clips between variants (T1, T3, v1.4.0, either gate) mean nothing. What all
 three corrected-Sa variants share is right raga first on 46 to 48 of 69, against 39 with the old Sa.
-**Not established:** why so small a shift matters. Hard 72-bin histogram edges are a hypothesis, not tested.
+**Cause (tested later the same day):** `FRAGILITY_TEST.md`: 10-cent pitch steps against 16.67-cent bins, plus thin margins.

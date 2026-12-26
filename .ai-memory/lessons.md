@@ -889,3 +889,6 @@
   change to the input. Differences inside that spread are not findings. Report "right raga first" beside
   correct / wrong / UNKNOWN; here it moved less in total (46 against 48), though 15 clips changed.
 - **Impact**: Past choices that rested on a few clips near the 0.001 margin deserve the same doubt.
+- **Update 2026-12-26 (later the same day):** tested (`docs/research/TONIC/FRAGILITY_TEST.md`). pYIN outputs 10-cent
+  steps; our bins are 16.67 cents wide, so each holds one or two steps and the count jumps when Sa moves a few cents
+  (not 1). **Rule:** a bin width must be a whole multiple of the pitch tracker's step, or the frames must be spread.

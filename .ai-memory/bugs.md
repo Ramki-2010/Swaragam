@@ -416,3 +416,11 @@
   Shankarabharanam=ok, Bhairavi=ok, Kamboji=low, Mohanam=low.
   LOO 72-bin: No hubness=78.6% (22c/6w/25u), +Hubness=74.2% (23c/8w/22u).
   Thodi sink: 1/6 -> 0/8. But +2 new wrongs (Bhairavi->Kamboji, Kamboji->Mohanam).
+
+### BUG-024: Histogram Bins Do Not Fit the Pitch Tracker's Steps
+- **Date**: 2026-12-26 | **Status**: OPEN (cause tested, no fix authorised)
+- **Where**: `aggregate_all_v12.py` (72 bins of 16.67 cents) with `librosa.pyin` output on a 10-cent grid; also the dyads.
+- **What happens**: a bin holds one or two pitch steps depending on Sa, so equal singing gives unequal counts, and an
+  inaudible Sa shift of a few cents changes about 15 of 69 outcomes.
+- **Affects**: every stored PCD and dyad, v1.3.2 included. The size of the effect was measured on v1.4.0 only.
+- **Evidence**: `docs/research/TONIC/FRAGILITY_TEST.md`. **Fix**: a method change; needs its own pre-registered test.
