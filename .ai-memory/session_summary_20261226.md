@@ -37,7 +37,8 @@ established; wrong names for ragas outside our seven are not measured on the new
 ## Later the same day: home beta (a separate session)
 - Researcher authorised a working beta app, home testing first. Step 1 (recogniser) built and checked:
   `docs/research/TONIC/BETA.md`.
-- Next, not started: a small local server, the Android app from the prototype canvas, consent and saving of
+- Step 2 (local server, `scripts/beta_server.py`) built the same day; not yet tried from a phone.
+- Next, not started: the Android app from the prototype canvas, consent and saving of
   takes. The canvas lives outside the repository (a private Claude artifact).
 
 ## Data and environment

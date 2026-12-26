@@ -141,7 +141,7 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   (`docs/research/TONIC/UNSEEN_TEST.md`). The app's own Sa finding was not part of it.
   Not a new baseline: v1.3.2 stays canonical and the recogniser still estimates Sa the old way.
   A separate home-beta recogniser that takes the singer's Sa was authorised and built 2026-12-26
-  (`docs/research/TONIC/BETA.md`); it is not a baseline.
+  (`docs/research/TONIC/BETA.md`), then a home server for it; it is not a baseline.
 - Abhogi: 33% LOO -- cause not established (corrected 2026-12-24: previously "STRUCTURAL problem,
   PCD is strict subset of Kalyani"; Abhogi has G2 and M1, Kalyani G3 and M2, see L-044).
   Weight overrides (L-044) and energy-ratio scoring (L-050) both tested,

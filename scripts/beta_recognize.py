@@ -7,6 +7,7 @@ imported from recognize_raga_v12.py unchanged.  Not a baseline; v1.3.2 stays can
 
 Usage: python scripts/beta_recognize.py AUDIO --sa D#        (note name, A4 = 440)
        python scripts/beta_recognize.py AUDIO --sa 155.6     (Hz; the octave does not matter)
+       python scripts/beta_recognize.py AUDIO --sa-audio SA_HELD   (measures Sa first)
 Prints one JSON object: status is "named", "cant_tell" or "couldnt_process".
 """
 import argparse
@@ -39,6 +40,40 @@ def sa_to_hz(text):
     if not 50 <= hz <= 1000:
         raise ValueError("Sa in Hz must be between 50 and 1000")
     return hz
+
+
+# Held-Sa measurement: the rules of sandbox_tonic_listen.py (densest cluster within 40 cents in one
+# octave, its median, at least 60% of voiced frames in it, about 1 s of voice). pYIN only decides which
+# frames are voiced; the pitch is interpolated YIN, because pYIN's 10-cent steps are too coarse here.
+SA_SECONDS, SA_HOP, SA_WINDOW, SA_STEADY = 20, 512, 40.0, 0.6
+SA_MIN_FRAMES = int(np.ceil(1.0 * SR / SA_HOP))
+
+
+def measure_sa(audio_path):
+    """Sa of one held note: {"status": "measured", "sa_hz", "note", "steady"} or couldnt_process."""
+    try:
+        y, sr = librosa.load(audio_path, sr=SR, duration=SA_SECONDS)
+        voiced = librosa.pyin(y, fmin=70, fmax=700, sr=sr, hop_length=SA_HOP)[1]
+        f0 = librosa.yin(y, fmin=70, fmax=700, sr=sr, hop_length=SA_HOP)
+    except Exception as e:
+        return dict(status="couldnt_process", reason="%s: %s" % (type(e).__name__, e))
+    f0 = f0[voiced[:len(f0)]]
+    if len(f0) < SA_MIN_FRAMES:
+        return dict(status="couldnt_process", reason="no clear note; hold Sa for at least 2 seconds")
+    cents = (1200 * np.log2(f0 / 100.0)) % 1200
+    gap = (cents[:, None] - cents[None, :] + 600) % 1200 - 600
+    counts = (np.abs(gap) <= SA_WINDOW).sum(axis=1)
+    best = int(np.argmax(counts))
+    steady = counts[best] / len(cents)
+    if steady < SA_STEADY:
+        return dict(status="couldnt_process", reason="the note moved too much; hold one steady Sa")
+    near = np.abs(gap[:, best]) <= SA_WINDOW
+    centre = cents[best] + np.median(gap[near, best])
+    # report it in the octave that was actually sung
+    ref = 100.0 * 2 ** (centre / 1200)
+    hz = float(ref * 2 ** np.round(np.log2(np.median(f0[near]) / ref)))
+    note = NOTES[int(np.round(12 * np.log2(hz / 440.0) + 69)) % 12]
+    return dict(status="measured", sa_hz=round(hz, 3), note=note, steady=round(float(steady), 2))
 
 
 def load_models(folder=MODELS):
@@ -99,6 +134,14 @@ def recognise(audio_path, sa, models=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("audio")
-    ap.add_argument("--sa", required=True, help="note name (C..B) or Hz")
+    how = ap.add_mutually_exclusive_group(required=True)
+    how.add_argument("--sa", help="note name (C..B) or Hz")
+    how.add_argument("--sa-audio", help="recording of Sa held for a few seconds")
     a = ap.parse_args()
+    if a.sa_audio:
+        m = measure_sa(a.sa_audio)
+        print(json.dumps(m))
+        if m["status"] != "measured":
+            raise SystemExit(1)
+        a.sa = m["sa_hz"]
     print(json.dumps(recognise(a.audio, a.sa), indent=1))
