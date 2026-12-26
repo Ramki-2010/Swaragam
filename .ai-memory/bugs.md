@@ -357,6 +357,8 @@
   2026-12-26: all 69 clips have a settled Sa; repeated on 69, 25/12/32 to 33/6/30 (s.8).
   Corrected in dataset v1.4.0 (built the same day), not in v1.3.2, its caches or the recogniser: still OPEN there.
   Still OPEN: nothing in production or the caches has changed.
+- **Update 2026-12-26**: the home-beta recogniser takes Sa from the singer (`docs/research/TONIC/BETA.md`);
+  production still estimates it.
 - **Tracking**: `docs/research/TONIC/ACTION_BOARD.md`. **Lessons**: L-059.
 
 ### BUG-021: The Stability Gate Keeps Silence as Sa and Drops Steady Notes Around Sa
@@ -379,6 +381,8 @@
 - **Observed** (69-clip version, same gated models): gated input 25/12/32, right raga first 39;
   ungated input 23/16/30, right raga first 38.
 - **Not established**: which side should change. Copying the present gate would copy BUG-021.
+- **Update 2026-12-26**: `beta_recognize.py` (home testing only) applies the repaired gate and takes Sa from
+  the singer (`docs/research/TONIC/BETA.md`). `recognize_raga_v12.py` is unchanged; still OPEN.
 
 ### BUG-023: The Batch Timeout Does Not Stop a Hung File
 - **Status**: OPEN (recorded 2026-12-24; established by reading the code, not by hanging a file)

@@ -13,7 +13,7 @@ it is correct, not because accuracy rises. The accuracy effect is reported eithe
 |---|---|---|---|---|
 | 1 | Our Sa differs from an outside value on 26 of 44 checkable clips | Test, then correct in the next dataset version | BUG-020 | Tested 2026-12-24 (`PRE_REGISTRATION.md` s.7) and 2026-12-26 on all 69 (s.8); corrected in v1.4.0, built 2026-12-26 (`CORRECTED_VERSION_DRAFT.md`); v1.3.2 and the app unchanged |
 | 2 | The stability gate keeps silence as Sa and drops steady notes around Sa | Test a repaired gate | BUG-021 | Tested 2026-12-24: little effect alone; repaired gate used in v1.4.0 on correctness |
-| 3 | `recognize_raga()` skips the gate its models were built with | Test which way to align; fix later | BUG-022 | Tested 2026-12-24 with matched ungated models (arm T4); fix not authorised |
+| 3 | `recognize_raga()` skips the gate its models were built with | Test which way to align; fix later | BUG-022 | Tested 2026-12-24 with matched ungated models (arm T4); fix not authorised in production. Done in the home-beta path only, 2026-12-26 (`BETA.md`) |
 | 4 | 25 clips have no outside Sa | Measure from the drone; researcher settles unclear ones by ear | `DRONE_METHOD.md` | Done 2026-12-26: 24 from the drone, `Kalyani_clean_3` sung by the researcher and in agreement with the drone |
 | 5 | L-046 looked for Abhogi's absent Pa at 450-517 cents (Pa is about 702) | Dated correction; not reopened | L-046 | Done 2026-12-24 |
 | 6 | Status page: Abhogi "subset of Kalyani"; Q-001A "adequate"; stale lines | Dated corrections | `PROJECT_STATUS.md` | Done 2026-12-24 |
@@ -23,6 +23,8 @@ it is correct, not because accuracy rises. The accuracy effect is reported eithe
 | 10 | Earlier results used an unchecked Sa | One dated caveat; no old number changes | Q-003 PHASE_LOG, `PROJECT_STATUS.md` | Done 2026-12-24 |
 | 11 | "Clean" files had no known source | Likely YouTube matches recorded | `LICENCE_PREP.md` s.15 | Done 2026-12-24 |
 | 12 | Sa changes of a few cents change about 15 of 69 outcomes | Find the cause before comparing variants or tuning | `FRAGILITY_TEST.md`, L-060 | Cause found 2026-12-26: 10-cent pitch steps against 16.67-cent bins, plus thin margins. Fix tested (`BINS_TEST.md`): spreading frames over their step (S72) is steadier; proposed, not adopted; needs unseen recordings and an ADR |
+
+**Authorised 2026-12-26:** a home-only beta recogniser (`BETA.md`).
 
 **Each needs its own go-ahead:** the app fix (one shared feature function, plus an Sa source for new
 audio); the public benchmark download (Zenodo 7278506, 3.6 GB); more Abhogi data; a narrower pitch

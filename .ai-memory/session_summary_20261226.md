@@ -20,6 +20,12 @@
 - Cause tested: `docs/research/TONIC/FRAGILITY_TEST.md`, BUG-024. Fix tested: `BINS_TEST.md`.
 - No production code, frozen cache or baseline changed.
 
+## Later the same day: home beta
+- Researcher authorised a working beta app, home testing first. Step 1 (recogniser) built and checked:
+  `docs/research/TONIC/BETA.md`.
+- Next, not started: a small local server, the Android app from the prototype canvas, consent and saving of
+  takes. The canvas lives outside the repository (a private Claude artifact).
+
 ## Data and environment
 - Interpreter and versions: `CLAUDE.md` §9. Outputs: `Tonic results/` (gitignored).
 - The drive with the Saraga zip (`G:`) was not connected; outside Sa values were read from the
