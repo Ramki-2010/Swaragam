@@ -112,7 +112,7 @@ def main():
         k, x = T.gate_repaired(c["f0"], c["sa"], c["voiced"])
         old.append(x[k])
         raga.append(r["raga_label"])
-        if max(np.abs(a - b).max() for a, b in zip(feature(new[-1], 72, 0, 0), compute_features(new[-1]))) > 1e-15:
+        if max(np.abs(a.ravel() - np.ravel(b)).max() for a, b in zip(feature(new[-1], 72, 0, 0), compute_features(new[-1]))) > 1e-15:
             stop("generic features differ from production at 72 bins: " + r["clip"])
     raga, n = np.array(raga), len(raga)
     data = dict(correct=new, old=old, raga=raga, names=sorted(set(raga)))
