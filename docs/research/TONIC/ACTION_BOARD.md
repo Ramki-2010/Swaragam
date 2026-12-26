@@ -2,8 +2,9 @@
 
 **The one place that tracks these items.** `PROJECT_STATUS.md` links here. Plan approved by the
 researcher on 2026-12-24. Evidence: `scripts/sandbox_tonic_evidence.py` (exploratory; output under
-`Tonic results/`, gitignored). A Research Review Board run on 2026-12-23 prompted this work; its audit
-package has not been built, so it is **not** cited as evidence here (ADR-021).
+`Tonic results/`, gitignored). A Research Review Board run on 2026-12-23 prompted this work; its
+provenance is recorded in `docs/review-board/PROVENANCE.md`, entry "2026-12-24 - tonic_first". The evidence
+here still rests on the scripts, not on the Board (ADR-019).
 
 **Decision rule (researcher, 2026-12-24).** A corrected Sa goes into the next dataset version because
 it is correct, not because accuracy rises. The accuracy effect is reported either way.

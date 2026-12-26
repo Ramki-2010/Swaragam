@@ -79,6 +79,40 @@ finding is separately approved for recording in a source-of-truth document.
   - **Isolation check:** the researcher searched the six minimized reviewer transcripts (`.md` and `.jsonl`) for `.claude/projects` and `review_board_archive`. Each file has exactly one matching line: line 49 of the brief as read by the reviewer, the constraint text "Do not read `~/.claude/projects/` or `review_board_archive/`". No tool call naming either path was found. Limits: two string patterns only; Grep and Glob coverage is best-effort (ADR-020, ADR-021). The "Isolation verification" line above is unchanged.
   - **Limitations:** reviewers had Read, Grep and Glob only, with no web access. External checks were made by the parent through fetched pages summarised by a model. Mesaros 2010, Gao 2022, Chitra 2019, Natesan and Beigi 2025 and IndicF5's stated figures were not verified. The report in the package is a compact version; the full Board report exists only in the session chat.
 
+### 2026-12-24 - tonic_first
+
+- **Kind:** live
+- **Question:** Is refining the algorithm before adding data, starting with the tonic (Sa), the best approach, and what improves speed and accuracy?
+- **Repository HEAD at run:** `922a9453701257579ac39f4100b24917a3f52df9`
+- **Roster source:** roster file
+- **Reviewers:**
+  - `a53dc0ef826200c35` - Tonic and music-signal validity - type `board-reviewer`, enforcement `tool` - OK
+  - `a03bbc011f502620e` - Evaluation design and leakage - type `board-reviewer`, enforcement `tool` - OK
+  - `a4f6868cf6ec8ae6d` - Challenger - type `board-reviewer`, enforcement `tool` - OK
+  - `aa3fea4a17fd8e2df` - Method and external data transfer - type `board-reviewer`, enforcement `tool` - OK
+  - `abe5fa9cedd00b8f9` - Speed and pipeline consistency - type `board-reviewer`, enforcement `tool` - OK
+  - `aba3521584e56a3e2` - Governance, sequencing and history - type `board-reviewer`, enforcement `tool` - OK
+- **Isolation verification:** Reviewers were tool-restricted (Read, Grep, Glob). Transcript audit for access to session logs or the archive NOT PERFORMED.
+- **Package:** `review_board_archive/2026-12-24/tonic_first_0726` (local, untracked)
+- **SHA256SUMS.txt:** `a49cddfe9cf2b59146982df74f131e0e537644403db16f21a375b9b0ccf8bf67` (33 files)
+- **Key artifacts (sha256):**
+  - `roster.json`: `702f2ad978fbd3050e2ad2afb68b8ab5734286719a411c2e6e0da504872ff6d2`
+  - `manifest.json`: `0318cdd662b134425c3fad5cbcdb26a3ee80503113a2e4519d1a3e65c324b8bb`
+  - `secret_scan_report.json`: `b657ce1d3f181633d70d164146bc1ee6f3e5e9a4319336e66e87475a649830f0`
+  - `brief_review_board_brief_20261223_1700.md`: `322c42f928024c1617146b314e2bcf19c4fc5ab73fcea79666fa4bca1f0b51eb`
+  - `report_review_board_report_20261223_1700.md`: `c15b1aa6436d0354e2456adf67f3a1f3000fa066af00faf85f06bb9ab8ccdaf2`
+  - `reviewer_reports/1_Tonic_and_music_signal_validity.md`: `c9adfaa8d96054830786c9c86fadc8f59580d6b1831faba42cb46a2ec52942da`
+  - `reviewer_reports/2_Evaluation_design_and_leakage.md`: `fbd2b44db7b29c4d25202c8b523e56a4fd9797103f2f8518cacb3029b4fae984`
+  - `reviewer_reports/3_Challenger.md`: `aa03161962a3490efa06ce6e5f36b75cf35f261ee5c78a7ef305c804c8afd6c3`
+  - `reviewer_reports/4_Method_and_external_data_transfer.md`: `f5897ea2e871613d8c1573ff6249c285572098b90e3531194de8a1af091309e9`
+  - `reviewer_reports/5_Speed_and_pipeline_consistency.md`: `1e6ca61965bc2ed357e2b9bd5460622e2d0114dd6b61568c7bd98e471f3ec3f5`
+  - `reviewer_reports/6_Governance_sequencing_and_history.md`: `a0d1ad388ae111f3d5d141c0133a51c4877cade9dd488a2bc668d8c53483b29e`
+- **Secret scan:** 0 findings (best-effort)
+- **Limitations:** none recorded
+- **Addendum (2026-12-26, appended after the package was built):**
+  - **Run date and HEAD:** the Board ran on 2026-12-23 from about 23:41 (+05:30) and the package was built on 2026-12-24. The HEAD above is the one at export; at launch it was `f9e25dab4b8efd170c8d72a8681c2dec4b3b5514` (git reflog).
+  - **Isolation check:** with the researcher's permission, the parent searched the Read, Grep and Glob calls in the six original reviewer logs for `.claude/projects`, `subagents`, `review_board_archive` and `.jsonl`, and Grep and Glob results for the first three. No access to a session log, another reviewer's output or the archive was found. One reviewer (`aa3fea4a17fd8e2df`) read a fetched PDF from this session's `tool-results` folder; whether the brief supplied that path was not re-checked. One Grep of `.ai-memory/lessons.md` returned the word "subagents" from that file's own text. Limits: string patterns only. The "Isolation verification" line above is unchanged.
+
 Historical runs are **not** backfilled: the 2026-10-12 Q-003 Research Council, the 2026-10-12
 Review Board smoke-test and runtime-validation runs, and the 2026-10-13 Q-003 Review Board.
 Packages derived from the migrated exports exist in `review_board_archive/`. Entering them

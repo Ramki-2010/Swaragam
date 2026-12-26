@@ -29,6 +29,6 @@
 ## Open, researcher's
 - Set Sa by ear for one clip: `scripts/sandbox_tonic_listen.py`, then `--score`.
 - Approve, change and name the corrected version (`CORRECTED_VERSION_DRAFT.md`).
-- The Review Board run of 2026-12-23 has **no audit package** (the export was blocked by the auto-mode
-  check), so it must not be cited in canonical documents (ADR-021).
+- *Update 2026-12-26:* the Review Board run of 2026-12-23 now has an audit package and a ledger entry
+  (`docs/review-board/PROVENANCE.md`, "2026-12-24 - tonic_first"). Its findings remain advisory (ADR-019).
 - Not authorised: app fix, public benchmark download, more Abhogi data.
