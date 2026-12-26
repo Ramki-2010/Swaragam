@@ -105,3 +105,33 @@ Foreseen in the approved plan (Stage 4). `sandbox_tonic_test.py --ear` adds **Se
 50 cents of each other and of the drone. Same arms, sham and reporting; sections 5 and 6 apply. Outside values come
 from the stored drone run (the drive with the Saraga zip is not connected). **Stop** unless Sets A and B reproduce
 run `20261224_004546` exactly.
+
+### Results (2026-12-26)
+Rules and script committed first (`84edd57`); run `Tonic results/run_20261226_232009_test`. All controls passed, and
+Sets A and B reproduced the earlier run exactly.
+
+| Arm | Set C (69): right raga first | c / w / U | Same song held out: first, c / w / U |
+|---|---|---|---|
+| T0 our Sa, current gate | 39 | 25/12/32 | 38, 24/16/29 |
+| T1 correct Sa, current gate | 47 | 33/6/30 | 48, 35/7/27 |
+| T2 our Sa, repaired gate | 38 | 25/14/30 | 36, 25/19/25 |
+| T3 correct Sa, repaired gate | 46 | 36/5/28 | 46, 37/6/26 |
+| T4 correct Sa, no gate | 44 | 26/1/42 | 44, 27/1/41 |
+| Sham, mean (range of first) | 25.2 (16-35) | 14.4/18.4/36.1 | not run |
+
+| Raga | n | T0 first | T1 first | T3 first | T0 c/w/U | T1 c/w/U | T3 c/w/U |
+|---|---|---|---|---|---|---|---|
+| Abhogi | 7 | 3 | 7 | 7 | 1/2/4 | 6/0/1 | 7/0/0 |
+| Bhairavi | 11 | 3 | 3 | 3 | 1/4/6 | 1/4/6 | 1/4/6 |
+| Kalyani | 14 | 9 | 11 | 11 | 6/2/6 | 8/0/6 | 8/0/6 |
+| Mohanam | 9 | 2 | 3 | 2 | 2/0/7 | 0/0/9 | 0/0/9 |
+| Saveri | 8 | 7 | 7 | 7 | 7/1/0 | 6/0/2 | 6/1/1 |
+| Shankarabharanam | 9 | 6 | 6 | 6 | 4/1/4 | 5/1/3 | 6/0/3 |
+| Thodi | 11 | 9 | 10 | 10 | 4/2/5 | 7/1/3 | 8/0/3 |
+| **Total** | **69** | **39** | **47** | **46** | **25/12/32** | **33/6/30** | **36/5/28** |
+
+**Observed.** T0 is the 69-clip version itself, so this comparison is like for like. T1 gains 14 clips and loses 6 on right raga
+first; T3 gains 13 and loses 6. In T1 four ragas rise and none falls. **Interpretation:** same reading as section 7.
+Bhairavi does not move and Mohanam is still always UNKNOWN. Correct answers are slightly fewer than in Set B although one clip was
+added (T1 33 against 35, T3 36 against 37): one more Kalyani clip shifts other clips across the 0.001 margin.
+**Limits** of section 7 apply unchanged.

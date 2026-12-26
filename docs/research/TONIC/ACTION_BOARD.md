@@ -11,10 +11,10 @@ it is correct, not because accuracy rises. The accuracy effect is reported eithe
 
 | # | Problem | Action | Record | Status |
 |---|---|---|---|---|
-| 1 | Our Sa differs from an outside value on 26 of 44 checkable clips | Test, then correct in the next dataset version | BUG-020 | Tested 2026-12-24 (`PRE_REGISTRATION.md` s.7); correction drafted (`CORRECTED_VERSION_DRAFT.md`), not built |
+| 1 | Our Sa differs from an outside value on 26 of 44 checkable clips | Test, then correct in the next dataset version | BUG-020 | Tested 2026-12-24 (`PRE_REGISTRATION.md` s.7) and 2026-12-26 on all 69 (s.8); correction drafted (`CORRECTED_VERSION_DRAFT.md`), not built |
 | 2 | The stability gate keeps silence as Sa and drops steady notes around Sa | Test a repaired gate | BUG-021 | Tested 2026-12-24: little effect alone; repaired gate proposed on correctness |
 | 3 | `recognize_raga()` skips the gate its models were built with | Test which way to align; fix later | BUG-022 | Tested 2026-12-24 with matched ungated models (arm T4); fix not authorised |
-| 4 | 25 clips have no outside Sa | Measure from the drone; researcher settles unclear ones by ear | `DRONE_METHOD.md` | 24 of 25 settled 2026-12-24; `Kalyani_clean_3` waits for the researcher |
+| 4 | 25 clips have no outside Sa | Measure from the drone; researcher settles unclear ones by ear | `DRONE_METHOD.md` | Done 2026-12-26: 24 from the drone, `Kalyani_clean_3` sung by the researcher and in agreement with the drone |
 | 5 | L-046 looked for Abhogi's absent Pa at 450-517 cents (Pa is about 702) | Dated correction; not reopened | L-046 | Done 2026-12-24 |
 | 6 | Status page: Abhogi "subset of Kalyani"; Q-001A "adequate"; stale lines | Dated corrections | `PROJECT_STATUS.md` | Done 2026-12-24 |
 | 7 | Three `.vocal` clips are full mixes (Kamakshi, Amba Kamakshi, Evarura) | Recorded | `datasets.md` | Done 2026-12-24 |

@@ -1,0 +1,27 @@
+# Session handoff -- 2026-12-26 (Sa set for all 69 clips; test repeated)
+
+> **Handoff, not a source of truth.** It links to state and copies none. If it
+> disagrees with `PROJECT_STATUS.md`, `PROJECT_STATUS.md` wins (CLAUDE.md §4a).
+> When a newer `session_summary_*.md` exists, this one is historical.
+
+## Read first, in this order
+1. `CLAUDE.md`, then `PROJECT_STATUS.md` (Known Limitations, Priority Plan).
+2. `docs/research/TONIC/ACTION_BOARD.md`: every open correction and its status.
+3. `docs/research/TONIC/PRE_REGISTRATION.md` s.7 (68 clips) and s.8 (69 clips),
+   `DRONE_METHOD.md` s.5-6 (ear method and result), `CORRECTED_VERSION_DRAFT.md`.
+4. Earlier handoff: `.ai-memory/session_summary_20261224.md`.
+
+## What changed since the previous handoff
+- Review Board run of 2026-12-23 archived and entered in `docs/review-board/PROVENANCE.md`.
+- The listening page measures a sung Sa and saves by itself; the last clip's Sa is set.
+- Sa test repeated on all 69 clips, rules committed first.
+- No production code, frozen cache or baseline changed.
+
+## Data and environment
+- Interpreter and versions: `CLAUDE.md` §9. Outputs: `Tonic results/` (gitignored).
+- The drive with the Saraga zip (`G:`) was not connected; outside Sa values were read from the
+  drone run's saved output. `sandbox_tonic_test.py` without `--ear` still needs that drive.
+
+## Open, researcher's
+- Approve, change and name the corrected version (`CORRECTED_VERSION_DRAFT.md`), then build it.
+- Not authorised: app fix, public benchmark download, more Abhogi data, any baseline change.
