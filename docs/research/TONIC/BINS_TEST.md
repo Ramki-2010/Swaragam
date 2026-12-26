@@ -65,3 +65,5 @@ is larger than the spread from tiny shifts, in both.
 **Limits.** S72 is steadier, not more accurate: its right-raga-first range overlaps B72's. About 9 of 69 top ragas still change at +/-9 cents. Bhairavi
 stays at 3 of 11. Everything was developed and judged on the same 69 inspected clips, and Saraga holds only about three
 unused recordings in our ragas (metadata count, name matching). Unseen recordings must come from elsewhere before S72 is adopted.
+
+**Update 2026-12-26:** S72 was then confirmed on 62 unseen recordings (`UNSEEN_TEST.md`). Still not adopted.

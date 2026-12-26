@@ -134,7 +134,11 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   **Dataset v1.4.0 built 2026-12-26** (69 clips, corrected Sa, repaired gate): 32/8/29, right raga first 48.
   Outcomes are fragile: Sa shifts of up to 3 cents change about 15 of 69 (`docs/research/TONIC/FRAGILITY_TEST.md`, L-060).
   Cause: the pitch tracker's 10-cent steps do not fit the 16.67-cent histogram bins, and margins are thin. A steadier
-  histogram is proposed, not adopted (`docs/research/TONIC/BINS_TEST.md`); it needs unseen recordings first.
+  histogram is proposed, not adopted (`docs/research/TONIC/BINS_TEST.md`); it was
+  confirmed as steadier, not more accurate, on unseen recordings.
+  **First test on unseen recordings, 2026-12-26** (62 recordings of six ragas, published pitch and Sa, v1.4.0 models): right raga
+  first on 50 (about 44 under tiny Sa shifts), named 27 and 25 of them correctly; Bhairavi 3 of 10
+  (`docs/research/TONIC/UNSEEN_TEST.md`). The app's own Sa finding was not part of it.
   Not a new baseline: v1.3.2 stays canonical and the recogniser still estimates Sa the old way.
   A separate home-beta recogniser that takes the singer's Sa was authorised and built 2026-12-26
   (`docs/research/TONIC/BETA.md`); it is not a baseline.

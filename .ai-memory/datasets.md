@@ -106,6 +106,11 @@
   - 7 ragas: Abhogi(5), Begada(3), Kalyani(4), Mohanam(4), Sahana(4), Saveri(5), Sri(3)
   - Used: Kalyani(4), Mohanam(4), Abhogi(5), Saveri(5)
   - Available for future: Begada(3), Sahana(4), Sri(3)
+- **Indian Art Music Raga Recognition Dataset (features) v1.0** — doi 10.5281/zenodo.7278506, CC BY 4.0
+  - Local: `datasets/raga_recognition_features/features.zip` (3.6 GB, gitignored, downloaded 2026-12-26, MD5 verified)
+  - Pitch, tonic and segments, no audio: 480 Carnatic (40 ragas x 12), 300 Hindustani. Has six of our ragas, not Abhogi
+  - 72 recordings in our ragas: 10 are in our 69 (same MusicBrainz id), **62 were unseen and were used once** as a test set.
+    The other 34 Carnatic ragas are unscored. Use, checks and results: `docs/research/TONIC/UNSEEN_TEST.md`
 - **Dunya Carnatic** — https://dunya.compmusic.upf.edu/carnatic/ (needs API key)
 - **MusicBrainz Carnatic** — https://musicbrainz.org/collection/f96e7215-b2bd-4962-b8c9-2b40c17a1ec6
 - **Saraga GitHub** — https://github.com/MTG/saraga

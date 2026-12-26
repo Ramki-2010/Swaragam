@@ -422,10 +422,11 @@
   Thodi sink: 1/6 -> 0/8. But +2 new wrongs (Bhairavi->Kamboji, Kamboji->Mohanam).
 
 ### BUG-024: Histogram Bins Do Not Fit the Pitch Tracker's Steps
-- **Date**: 2026-12-26 | **Status**: OPEN (cause tested, no fix authorised)
+- **Date**: 2026-12-26 | **Status**: OPEN (fix tested, not adopted)
 - **Where**: `aggregate_all_v12.py` (72 bins of 16.67 cents) with `librosa.pyin` output on a 10-cent grid; also the dyads.
 - **What happens**: a bin holds one or two pitch steps depending on Sa, so equal singing gives unequal counts, and an
   inaudible Sa shift of a few cents changes about 15 of 69 outcomes.
 - **Affects**: every stored PCD and dyad, v1.3.2 included. The size of the effect was measured on v1.4.0 only.
 - **Evidence**: `docs/research/TONIC/FRAGILITY_TEST.md`. **Fix**: tested the same day (`docs/research/TONIC/BINS_TEST.md`):
-  spreading frames over their step (arm S72) is steadier. Not adopted; production unchanged.
+  spreading frames over their step (arm S72) is steadier, confirmed on 62 unseen recordings (`docs/research/TONIC/UNSEEN_TEST.md`).
+  Not adopted; production unchanged.
