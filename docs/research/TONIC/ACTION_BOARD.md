@@ -11,8 +11,8 @@ it is correct, not because accuracy rises. The accuracy effect is reported eithe
 
 | # | Problem | Action | Record | Status |
 |---|---|---|---|---|
-| 1 | Our Sa differs from an outside value on 26 of 44 checkable clips | Test, then correct in the next dataset version | BUG-020 | Tested 2026-12-24 (`PRE_REGISTRATION.md` s.7) and 2026-12-26 on all 69 (s.8); correction drafted (`CORRECTED_VERSION_DRAFT.md`), not built |
-| 2 | The stability gate keeps silence as Sa and drops steady notes around Sa | Test a repaired gate | BUG-021 | Tested 2026-12-24: little effect alone; repaired gate proposed on correctness |
+| 1 | Our Sa differs from an outside value on 26 of 44 checkable clips | Test, then correct in the next dataset version | BUG-020 | Tested 2026-12-24 (`PRE_REGISTRATION.md` s.7) and 2026-12-26 on all 69 (s.8); corrected in v1.4.0, built 2026-12-26 (`CORRECTED_VERSION_DRAFT.md`); v1.3.2 and the app unchanged |
+| 2 | The stability gate keeps silence as Sa and drops steady notes around Sa | Test a repaired gate | BUG-021 | Tested 2026-12-24: little effect alone; repaired gate used in v1.4.0 on correctness |
 | 3 | `recognize_raga()` skips the gate its models were built with | Test which way to align; fix later | BUG-022 | Tested 2026-12-24 with matched ungated models (arm T4); fix not authorised |
 | 4 | 25 clips have no outside Sa | Measure from the drone; researcher settles unclear ones by ear | `DRONE_METHOD.md` | Done 2026-12-26: 24 from the drone, `Kalyani_clean_3` sung by the researcher and in agreement with the drone |
 | 5 | L-046 looked for Abhogi's absent Pa at 450-517 cents (Pa is about 702) | Dated correction; not reopened | L-046 | Done 2026-12-24 |
@@ -22,6 +22,7 @@ it is correct, not because accuracy rises. The accuracy effect is reported eithe
 | 9 | Extraction runs one file at a time | Parallel runner, byte-identical output required | `scripts/extract_parallel.py` | Done 2026-12-24: 69 of 69 byte-identical, 1142 s with 8 workers |
 | 10 | Earlier results used an unchecked Sa | One dated caveat; no old number changes | Q-003 PHASE_LOG, `PROJECT_STATUS.md` | Done 2026-12-24 |
 | 11 | "Clean" files had no known source | Likely YouTube matches recorded | `LICENCE_PREP.md` s.15 | Done 2026-12-24 |
+| 12 | Sa changes of about 1 cent change 19 of 69 outcomes | Find the cause before comparing variants or tuning | L-060 | Found 2026-12-26; investigation not authorised |
 
 **Each needs its own go-ahead:** the app fix (one shared feature function, plus an Sa source for new
 audio); the public benchmark download (Zenodo 7278506, 3.6 GB); more Abhogi data; a narrower pitch

@@ -135,3 +135,6 @@ first; T3 gains 13 and loses 6. In T1 four ragas rise and none falls. **Interpre
 Bhairavi does not move and Mohanam is still always UNKNOWN. Correct answers are slightly fewer than in Set B although one clip was
 added (T1 33 against 35, T3 36 against 37): one more Kalyani clip shifts other clips across the 0.001 margin.
 **Limits** of section 7 apply unchanged.
+
+**Added later on 2026-12-26.** Building v1.4.0 showed that Sa changes of about 1 cent move many outcomes
+(`CORRECTED_VERSION_DRAFT.md`, "Build and score"). Read the per-arm counts in sections 7 and 8 with that in mind.

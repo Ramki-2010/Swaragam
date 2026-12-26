@@ -131,7 +131,9 @@ config changes* chronologically — a distinct axis. Generated 2026-07-11.
 
 - Later the same day: Sa settled for 68 of 69 clips and tested in memory; a corrected version is drafted, not
   built (`docs/research/TONIC/CORRECTED_VERSION_DRAFT.md`). No composition or baseline change.
-- 2026-12-26: Sa settled for the last clip (`Kalyani_clean_3`, sung by the researcher). Still no build.
+- 2026-12-26: Sa settled for the last clip (`Kalyani_clean_3`, sung by the researcher).
+- 2026-12-26: **v1.4.0 built**: the same 69 clips, corrected Sa, repaired gate; `docs/benchmark/manifest_v140.csv`,
+  `pcd_results/features_v14/` (local). Figures: `docs/research/TONIC/CORRECTED_VERSION_DRAFT.md`. v1.3.2 stays canonical.
 
 ## Known Gaps in This Chronicle
 

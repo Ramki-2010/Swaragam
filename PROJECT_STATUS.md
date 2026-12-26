@@ -131,6 +131,8 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   Bhairavi did not improve and Mohanam stayed UNKNOWN (`docs/research/TONIC/PRE_REGISTRATION.md` s.7).
   Repeated 2026-12-26 on all 69 clips, the last Sa sung by the researcher: 25/12/32 to 33/6/30, right raga
   first 39 to 47 (s.8).
+  **Dataset v1.4.0 built 2026-12-26** (69 clips, corrected Sa, repaired gate): 32/8/29, right raga first 48.
+  Outcomes are fragile: Sa shifts of about 1 cent changed 19 of 69 (`docs/research/TONIC/CORRECTED_VERSION_DRAFT.md`, L-060).
   Not a new baseline: v1.3.2 stays canonical and the recogniser still estimates Sa the old way.
 - Abhogi: 33% LOO -- cause not established (corrected 2026-12-24: previously "STRUCTURAL problem,
   PCD is strict subset of Kalyani"; Abhogi has G2 and M1, Kalyani G3 and M2, see L-044).

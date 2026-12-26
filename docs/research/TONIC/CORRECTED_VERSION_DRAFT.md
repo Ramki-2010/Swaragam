@@ -29,3 +29,29 @@ no source of correct Sa for new audio (BUG-020, BUG-022).
 - Controls in the same run: `features_next` must give 25/12/32 and `features_v12` must be unchanged.
 - **No pass mark.** The version is valid if the integrity checks pass, whatever the score. No setting changes afterwards.
 - Exploratory, as in `PRE_REGISTRATION.md` sections 5 and 7: Sa is supplied, the clips are heavily inspected.
+
+## Build and score (2026-12-26)
+Built: 69 files; Sa from the drone on 67, one outside value, one sung. Both gate versions agree on every frame; `f0`
+identical to `features_next`; manifest SHA-256 (LF) `14932a55...b7`. **Valid.** Scored once with `0f4cce7`: run
+`Tonic results/run_20261226_232403_v140_loo`; control 25/12/32 passed; `benchmark.py` still gives 25/14/31.
+
+| Raga | n | Correct | Wrong | UNKNOWN | Right raga first |
+|---|---|---|---|---|---|
+| Abhogi | 7 | 7 | 0 | 0 | 7 |
+| Bhairavi | 11 | 0 | 3 | 8 | 3 |
+| Kalyani | 14 | 9 | 2 | 3 | 10 |
+| Mohanam | 9 | 1 | 0 | 8 | 6 |
+| Saveri | 8 | 7 | 0 | 1 | 8 |
+| Shankarabharanam | 9 | 3 | 2 | 4 | 6 |
+| Thodi | 11 | 5 | 1 | 5 | 8 |
+| **Total** | **69** | **32** | **8** | **29** | **48** |
+
+Decided 32/40 (80.0%). Same song held out: 29/8/32, right raga first 48. Against the 69-clip version (25/12/32, first 39): gained 15, lost 6.
+
+**The decisions are fragile (observed).** Arm T3 of the test had the same clips and gate and gave 36/5/28, first 46. The only
+difference is Sa on 43 clips, by a median of 1.3 cents and at most 8.7, far below what a listener hears. That changed the
+outcome of 19 of 69 clips (8 of them clips whose own Sa did not change) and the top raga of 15. Recomputing T3 with this
+scoring code gives 36/5/28 again, so it is not a build fault. All changed clips had margins below 0.003.
+**Interpretation.** Differences of a few clips between variants (T1, T3, v1.4.0, either gate) mean nothing. What all
+three corrected-Sa variants share is right raga first on 46 to 48 of 69, against 39 with the old Sa.
+**Not established:** why so small a shift matters. Hard 72-bin histogram edges are a hypothesis, not tested.

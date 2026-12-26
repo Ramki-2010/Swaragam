@@ -13,6 +13,10 @@ Run the check: `my_virtual_env_swarag\Scripts\python.exe benchmark.py`
 canonical baseline**; `docs/research/DATASET-NEXT/PRE_REGISTRATION.md` s.14). `benchmark.py`
 does not use it.
 
+`manifest_v140.csv` lists dataset v1.4.0: the same 69 clips with a corrected Sa and the repaired gate
+(research-only, **not the canonical baseline**; `docs/research/TONIC/CORRECTED_VERSION_DRAFT.md`). It names
+where each Sa came from, not its value. `benchmark.py` does not use it.
+
 ## What `benchmark.py` does and does not do
 It verifies your seed files against the manifest, checks that a feature file
 exists for each clip, then runs `scripts/sandbox_loo_v131_canonical.py` and

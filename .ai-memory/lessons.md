@@ -880,3 +880,12 @@
   classifier, before diagnosing what depends on it. Take note positions from theory, then compare
   with data, never the reverse. A sub-chance scale fit means "check Sa first".
 - **Impact**: Raga-level explanations recorded before this date are conditional on an unchecked Sa.
+
+### L-060: Test How Much a Result Moves Under Changes That Should Not Matter
+- **Date**: 2026-12-26
+- **Context**: v1.4.0 and test arm T3 differ only in Sa, by a median of 1.3 cents on 43 of 69 clips. Leave-one-out
+  gave 32/8/29 against 36/5/28, and 19 outcomes changed (`docs/research/TONIC/CORRECTED_VERSION_DRAFT.md`).
+- **Rule**: Before reading a difference of a few clips as an effect, measure the spread caused by a negligible
+  change to the input. Differences inside that spread are not findings. Report "right raga first" beside
+  correct / wrong / UNKNOWN; here it moved less in total (46 against 48), though 15 clips changed.
+- **Impact**: Past choices that rested on a few clips near the 0.001 margin deserve the same doubt.

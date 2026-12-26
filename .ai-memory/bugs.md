@@ -355,6 +355,7 @@
   (`docs/research/TONIC/DRONE_METHOD.md`). In a pre-registered in-memory test, correct Sa raised right raga
   first from 38 to 47 of 68 and moved 23/15/30 to 35/6/27 (`docs/research/TONIC/PRE_REGISTRATION.md` s.7).
   2026-12-26: all 69 clips have a settled Sa; repeated on 69, 25/12/32 to 33/6/30 (s.8).
+  Corrected in dataset v1.4.0 (built the same day), not in v1.3.2, its caches or the recogniser: still OPEN there.
   Still OPEN: nothing in production or the caches has changed.
 - **Tracking**: `docs/research/TONIC/ACTION_BOARD.md`. **Lessons**: L-059.
 
