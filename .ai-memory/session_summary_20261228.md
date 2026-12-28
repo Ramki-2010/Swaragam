@@ -1,4 +1,4 @@
-# Session handoff -- 2026-12-28 (S72 proposal drafted; margin rule committed)
+# Session handoff -- 2026-12-28 (S72: margin rule run, margins kept, ADR-023 proposed)
 
 > **Handoff, not a source of truth.** It links to state and copies none. If it
 > disagrees with `PROJECT_STATUS.md`, `PROJECT_STATUS.md` wins (CLAUDE.md §4a).
@@ -12,7 +12,7 @@
 
 ## What happened
 - A proposal to adopt the spread histogram (S72) was drafted in chat only: a new version beside v1.3.2, built on v1.4.0,
-  refining ADR-002. **No ADR is written.**
+  refining ADR-002. ADR-023 was written later the same day, as PROPOSED.
 - The researcher chose a shift-based margin rule and its numbers; it was committed before any S72 margin was looked at.
 - Departure from the 2026-12-26 handoff: S72 changes no cached clip file, so `FEATURE_VERSION` should not be bumped;
   a separate model stamp and model folder are proposed instead.
