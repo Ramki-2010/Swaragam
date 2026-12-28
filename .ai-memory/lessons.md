@@ -896,3 +896,10 @@
   (`docs/research/TONIC/BINS_TEST.md`): 120 bins, one step each, was less steady than 72. Spread each frame over its step.
 - **Confirmed 2026-12-26** on 62 unseen recordings (`docs/research/TONIC/UNSEEN_TEST.md`). One unshifted score can also be a lucky
   draw: B72's 50 of 62 was at the top of its own range under tiny shifts (38-50). Quote the range beside the score.
+
+### L-061: A Steady Answer Is Not a Correct One -- Do Not Set a Confidence Cut-off From Stability Alone
+- **Date**: 2026-12-28
+- **Context**: UNKNOWN cut-offs for S72 were set from how much score gaps move under small Sa shifts. They came out far below
+  the old ones and named many more clips wrongly, including at "high confidence" (`docs/research/TONIC/MARGIN_RULE.md` s.9).
+- **Rule**: A rule for a confidence cut-off needs a stated link to being right, not only to being repeatable. Say in advance what
+  the rule does not control.

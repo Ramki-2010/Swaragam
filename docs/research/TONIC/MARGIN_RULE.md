@@ -52,3 +52,29 @@ The cut-offs are set and reported on the same 69 heavily inspected clips, so the
 to 3 cents, not larger ones. A wider lead does not make an answer more accurate. Clips near a cut-off can still move between named
 and UNKNOWN. The change is measured only between the unshifted top
 two, so a third raga overtaking them is not covered by the cut-off (section 7 counts it when a named answer changes).
+
+## 9. Results (2026-12-28)
+Run `Tonic results/run_20261228_223946_s72_margins`, script `scripts/sandbox_s72_margins.py` at commit `52c5621`, run once.
+Controls passed: B72 32/8/29 with 48 first, S72 33/4/32 with 48 first. `benchmark.py` beforehand: 25/14/31, reproduced.
+
+**Cut-offs: name a raga 0.000236, high confidence 0.000510** (present 0.001 and 0.003). The 62 unseen recordings were not used.
+
+S72 on the 69 clips. Draws are means with 5-95% ranges over 200 shifts within +/-3 cents. The last column is **not part of the
+rule**; the script reports it for comparison, and was committed with it before the run.
+
+| | New cut-offs | Present cut-offs |
+|---|---|---|
+| Unshifted correct / wrong / UNKNOWN | 44 / 14 / 11 | 33 / 4 / 32 |
+| Unshifted HIGH correct / wrong | 42 / 9 | 6 / 0 |
+| Correct, draws | 44.9 (43-47) | 33.1 (31-35) |
+| Wrong, draws | 13.7 (11-16) | 3.9 (2-6) |
+| UNKNOWN, draws | 10.4 (7-13) | 32.0 (30-34) |
+| Named answer becomes another named raga | 0.4 (0-1) | 0.0 (0-0) |
+| Moves between named and UNKNOWN | 5.0 (2-8) | 2.5 (0-5) |
+
+**Observed.** The new cut-offs name far more clips and name far more of them wrongly: 44 of 58 named are correct, against 33 of 37.
+"High confidence" then covers 51 clips, 9 of them wrong. Answers move more often under the shifts, not less.
+**Interpretation.** A lead larger than what a small Sa error moves is not the same as a lead large enough to be right. The rule
+measured only the first.
+**Not done.** The rule, percentiles and shift size were not changed after the results. Any different cut-offs chosen now would be
+chosen after seeing these figures, and would have to be recorded that way.

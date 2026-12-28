@@ -17,5 +17,9 @@
 - Departure from the 2026-12-26 handoff: S72 changes no cached clip file, so `FEATURE_VERSION` should not be bumped;
   a separate model stamp and model folder are proposed instead.
 
+## Later the same day
+- The rule commits were pushed. The margin script was written, committed and run once; results in `MARGIN_RULE.md` section 9.
+  The rule did not do what was expected of it; see L-061.
+
 ## Next, each needing approval
-Write and run the script for `MARGIN_RULE.md`; then decide ADR-023; then build models; then, optionally, the home beta.
+Decide the margins (they would now be chosen after seeing results); then ADR-023; then models; then, optionally, the home beta.
