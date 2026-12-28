@@ -1,5 +1,7 @@
 # Session handoff -- 2026-12-26 (dataset v1.4.0 built; first test on unseen recordings)
 
+> **HISTORICAL DOCUMENT -- DO NOT USE AS CURRENT STATE.** Newer handoff: `session_summary_20261228.md`.
+
 > **Handoff, not a source of truth.** It links to state and copies none. If it
 > disagrees with `PROJECT_STATUS.md`, `PROJECT_STATUS.md` wins (CLAUDE.md §4a).
 > When a newer `session_summary_*.md` exists, this one is historical.
