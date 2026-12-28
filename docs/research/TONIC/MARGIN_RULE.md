@@ -78,3 +78,7 @@ rule**; the script reports it for comparison, and was committed with it before t
 measured only the first.
 **Not done.** The rule, percentiles and shift size were not changed after the results. Any different cut-offs chosen now would be
 chosen after seeing these figures, and would have to be recorded that way.
+
+## 10. Decision after the result (2026-12-28)
+The researcher kept 0.001 and 0.003 for S72, after seeing section 9. Recorded, with the departure from setting new-scale margins,
+in ADR-023 (`adr.md`). This rule's cut-offs are not used.

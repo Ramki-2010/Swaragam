@@ -22,4 +22,5 @@
   The rule did not do what was expected of it; see L-061.
 
 ## Next, each needing approval
-Decide the margins (they would now be chosen after seeing results); then ADR-023; then models; then, optionally, the home beta.
+Margins decided (0.001 / 0.003 kept, chosen after the Rule C result) and ADR-023 written as PROPOSED; `scripts/s72_features.py`
+passed `scripts/sandbox_s72_verify.py`. Then: accept or reject ADR-023; then models; then, optionally, the home beta.
