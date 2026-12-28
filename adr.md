@@ -487,6 +487,26 @@ already made and evidenced elsewhere in the memory files. Generated
 - **Source**: Q-004; ADR-016; `docs/research/Q-004/LICENCE_PREP.md`; researcher's approval
   of the recommendation in session, 2026-12-20.
 
+### ADR-023: Spread Each Pitch Step Across the 72 Bins (S72); Margins Stay 0.001 / 0.003 (refines ADR-002)
+- **Context**: The pitch tracker moves in 10-cent steps and the bins are 16.67 cents wide. With thin margins, Sa shifts of a
+  few cents change outcomes (`docs/research/TONIC/FRAGILITY_TEST.md`, L-060).
+- **Decision (proposed)**: In a new version beside v1.3.2, built on v1.4.0 data, each frame is spread over its own 10-cent step;
+  steady notes for the dyads are runs of equal tracker steps, spread the same way (`scripts/s72_features.py`, which refuses
+  pitch off a 10-cent grid). 72 bins, smoothing, IDF x Variance and 0.8/0.2 are unchanged.
+- **Margins (researcher, 2026-12-28)**: keep 0.001 and 0.003. **This was chosen after seeing the result of the shift-based rule**
+  ("Rule C", `docs/research/TONIC/MARGIN_RULE.md` s.9), so it is not a pre-registered choice. That rule gave 0.000236 / 0.000510:
+  on the 69 clips 44/14/11 correct/wrong/UNKNOWN, against 33/4/32 at the present margins.
+- **Departure**: `docs/research/TONIC/BINS_TEST.md` s.4 asks for margins set for the new scale. The present margins are carried
+  over instead; they were not set for S72. In favour: they predate S72, the bin count and so the score rescaling are unchanged,
+  and both S72 tests used them.
+- **Evidence**: steadier under small Sa shifts, on the 69 clips and on 62 unseen recordings (`BINS_TEST.md`, `UNSEEN_TEST.md`).
+  **Not shown to be more accurate**: unshifted on the unseen set, right raga first 46 against 50 for the current histogram.
+- **Consequence**: A separate model stamp and model folder are needed; the cached clip files do not change. v1.3.2, `benchmark.py`,
+  `recognize_raga_v12.py` and the v1.4 models are untouched. Replacing v1.3.2 and switching the home beta are separate decisions.
+- **Status**: PROPOSED.
+- **Date**: 2026-12-28.
+- **Source**: BUG-024; TONIC action board item 12.
+
 ---
 
 ## Maintenance Rule
