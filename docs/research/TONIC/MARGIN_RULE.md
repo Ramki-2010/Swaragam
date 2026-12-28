@@ -4,6 +4,12 @@
 shift size and both percentiles fixed by the researcher the same day. It meets the "margins set for the new scale" condition of
 `BINS_TEST.md` section 4. It does not adopt S72: that still needs an ADR. No script has been written or run for it yet.
 
+**Correction (2026-12-28, after commit `504a926`):** "computed or looked at" above, and "computed" in that commit message, are
+wrong about "computed". The S72 runs of `sandbox_tonic_bins.py` and `sandbox_external_test.py` computed scores and margins in
+memory to assign outcomes; neither script prints or saves a margin or score (checked by reading the code). Known when the rule
+was fixed: the S72 outcome counts, including that 32 of the 69 unshifted margins were below 0.001. Not known: the margin values,
+and the changes under shifts that set the cut-offs.
+
 ## 1. Data and arm
 - Dataset v1.4.0 (69 clips, correct Sa, repaired gate), read through `docs/benchmark/manifest_v140.csv`, in manifest order.
 - Arm S72 of `BINS_TEST.md`, exactly as `feature()` in `scripts/sandbox_tonic_bins.py`. Weights, smoothing and IDF x Variance unchanged.
@@ -44,4 +50,5 @@ raga, or moves between named and UNKNOWN, over the draws.
 ## 8. Limits
 The cut-offs are set and reported on the same 69 heavily inspected clips, so the results there are in-sample. They describe Sa errors of up
 to 3 cents, not larger ones. A wider lead does not make an answer more accurate. Clips near a cut-off can still move between named
-and UNKNOWN.
+and UNKNOWN. The change is measured only between the unshifted top
+two, so a third raga overtaking them is not covered by the cut-off (section 7 counts it when a named answer changes).
