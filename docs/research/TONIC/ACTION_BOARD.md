@@ -29,3 +29,9 @@ it is correct, not because accuracy rises. The accuracy effect is reported eithe
 **Each needs its own go-ahead:** the app fix (one shared feature function, plus an Sa source for new
 audio); adopting S72; scoring the 34 other Carnatic ragas of Zenodo 7278506 (downloaded 2026-12-26); more Abhogi data; a narrower pitch
 range or coarser steps (changes features, so only together with a new version). v1.3.2 stays canonical.
+
+**Note for a future Sa source (2026-12-28, not a test authorisation).** If an automatic Sa estimator is built
+for new audio, one cheap acceptance check is to pitch-shift the audio by a known amount and confirm that the
+estimated Sa moves by the same amount (compared modulo an octave). It shows consistency only; whether Sa is
+right still needs known values. No standalone run on the current estimator: BUG-020 already shows it is wrong
+on many clips.
