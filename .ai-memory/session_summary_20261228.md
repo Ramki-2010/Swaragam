@@ -1,5 +1,7 @@
 # Session handoff -- 2026-12-28 (S72: margin rule run, margins kept, ADR-023 proposed)
 
+> **HISTORICAL DOCUMENT -- superseded by `session_summary_20261229.md`.**
+>
 > **Handoff, not a source of truth.** It links to state and copies none. If it
 > disagrees with `PROJECT_STATUS.md`, `PROJECT_STATUS.md` wins (CLAUDE.md §4a).
 > When a newer `session_summary_*.md` exists, this one is historical.

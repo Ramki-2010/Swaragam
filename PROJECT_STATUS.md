@@ -134,7 +134,7 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
   **Dataset v1.4.0 built 2026-12-26** (69 clips, corrected Sa, repaired gate): 32/8/29, right raga first 48.
   Outcomes are fragile: Sa shifts of up to 3 cents change about 15 of 69 (`docs/research/TONIC/FRAGILITY_TEST.md`, L-060).
   Cause: the pitch tracker's 10-cent steps do not fit the 16.67-cent histogram bins, and margins are thin. A steadier
-  histogram is proposed, not adopted (`docs/research/TONIC/BINS_TEST.md`); it was
+  histogram (S72, v1.5.0) is accepted, with no models built yet (ADR-023; `docs/research/TONIC/BINS_TEST.md`); it was
   confirmed as steadier, not more accurate, on unseen recordings.
   **First test on unseen recordings, 2026-12-26** (62 recordings of six ragas, published pitch and Sa, v1.4.0 models): right raga
   first on 50 (about 44 under tiny Sa shifts), named 27 and 25 of them correctly; Bhairavi 3 of 10
@@ -198,9 +198,9 @@ Environment details live in [`CLAUDE.md`](CLAUDE.md) section 9; this is state on
 
 **Current first priority (researcher, 2026-12-24): fix Sa, then measure** --
 `docs/research/TONIC/ACTION_BOARD.md`. **Measured 2026-12-26:** Sa set for all 69 clips, dataset v1.4.0 built, and the
-result checked on unseen recordings. **Next:** adopting the steadier histogram (S72) is proposed, not decided. Its shift-based UNKNOWN-margin rule was run once (2026-12-28) and gave much lower cut-offs, with more clips named and more named wrongly
-(`docs/research/TONIC/MARGIN_RULE.md`); the researcher then kept 0.001 / 0.003 (ADR-023, proposed). The shared S72 function is built and checked; adoption and
-building its models await the researcher. The numbered items below predate the Sa correction and rest on
+result checked on unseen recordings. **Decided 2026-12-29:** the steadier histogram (S72) is accepted as v1.5.0 (ADR-023), for a new version beside v1.3.2; no v1.5.0 models are built yet. Its shift-based UNKNOWN-margin rule was run once (2026-12-28) and gave much lower cut-offs, with more clips named and more named wrongly
+(`docs/research/TONIC/MARGIN_RULE.md`); the researcher then kept 0.001 / 0.003. The shared S72 function is built and checked; building the models awaits the
+researcher. The numbered items below predate the Sa correction and rest on
 features computed from the unchecked Sa; review each before starting it.
 
 1. **Diagnose Bhairavi -- Q-003** (weakest raga at 14%). The weight hack is

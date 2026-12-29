@@ -1,5 +1,5 @@
 """
-The spread histogram (S72): PCD and directional dyads from gated cents.  ADR-023 (proposed).
+The spread histogram (S72): PCD and directional dyads from gated cents.  ADR-023 (v1.5.0).
 
 Each frame is spread over its own 10-cent tracker step across the 72 bins; steady notes for the dyads are runs of equal
 tracker steps, spread the same way.  Same arithmetic as arm S72 of sandbox_tonic_bins.py.

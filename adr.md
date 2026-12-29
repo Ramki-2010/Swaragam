@@ -490,7 +490,7 @@ already made and evidenced elsewhere in the memory files. Generated
 ### ADR-023: Spread Each Pitch Step Across the 72 Bins (S72); Margins Stay 0.001 / 0.003 (refines ADR-002)
 - **Context**: The pitch tracker moves in 10-cent steps and the bins are 16.67 cents wide. With thin margins, Sa shifts of a
   few cents change outcomes (`docs/research/TONIC/FRAGILITY_TEST.md`, L-060).
-- **Decision (proposed)**: In a new version beside v1.3.2, built on v1.4.0 data, each frame is spread over its own 10-cent step;
+- **Decision**: In a new version, v1.5.0, beside v1.3.2, built on v1.4.0 data, each frame is spread over its own 10-cent step;
   steady notes for the dyads are runs of equal tracker steps, spread the same way (`scripts/s72_features.py`, which refuses
   pitch off a 10-cent grid). 72 bins, smoothing, IDF x Variance and 0.8/0.2 are unchanged.
 - **Margins (researcher, 2026-12-28)**: keep 0.001 and 0.003. **This was chosen after seeing the result of the shift-based rule**
@@ -503,7 +503,8 @@ already made and evidenced elsewhere in the memory files. Generated
   **Not shown to be more accurate**: unshifted on the unseen set, right raga first 46 against 50 for the current histogram.
 - **Consequence**: A separate model stamp and model folder are needed; the cached clip files do not change. v1.3.2, `benchmark.py`,
   `recognize_raga_v12.py` and the v1.4 models are untouched. Replacing v1.3.2 and switching the home beta are separate decisions.
-- **Status**: PROPOSED.
+- **Status**: ACTIVE -- accepted by the researcher on 2026-12-29 as v1.5.0 (proposed 2026-12-28). No v1.5.0 models are
+  built yet; acceptance does not replace v1.3.2 or switch the home beta.
 - **Date**: 2026-12-28.
 - **Source**: BUG-024; TONIC action board item 12.
 
