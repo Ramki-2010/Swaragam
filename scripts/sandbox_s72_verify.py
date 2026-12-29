@@ -50,7 +50,9 @@ def main():
     print("passed: identical to the tested S72 arm on all 69 clips")
 
     on = cents[0]
+    jitter = np.random.default_rng(0).uniform(-1, 1, len(on))
     bad = dict(interpolated=on + np.linspace(0, 3, len(on)), one_frame_off=np.r_[on, on[0] + 5.0],
+               jitter_0_05=on + 0.05 * jitter, jitter_0_0004=on + 0.0004 * jitter,
                empty=on[:0], not_finite=np.r_[on, np.nan])
     for name, x in bad.items():
         if not refuses(x):

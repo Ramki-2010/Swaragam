@@ -11,7 +11,8 @@ import numpy as np
 
 N_BINS = 72
 STEP = 10.0             # cents; pYIN's default resolution
-GRID_TOLERANCE = 0.1    # cents; the v1.4.0 files are within 1e-11, the public dataset within 0.035 (UNSEEN_TEST.md)
+GRID_TOLERANCE = 1e-9   # cents; allows rounding error only (v1.4.0 files are within 1e-11).  Steady notes need steps equal to
+                        # 3 decimals, so even 0.0004 cents of jitter loses some.  Snap other pitch to the grid first.
 MIN_RUN = 5             # frames
 ALPHA = 0.01
 EPS = 1e-8
@@ -24,7 +25,7 @@ def check_grid(cents):
     off = np.mod(c - c[0], STEP)
     worst = float(np.minimum(off, STEP - off).max())
     if worst > GRID_TOLERANCE:
-        raise ValueError("S72 needs pitch on a %g-cent grid; a frame is %.3f cents off it" % (STEP, worst))
+        raise ValueError("S72 needs pitch on a %g-cent grid; a frame is %.3g cents off it" % (STEP, worst))
     return c
 
 

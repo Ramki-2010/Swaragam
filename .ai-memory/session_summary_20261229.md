@@ -17,6 +17,10 @@
   3 decimals. In a one-off in-memory check on 2026-12-28 (not in a script), adding 0.05-cent jitter to one clip passed the
   guard and cut its steady notes from 194 to 0. The 69 clips are on the grid, so no recorded result is affected.
   Not fixed; changing the function needs approval.
+- **Closed later the same day (researcher approved).** Even 0.0004 cents of jitter lost notes (194 to 113 on that clip). The
+  guard now allows rounding error only (1e-9 cents) and `scripts/sandbox_s72_verify.py` has both jitter cases. The features of
+  all 69 clips are unchanged. Pitch from another tracker must be snapped to the grid first, as `like_ours` in
+  `scripts/sandbox_external_common.py` does.
 
 ## Next, each needing approval
-Close the guard gap; build the v1.5.0 models with their own stamp and folder; then, optionally, the home beta.
+Build the v1.5.0 models with their own stamp and folder; then, optionally, the home beta.
