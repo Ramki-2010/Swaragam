@@ -43,10 +43,52 @@ On pure sine tones it reached 5.08 cents, over 3 cents on 10 of 25 (a one-off ru
 harmonics, but the error on a real sung Sa is not established, and shifts of this size can change an
 outcome (L-060).
 
-Not tried: a real phone, a real voice, or `--lan`. Accuracy on home recordings is not established.
+Not tried at the time of the build: a real phone, a real voice, or `--lan` (see the first home take below).
+Accuracy on home recordings is not established.
 
 **One held note can get a raga name (observed):** on the test page, a computer-generated tone a fifth above the Sa
 was answered "Mohanam". The scoring has no check that the input is a melody. One occurrence; not studied.
 
 The same v1.4.0 models were tested on 62 unseen recordings with published pitch and Sa (`UNSEEN_TEST.md`). That
 test did not use this audio path or `measure_sa`.
+
+## First home take (2026-12-28): inconclusive
+The researcher used the page from a phone over `--lan` and sang Mohanam: "not sure", Sa shown as G, closest Saveri.
+Two recordings were then copied to `pcd_results/home_takes/` (local, not committed; one-off analysis, no script
+in the repository). The held-Sa file measures 116 Hz (A#), so it is not the one behind the page's G.
+
+- With Sa = G (the singer's stated shruti) the song is **named Kalyani**, with 28% of gated frames within
+  40 cents of Mohanam's notes (the nine research Mohanam clips: 58 to 86%). With Sa 40 to 50 cents below G it
+  answers "not sure, closest Saveri", as the page did.
+- A diagnostic fit that assumes Mohanam puts Sa near 181 Hz (58%); there Mohanam ranks first, still "not sure".
+  This fit is circular and proves nothing about the true Sa.
+
+*Interpretation:* the Sa given does not match the song. Whether that is the measurement, the shruti or drift is
+not established. Next take: shruti at G on earphones, Sa and song in one recording.
+
+## Second home take (2026-12-28): Sa right, answer wrong
+New recordings, same folder and method (the first pair was replaced). The held Sa measures 193.7 Hz (G, 21 cents
+below A = 440).
+
+- The song, sung as Mohanam, is **named Saveri** (margin 0.0014), Mohanam second. 40% of gated frames are within
+  40 cents of Mohanam's notes (research Mohanam clips: 58 to 86%).
+- The answer is fragile: moving Sa by 10 to 30 cents gives Saveri or Mohanam, named or "not sure".
+- A fit that assumes Mohanam puts Sa 75 cents below G (57%, then named Mohanam). Circular. Held notes show no
+  consistent offset from G (agreement 0.30), so a flat or drifting pitch is **not established**.
+
+*Cause not established:* the singing, its gamakas, the phone recording and the recogniser are not yet separated.
+Next take: the arohanam and avarohanam, slow and plain, with the drone on earphones.
+
+## Scale take (2026-12-28): notes heard cleanly, Sa 30 cents off the scale
+Mohanam scale, plain notes, scored with the earlier held-Sa file (not re-recorded; it was made 8 minutes before).
+
+- Held notes sit steadily on Mohanam's notes, about 30 cents above that Sa. With the file's Sa: 57% on notes, "not
+  sure". With Sa raised 30 cents (from the scale's own S): 82%, Mohanam first, still "not sure" (margin 0.0001 over
+  Shankarabharanam). The same 30 cents does **not** help the varnam (27%, Saveri).
+- **The scale was not sung by the researcher** (stated 2026-12-28): it is a YouTube clip, recorded by the phone while
+  played twice. The held Sa is the researcher's own voice.
+
+*Interpretation:* the phone recording and pitch tracking carried plain notes from a played clip cleanly. The 30 cents
+is the difference between the clip's Sa and the researcher's held note, two different sources, so it says nothing
+about whether a singer's separate Sa recording drifts from their own singing. A singer's plain scale is still
+untested. A plain scale need not be named even when heard correctly, since the models are built from performances.
