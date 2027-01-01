@@ -47,3 +47,18 @@ Run `Tonic results/run_20270101_185815_v160_better`; all six controls passed. Ri
   established; an average model moves when recordings of another kind are added, a nearest-clip library only gains entries (hypothesis).
 - **BC and TDMS were not harmed.** No gain is shown either: every other change is within 2 clips.
 - **Recommendation:** use the 93 clips together with TDMS, not with v1.5.0's models. Needs the researcher and an ADR.
+
+## 6. Complete recordings in place of the first 6 minutes (rule written 2027-01-01, before any of it was extracted)
+Sections 3 and 5 used the first 6 minutes of each new recording. The researcher asked for the whole recordings to be extracted, turned into histograms, added and the model run again, and whether
+that raises its "probability". The system gives **no probability**, only a margin (v1.5.0) or a distance ratio (TDMS), so what is measured is stated here. Script: `scripts/sandbox_v160_full.py`.
+- **Extraction:** the complete voice track in consecutive 360 s windows, each with the unchanged settings; window 1 must equal the cached first 6 minutes exactly, or stop. Windows are joined with a 13-frame
+  silent gap (the TDMS lag; longer than a gate window). Sa is the settled value already held. Files are checked against the recorded SHA-256. The same 24 recordings go in, **one entry each**. Those
+  shorter than 6 minutes cannot change. New feature folder `features_v16_full` and manifest `manifest_v160_full_candidate.csv`; nothing earlier is touched.
+- **Does the added material help?** Three libraries: the 69; 69 + first 6 minutes; 69 + complete. Scored on the 69 (leave-one-out, new recordings of the same song left out) and the 62 external, with v1.5.0, BC,
+  TDMS, and TDMS with the ratio rule (R = 0.7549, unchanged). Controls: the recorded counts of the first two libraries must come back, or stop.
+- **Does listening longer help?** The 25 test recordings against the 69 only, first 6 minutes against complete. Controls: 16/0/9, right first 21 / 21 / 23, ratio rule 20/0/5 and 3.
+- **Reported:** right raga first (**the main figure**) with gained, lost and sign test; correct / wrong / UNKNOWN; number named with the clip's own raga removed; and, as the nearest thing to
+  "probability", the lead of the true raga over the best other one (v1.5.0, BC: score difference; TDMS: log of the distance ratio): median, and how many clips went up and down. Adding clips changes the
+  scale of the v1.5.0 margin, so a larger lead without more right answers is not an improvement.
+- **Limits:** every recording here has been seen before, so this describes, it does not test. Complete concert pieces may hold drum solos, other instruments' bleed and passages in other ragas, with no
+  annotations to remove them; voiced and kept shares are reported per window and no window is dropped. No choice of dataset follows by itself. If it does not help, no variants are tried.
