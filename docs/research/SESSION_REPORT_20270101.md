@@ -128,6 +128,7 @@ new recordings were scored, three fixes to the test script, the short-take and w
 1. Read this, then decide whether to **merge the branch** and confirm the v1.5.0 build.
 2. Approve **TDMS with the ratio rule as the direction**. I recommend it: steps in `WORKPLAN_20270101.md` 2.2 and 3.1. The case for TDMS over BC rests on the "not sure" rule and 2 of the 25 recordings; BC is
    level on the 62 and slightly ahead on 30-second takes.
-3. Approve opening **half of the 34 sealed ragas** to measure and fix wrong names for unknown ragas. I recommend it as the next piece of work (2.1).
+3. Approve opening **half of the 34 sealed ragas** to measure and fix wrong names for unknown ragas. I recommend it as the next piece of work. The rules are drafted in
+   `TONIC/OUTSIDE_RAGAS_DRAFT.md`; you need to set two limits there: how often a wrong name is acceptable, and how many right names you would give up for it.
 4. Find **3 people** to sing at home for a small pilot (4.1).
 5. Approve the board's ledger entry, if its findings are to be cited.
