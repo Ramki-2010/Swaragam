@@ -12,7 +12,6 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from http.server import ThreadingHTTPServer
 
 import numpy as np
 import soundfile
@@ -60,13 +59,13 @@ def main():
     direct = B.recognise(seed, sa)
 
     app = S.App()
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), S.handler(app))
+    srv = S.Server(("127.0.0.1", 0), S.handler(app))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = "http://127.0.0.1:%d" % srv.server_address[1]
 
-    def call(path, body=None):
+    def call(path, body=None, **headers):
         try:
-            with urllib.request.urlopen(urllib.request.Request(base + path, data=body), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(base + path, data=body, headers=headers), timeout=60) as r:
                 raw = r.read()
                 return r.status, json.loads(raw) if r.headers["Content-Type"] == "application/json" else raw
         except urllib.error.HTTPError as e:
@@ -123,7 +122,7 @@ def main():
 
     def partial_upload(reset):
         c = socket.create_connection(srv.server_address)
-        c.sendall(b"POST /sa HTTP/1.1\r\nHost: x\r\nContent-Length: 5000000\r\n\r\n" + b"x" * 1000)
+        c.sendall(b"POST /sa HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 5000000\r\n\r\n" + b"x" * 1000)
         time.sleep(.5)
         arrived = bool(os.listdir(app.tmp))
         if reset:                                   # linger 0: close sends a reset
@@ -131,6 +130,27 @@ def main():
             c.close()
         check(arrived and emptied(), "upload %s: file removed" % ("reset" if reset else "stalled"))
         c.close()
+
+    check(call("/health", Host="evil.example:8790")[0] == 403 and call("/sa", b"x", Host="evil.example")[0] == 403,
+          "another name for this computer refused")
+    check(call("/sa", b"x", Origin="http://evil.example")[0] == 403 and call("/sa", b"x", Origin="null")[0] == 403,
+          "another website's page refused")
+    check(call("/health", Origin=base)[0] == 200, "own page accepted")
+    held = [app.reserve() for _ in range(S.MAX_JOBS_WAITING + 1)]
+    check(held == [True] * S.MAX_JOBS_WAITING + [False] and call("/sa", b"x")[0] == 503, "uploads still arriving count as waiting")
+    for _ in range(S.MAX_JOBS_WAITING):
+        app.release()
+    S.MAX_UPLOAD_SECONDS, keep = -1, S.MAX_UPLOAD_SECONDS
+    c = socket.create_connection(srv.server_address)
+    c.sendall(b"POST /sa HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 5000000\r\n\r\n" + b"x" * (1 << 20))
+    check(c.recv(100).startswith(b"HTTP/1.0 400") and emptied(), "upload past its time limit stopped, file removed")
+    c.close()
+    S.MAX_UPLOAD_SECONDS = keep
+    for _ in range(50):
+        if not app.waiting():
+            break
+        time.sleep(.1)
+    check(app.waiting() == 0, "every place in the queue given back")
 
     partial_upload(reset=True)
     srv.RequestHandlerClass.timeout = 2
@@ -147,7 +167,7 @@ def main():
     res = post("/sa", b"not audio" * 100)
     S.subprocess.run = real
     check(res.get("state") == "error" and emptied(), "failed conversion: error reported, files removed")
-    check(emptied(), "no uploaded audio left behind")
+    check(emptied() and app.waiting() == 0, "no uploaded audio or queue place left behind")
     srv.shutdown()
     app.close()
 

@@ -86,8 +86,8 @@ footer{margin-top:3rem;opacity:.75}
 <footer class="caps">Where tradition resonates with technology</footer>
 
 <script>
-const $=i=>document.getElementById(i);let sa=null,busy=false;
-const ready=()=>$('go').disabled=busy||!(sa&&$('songf').files[0]);
+const $=i=>document.getElementById(i);let sa=null,busy=false,turn=0;
+const ready=()=>{$('go').disabled=busy||!(sa&&$('songf').files[0]);$('saf').disabled=$('songf').disabled=busy};
 const show=(id,...parts)=>$(id).replaceChildren(...parts);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
 function wave(text){const t=document.createElement('template');
@@ -95,15 +95,18 @@ function wave(text){const t=document.createElement('template');
  return [t.content,el('span','name',text)]}
 async function run(url,file,say){say('Sending');
  let r=await fetch(url,{method:'POST',body:file}),j=await r.json();if(!r.ok)throw new Error(j.error);
- const t=Date.now();for(;;){await new Promise(k=>setTimeout(k,1000));
-  r=await fetch('jobs/'+j.job);const s=await r.json();if(!r.ok||s.state==='error')throw new Error(s.error);
+ const t=Date.now();let lost=0;for(;;){await new Promise(k=>setTimeout(k,1000));let s;
+  try{r=await fetch('jobs/'+j.job);s=await r.json();lost=0}catch(e){if(++lost>10)throw e;continue}
+  if(!r.ok||s.state==='error')throw new Error(s.error);
   if(s.state==='done')return s.result;say('Listening \u00b7 '+Math.round((Date.now()-t)/1000)+' s')}}
 function chose(input,name,pick){const f=$(input).files[0];$(name).textContent=f?f.name:'Choose a recording';$(pick).classList.toggle('done',!!f);return f}
-$('saf').onchange=async()=>{sa=null;ready();const f=chose('saf','san','sap');show('sam');if(!f)return;
- try{const m=await run('sa',f,x=>show('sam',...wave(x)));
+$('saf').onclick=()=>{$('saf').value=''};
+$('saf').onchange=async()=>{const mine=++turn;sa=null;ready();const f=chose('saf','san','sap');show('sam');if(!f)return;
+ try{const m=await run('sa',f,x=>mine===turn&&show('sam',...wave(x)));
+  if(mine!==turn)return;
   if(m.status!=='measured')return show('sam',el('span','',m.reason));
   sa=m.sa_hz;show('sam',el('span','caps','Your Sa'),el('span','sa',m.note.replace('#','\u266f')),el('span','name',m.sa_hz.toFixed(1)+' Hz'));ready()}
- catch(e){show('sam',el('span','','That did not work: '+e.message))}};
+ catch(e){if(mine===turn)show('sam',el('span','','That did not work: '+e.message))}};
 $('songf').onchange=()=>{show('result');chose('songf','songn','songp');ready()};
 $('go').onclick=async()=>{busy=true;ready();const say=(...p)=>show('result',...p);
  try{const m=await run('recognise?sa='+sa,$('songf').files[0],x=>say(...wave(x)));

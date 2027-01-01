@@ -11,8 +11,12 @@ GET  /jobs/<id>        {"state": "working"} or {"state": "done", "result": {...}
 
 Audio is the raw request body.  It is written to a temporary folder, analysed and deleted; nothing is
 saved (saving takes needs consent and is a later step).  One analysis runs at a time.
+Requests must name this computer by address (or as localhost) and come from this page, so that other websites open in
+the same browser cannot use the server.
 """
 import argparse
+import glob
+import ipaddress
 import json
 import os
 import secrets
@@ -20,6 +24,7 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import threading
 import time
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
@@ -34,6 +39,7 @@ PORT = 8790
 MAX_BYTES = 80 * 1024 * 1024        # 360 s of 44.1 kHz stereo WAV is about 64 MB
 MAX_BYTES_DRAINED = MAX_BYTES        # how much of a refused upload is read before answering (twice this)
 MAX_JOBS_WAITING, JOBS_KEPT = 4, 50
+MAX_UPLOAD_SECONDS = 600             # for the whole upload; the handler's timeout is per read
 # containers ffmpeg may open: no playlists or other formats that pull in further files or addresses
 FFMPEG_FORMATS = "mov,aac,ogg,matroska,amr,caf,wav,mp3,flac"
 
@@ -57,21 +63,53 @@ def decode_if_needed(path):
 
 
 class App:
-    def __init__(self, models=None):
+    def __init__(self, models=None, port=0):
         self.models = models or B.load_models()     # missing models stop the server at start
-        self.tmp = tempfile.mkdtemp(prefix="swaragam_beta_")
+        prefix = "swaragam_beta_%d_" % port
+        if port:                                    # recordings left by a run that was killed; the port is ours by now
+            for old in glob.glob(os.path.join(glob.escape(tempfile.gettempdir()), prefix + "*")):
+                shutil.rmtree(old, ignore_errors=True)
+        self.tmp = tempfile.mkdtemp(prefix=prefix)
         self.pool = ThreadPoolExecutor(max_workers=1)
         self.jobs = OrderedDict()
+        self.lock = threading.Lock()                # guards jobs and reserved
+        self.reserved = 0                           # uploads still arriving
 
     def waiting(self):
-        return sum(not f.done() for f in self.jobs.values())
+        with self.lock:
+            return self.reserved + sum(not f.done() for f in self.jobs.values())
+
+    def reserve(self):
+        """A place in the queue, taken before the upload is read.  False when full."""
+        with self.lock:
+            if self.reserved + sum(not f.done() for f in self.jobs.values()) >= MAX_JOBS_WAITING:
+                return False
+            self.reserved += 1
+            return True
+
+    def release(self):
+        with self.lock:
+            self.reserved -= 1
 
     def submit(self, path, sa):
         job = secrets.token_urlsafe(9)
-        self.jobs[job] = self.pool.submit(self.work, path, sa)
-        while len(self.jobs) > JOBS_KEPT and next(iter(self.jobs.values())).done():
-            self.jobs.popitem(last=False)
+        future = self.pool.submit(self.work, path, sa)
+        future.add_done_callback(self.report)
+        with self.lock:
+            self.jobs[job] = future
+            while len(self.jobs) > JOBS_KEPT and next(iter(self.jobs.values())).done():
+                self.jobs.popitem(last=False)
         return job
+
+    def job(self, name):
+        with self.lock:
+            return self.jobs.get(name)
+
+    @staticmethod
+    def report(future):
+        """Failures reach the console; the client only hears that there was one."""
+        if not future.cancelled() and future.exception():
+            print("analysis failed: %r" % future.exception(), flush=True)
 
     def work(self, path, sa):
         t = time.time()
@@ -95,8 +133,24 @@ class App:
                     os.remove(p)
 
     def close(self):
-        self.pool.shutdown()
+        self.pool.shutdown(cancel_futures=True)     # waits for the running analysis only
         shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+def local_request(host, origin):
+    """True if Host is an address or localhost, and Origin (when sent) is this same server.  A website that points its
+    own name at this computer, or posts here from its page, fails one of the two."""
+    try:
+        name = urlsplit("//" + host).hostname or ""
+        if name != "localhost":
+            ipaddress.ip_address(name)
+    except ValueError:
+        return False
+    return origin is None or origin == "http://" + host
+
+
+class Server(ThreadingHTTPServer):
+    allow_reuse_address = os.name != "nt"           # on Windows it would let two servers share the port
 
 
 def handler(app):
@@ -127,14 +181,19 @@ def handler(app):
             except OSError:
                 self.close_connection = True
 
+        def foreign(self):
+            return not local_request(self.headers.get("Host", ""), self.headers.get("Origin"))
+
         def do_GET(self):
+            if self.foreign():
+                return self.send(403, dict(error="open this page by its address"))
             path = urlsplit(self.path).path
             if path in FILES:
                 with open(FILES[path][0], "rb") as fh:
                     return self.send(200, fh.read(), FILES[path][1])
             if path == "/health":
                 return self.send(200, dict(ok=True, model_version=B.FEATURE_VERSION_V140, waiting=app.waiting()))
-            f = app.jobs.get(path[6:]) if path.startswith("/jobs/") else None
+            f = app.job(path[6:]) if path.startswith("/jobs/") else None
             if f is None:
                 return self.send(404, dict(error="not found"))
             if not f.done():
@@ -151,6 +210,8 @@ def handler(app):
                 n = int(self.headers.get("Content-Length", ""))
             except ValueError:
                 return self.send(411, dict(error="Content-Length needed"))
+            if self.foreign():
+                return self.refuse(403, "open this page by its address", n)
             if not 0 < n <= MAX_BYTES:
                 return self.refuse(413, "recording empty or too large", n)
             sa = None
@@ -159,10 +220,16 @@ def handler(app):
                     sa = B.sa_to_hz(parse_qs(u.query).get("sa", [""])[0].strip())
                 except ValueError:
                     return self.refuse(400, "sa must be a note name or 50-1000 Hz", n)
-            if app.waiting() >= MAX_JOBS_WAITING:
+            if not app.reserve():
                 return self.refuse(503, "busy, try again in a minute", n)
+            try:
+                self.receive(n, sa)
+            finally:
+                app.release()
+
+        def receive(self, n, sa):
             fd, path = tempfile.mkstemp(dir=app.tmp)
-            left, submitted = n, False
+            left, submitted, late = n, False, time.monotonic() + MAX_UPLOAD_SECONDS
             try:
                 with os.fdopen(fd, "wb") as fh:
                     while left:
@@ -171,7 +238,10 @@ def handler(app):
                             break
                         fh.write(chunk)
                         left -= len(chunk)
+                        if left and time.monotonic() > late:
+                            break
                 if left:
+                    self.close_connection = True
                     return self.send(400, dict(error="upload was cut off"))
                 job = app.submit(path, sa)
                 submitted = True
@@ -205,8 +275,11 @@ def main():
     ap.add_argument("--port", type=int, default=PORT)
     ap.add_argument("--lan", action="store_true", help="allow other devices on the home network")
     a = ap.parse_args()
-    app = App()
-    server = ThreadingHTTPServer(("0.0.0.0" if a.lan else "127.0.0.1", a.port), handler(app))
+    server = Server(("0.0.0.0" if a.lan else "127.0.0.1", a.port), None)       # the port first: App clears this port's old files
+    app = App(port=a.port)
+    server.RequestHandlerClass = handler(app)
+    if not shutil.which("ffmpeg"):
+        print("ffmpeg not found: phone formats such as m4a will not work, WAV, FLAC, OGG and MP3 will", flush=True)
     print("Swaragam beta server: http://%s:%d/  (Ctrl+C to stop)" % (
         lan_address() if a.lan else "127.0.0.1", a.port), flush=True)
     try:
