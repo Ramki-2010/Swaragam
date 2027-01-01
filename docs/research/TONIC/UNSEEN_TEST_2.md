@@ -37,3 +37,20 @@ extractor and the drone method use 360 s. The complete files, when there, must s
 
 ## 4. Stops
 Files incomplete or hash different; rules or script uncommitted, or tracked files modified; scoring already run.
+
+## 5. Result (2027-01-01, scored once)
+Preparation: Sa settled for 25 of 25, identical for both recordings of each of the 6 singers who have two, none refused, none a copy of ours. Run `Tonic results/run_20270101_185700_saraga_av_test`.
+
+| Arm | Correct / wrong / UNKNOWN | Right raga first, 25 (95%) | Song not in our 69, 20 | Against v1.5.0: gained, lost, p over singers | Reading |
+|---|---|---|---|---|---|
+| v1.5.0 | **16 / 0 / 9** | 21 (65-94%) | 17 | | |
+| v1.4 (home beta) | 15 / 1 / 9 | 19 (57-89%) | 15 | 0, 2, 0.50 | |
+| BC | no rule yet | 21 (65-94%) | 16 | 1, 1, 1.00 | **not confirmed** |
+| TDMS | no rule yet | **23** (75-98%) | 18 | 2, 0, 0.50 | **consistent**, not confirmed |
+
+- Without *Gati Neeye*: 20, 18, 20 and 22 of 24.
+- Right raga first per raga, v1.5.0 / TDMS: Abhogi 3/3 of 3, Bhairavi 1/1 of 1, Kalyani 4/4 of 4, Mohanam 1/2 of 2, Saveri 5/5 of 5, Shankarabharanam 1/2 of 4, Thodi 6/6 of 6.
+- TDMS misses two Shankarabharanam recordings: *Venkata Ramanane* (Thodi first) and *Seethapati* (Kalyani first).
+- **Interpretation.** v1.5.0 works on new concert recordings of these ragas with a voice microphone: no wrong name in 25. v1.5.0 left little room to improve (4 misses), and the one Bhairavi recording was right in every
+  arm but v1.4, so this set could not show the gain seen for Bhairavi on the 62. It neither confirms nor refutes it.
+- These are ragas the system knows. It says nothing about other ragas or home singing. These 25 are now seen.

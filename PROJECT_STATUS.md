@@ -232,9 +232,11 @@ features computed from the unchecked Sa; review each before starting it.
    calibrated against the fabricated 67.4% figure)
 
 **Work session 2027-01-01** (researcher away, general go-ahead; local branch `auto/2027-01-01-workplan`, not merged or pushed). What was run and found:
-`docs/research/SESSION_REPORT_20270101.md`. Proposed next work, not approved: `docs/research/WORKPLAN_20270101.md`. Two findings bear on current state:
+`docs/research/SESSION_REPORT_20270101.md`. Proposed next work, not approved: `docs/research/WORKPLAN_20270101.md`. These bear on current state:
 - With a clip's own raga removed, v1.5.0 still names 39 of 69 clips, so the margin does not recognise unfamiliar ragas (`docs/research/TONIC/ROBUSTNESS_CHECKS.md`).
 - Two other ways of comparing clips put the right raga first on 59 and 58 of the 62 external recordings against 46 (`docs/research/TONIC/BETTER_SCORES.md`; exploratory, not adopted).
+- On 25 new concert recordings, v1.5.0 gave 16 correct, 0 wrong, 9 UNKNOWN; right raga first on 21, TDMS on 23 (`docs/research/TONIC/UNSEEN_TEST_2.md` s.5).
+- A candidate dataset v1.6.0 (93 clips) exists, not adopted: it lowers v1.5.0 on the external recordings, and does not harm TDMS (`docs/research/TONIC/DATASET_V160_DRAFT.md`).
 
 ### Proven Dead Ends (do not re-attempt)
 - Abhogi per-raga weight overrides (0% at all weights -- L-044)

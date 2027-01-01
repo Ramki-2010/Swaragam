@@ -98,3 +98,10 @@ Run `Tonic results/run_20270101_184314_better_steadiness`; control passed (46, 5
 | | right raga first | 43.7 (39-48) | 57.2 (55-59) | 58.2 (56-60) |
 
 The lead does not depend on an exact Sa. The same seen recordings, so this is not new evidence that the lead itself is real.
+
+## 8. On the 25 new recordings (2027-01-01)
+- **Right raga first** (`UNSEEN_TEST_2.md` section 5): v1.5.0 21, BC 21, TDMS 23. By the reading of section 2: **TDMS consistent, BC not confirmed.**
+- **UNKNOWN rule with T from the 69** (run `run_20270101_185702_tdms_unknown`): 22 correct, 1 wrong, 2 UNKNOWN (v1.5.0: 16 / 0 / 9). With its raga removed, 9 of 25 are still named. Compared afterwards, in a
+  one-off check not in a script: v1.5.0 names 15 of those 25.
+- So T carried over better to these recordings, whose pitch comes from our own tracker on a voice track, than to the 62 (29 named). That fits the idea that the pitch source matters (hypothesis, not isolated).
+- **TDMS is the candidate to take forward.** BC isolates the comparison but showed no gain here.

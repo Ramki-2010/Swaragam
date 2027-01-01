@@ -23,3 +23,27 @@ local files. Audio stays on `G:` (ADR-022). Kind of audio: raw stage microphone 
 Section 2 uses the v1.5.0 comparison. The same question for BC and TDMS, since an average model and a nearest-clip library can react differently to added clips: right raga first on the 69 (leave-one-out, new
 recordings of the held-out clip's song left out) and on the 62 external recordings, with the 69 alone and with all 93. Controls: 48, 61, 64 and 46, 59, 58. Sign test of gained against lost. Descriptive; no choice of
 dataset follows from it alone. Script: `scripts/sandbox_v160_better.py`.
+
+## 3. Result of section 2 (2027-01-01, run once)
+Built: **93 clips, 24 of them new** (added: Abhogi 3, Bhairavi 1, Kalyani 4, Mohanam 2, Saveri 5, Shankarabharanam 4, Thodi 5). Run `Tonic results/run_20270101_185727_v160_growth`; control passed.
+
+| v1.5.0 comparison | Models from the 69 | With the new recordings |
+|---|---|---|
+| 69 clips, leave-one-out: correct / wrong / UNKNOWN, right first | 33 / 4 / 32, 48 | 33 / 2 / 34, 49 (gained 3, lost 2) |
+| Named with own raga removed, of 69 | 39 | 35 |
+| 62 external, seen before | 22 / 3 / 37, 46 | 24 / 5 / 33, **39** |
+
+Leave-one-out on all 93: 50 / 2 / 41, right first 69; the 24 new ones 17 / 0 / 7, 19.
+
+## 5. Result of section 4 (2027-01-01, run once)
+Run `Tonic results/run_20270101_185815_v160_better`; all six controls passed. Right raga first, 69 alone to with new (gained, lost, p):
+
+| | v1.5.0 | BC | TDMS |
+|---|---|---|---|
+| 69 clips | 48 to 49 (3, 2) | 61 to 62 (1, 0) | 64 to 65 (1, 0) |
+| 62 external | **46 to 39** (1, 8, p = 0.039) | 59 to 58 (2, 3) | 58 to 60 (3, 1) |
+
+- **More clips did not help the v1.5.0 comparison and lowered it on the external recordings (observed)**, most for Bhairavi (4 to 1), Mohanam and Shankarabharanam (2 each). The p is one of six looked at. Why is not
+  established; an average model moves when recordings of another kind are added, a nearest-clip library only gains entries (hypothesis).
+- **BC and TDMS were not harmed.** No gain is shown either: every other change is within 2 clips.
+- **Recommendation:** use the 93 clips together with TDMS, not with v1.5.0's models. Needs the researcher and an ADR.
