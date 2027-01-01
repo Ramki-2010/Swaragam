@@ -237,6 +237,8 @@ features computed from the unchecked Sa; review each before starting it.
 - Two other ways of comparing clips put the right raga first on 59 and 58 of the 62 external recordings against 46 (`docs/research/TONIC/BETTER_SCORES.md`; exploratory, not adopted).
 - On 25 new concert recordings, v1.5.0 gave 16 correct, 0 wrong, 9 UNKNOWN; right raga first on 21, TDMS on 23 (`docs/research/TONIC/UNSEEN_TEST_2.md` s.5).
 - A candidate dataset v1.6.0 (93 clips) exists, not adopted: it lowers v1.5.0 on the external recordings, and does not harm TDMS (`docs/research/TONIC/DATASET_V160_DRAFT.md`).
+- TDMS with a ratio rule for UNKNOWN: on the 62 external recordings 48 correct, 1 wrong, 13 UNKNOWN, and 16 still named with their raga removed (v1.5.0: 22 / 3 / 37 and 30). Exploratory, on recordings already seen; real
+  outside ragas and home singing are untested (`docs/research/TONIC/BETTER_SCORES.md` s.9-10).
 
 ### Proven Dead Ends (do not re-attempt)
 - Abhogi per-raga weight overrides (0% at all weights -- L-044)

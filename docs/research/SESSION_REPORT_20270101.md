@@ -1,13 +1,15 @@
-# Session report, 2027-01-01 (about 18:00 to 19:00 IST)
+# Session report, 2027-01-01 (18:00 to about 19:50 IST)
 
 **A record of one work session, not a source of current state** (that is `PROJECT_STATUS.md`). The researcher was away and gave a general go-ahead for the session. Everything is on the local branch
 **`auto/2027-01-01-workplan`**, which is checked out in `D:\Swaragam`. **Nothing was pushed or merged, and no one was contacted.** v1.3.2 is still the canonical version.
 
 ## 1. The short version
-1. **The app would often give a confident wrong name to a raga it does not know.** With a clip's own raga taken out, v1.5.0 still named a raga for 39 of 69 clips, always wrongly. This matters most before anyone uses it at home.
-2. **On ragas it knows, v1.5.0 did well on new recordings:** 25 concert recordings never used before gave 16 correct, **0 wrong**, 9 "not sure".
-3. **A better way to compare recordings was found: the melody surface (TDMS).** It records which pitch follows which, 0.3 seconds later. It put the right raga first on 58 of 62 recordings (v1.5.0: 46) and on 23 of the 25 new ones (v1.5.0: 21).
-   The second result points the same way but is too small to confirm it.
+1. **The app would often give a wrong name to a raga it does not know.** With a clip's own raga taken out, v1.5.0 still named a raga for 39 of 69 clips, always wrongly. This matters most before anyone uses it at home.
+   **A promising fix was found late in the session** (point 3), but it is not in any app and is untested on real outside ragas.
+2. **On ragas it knows, v1.5.0 did well on new recordings:** 25 concert recordings never used before gave 16 correct, **0 wrong**, 9 "not sure". With 16 names given, a true error rate of up to about 1 in 5 would still fit (95% upper limit 21%).
+3. **There is probably a better way to compare recordings: the melody surface (TDMS).** It records which pitch follows which, 0.3 seconds later. It put the right raga first on 58 of 62 recordings (v1.5.0: 46) and on 23 of the 25 new ones (v1.5.0: 21).
+   The second result points the same way but is too small to confirm it. With a new "not sure" rule it gave about twice as many right names as v1.5.0 on the 62 (48 against 22, 1 wrong against 3) and named about half as many
+   clips whose raga was removed (16 against 30).
 4. **The new recordings were added as a candidate dataset, v1.6.0 (93 clips).** More data did not help the present method (46 down to 39 on the 62), and did not harm TDMS (58 to 60).
 5. **The home beta is faster and safer:** about 8 seconds instead of 66 for a 5-minute take, and it refuses a single held note.
 
@@ -23,6 +25,7 @@
 | BC (a smaller change to the score) | no rule yet | 21 | not confirmed |
 | TDMS, right raga first | no rule yet | 23 | consistent, not confirmed |
 | TDMS with a first "not sure" rule | 22 / 1 / 2 | 23 | descriptive |
+| TDMS with the later ratio rule | 20 / 0 / 5 | 23 | descriptive, after these had been seen |
 
 ### 2.2 Earlier recordings (`TONIC/BETTER_SCORES.md`)
 | Right raga first | v1.5.0 | BC | TDMS |
@@ -37,13 +40,17 @@
 These recordings were used to find the methods, so this table alone is not proof.
 
 ### 2.3 Ragas the system does not know: still names one, always wrong
-| Own raga removed | v1.5.0 | TDMS with its first rule |
-|---|---|---|
-| 69 clips | 39 | 12 (rule set on these) |
-| 62 external | 30 | 29 |
-| 25 new | 15 | 9 |
+| Own raga removed | v1.5.0 | TDMS, first rule (distance) | TDMS, ratio rule |
+|---|---|---|---|
+| 69 clips (rules set on these) | 39 | 12 | 21 |
+| 62 external | 30 | 29 | **16** |
+| 25 new | 15 | 9 | **3** |
 
-**Not solved.** TDMS helps on two sets and not on the third. The same rule would answer "not sure" to every take of 30 or 60 seconds, so it cannot be used at home as it is. Measured by removing known ragas; real outside ragas are untested.
+- **The first rule failed.** It did not carry over to the 62, and it answers "not sure" to every take of 30 or 60 seconds.
+- **The ratio rule worked on everything tried:** how near the best raga is, compared with the second best. It met all the conditions written before it was run, and separately written code gave the same counts.
+  On the first 60 seconds of our clips: 34 right, 2 wrong, 33 not sure; on 30 seconds 20, 2 and 47.
+- **A wrong Sa makes it unsure, not wrong:** with Sa 30 cents off, wrong names stayed at 2 or fewer in every test.
+- **Still not solved.** It was the third rule tried today, the recordings had been seen, and removing a known raga only imitates an unknown one. About a quarter of the 62 still get a wrong name then, mostly Thodi.
 
 ### 2.4 Larger dataset (`TONIC/DATASET_V160_DRAFT.md`)
 | Right raga first, 69 clips alone to 93 clips | v1.5.0 | BC | TDMS |
@@ -88,7 +95,7 @@ new recordings were scored, three fixes to the test script, the short-take and w
 | Leave out *Sri Vishwanatham Bhaje* (14 ragas) from test and dataset, and *Gati Neeye* (label doubtful) from the dataset | Wrong labels would harm the models. Decided before scoring | Add it in a later version |
 | Fetch the first 6 minutes first | The complete files take hours; only 6 minutes are used | Complete download started afterwards |
 | Make the reading of the new test stricter | One extra recording should not count as proof. Done before scoring | |
-| Recommend TDMS, not BC | Only TDMS gained on the new recordings, and it separates unknown ragas better | Your decision |
+| Recommend TDMS, not BC | It has a "not sure" rule that works so far, and only it gained on the new recordings (by 2 of 25). BC is level on the 62 and ahead at 30 s, and no such rule was tried for it | Your decision |
 | Stop starting agents at 63 | Usage limit | |
 
 **Left alone on purpose:** margins 0.001 and 0.003, v1.3.2, v1.4.0, the production scripts, `adr.md`, and the 34 sealed ragas, which were not opened.
@@ -98,9 +105,9 @@ new recordings were scored, three fixes to the test script, the short-take and w
   (two copies on one port, slow uploads, file types checked by content). It still uses the v1.4 models.
 - **v1.5.0:** builder and models. The first build stored data in the wrong shape; it was caught, kept as `v1.5.0.REJECTED_WRONG_SHAPE_20270101`, and rebuilt. Altered or mismatched models are refused.
 - **Dataset:** candidate v1.6.0, 93 clips, `docs/benchmark/manifest_v160_candidate.csv`; song and singer labels for the 69, `docs/benchmark/groups_v140.csv`.
-- **Tests:** 16 unit tests, all passing.
+- **Tests:** 16 unit tests, all passing (none covers TDMS yet).
 - **Documents:** project status, action board, dataset notes, architecture, README and report page corrected where out of date; new records linked above; work plan `WORKPLAN_20270101.md`.
-- **Size:** 20 commits before this report, 38 files, about 2,500 lines added. The list: `git log e34e48e..auto/2027-01-01-workplan`.
+- **Size:** SIZELINE The list: `git log e34e48e..auto/2027-01-01-workplan`.
 
 ## 6. Access used
 - **Internet, reading only:** web searches and public pages by me and the agents. No project name or personal detail was meant to be sent; I did not audit every agent's search text.
@@ -113,11 +120,13 @@ new recordings were scored, three fixes to the test script, the short-take and w
 ## 7. Not done, and limits
 - No test with real home singers or with real ragas outside the seven. Both are needed before the app can be trusted.
 - The beta page was not tried on a phone. 25 recordings are too few to settle TDMS against v1.5.0, and only one of them is Bhairavi.
-- TDMS is in no app and has no "not sure" rule ready for use.
+- TDMS is in no app, and its "not sure" rule is untested on real outside ragas and home singing.
+- `.ai-memory/evaluation-protocol.md` (lines 44-45) still tells the reader to start the Python environment retired in August 2026. It is a frozen protocol file, so I left it; correcting it needs your approval.
 
 ## 8. What needs you
 1. Read this, then decide whether to **merge the branch** and confirm the v1.5.0 build.
-2. Approve **TDMS as the direction**. I recommend it: steps in `WORKPLAN_20270101.md` 3.1.
+2. Approve **TDMS with the ratio rule as the direction**. I recommend it: steps in `WORKPLAN_20270101.md` 2.2 and 3.1. The case for TDMS over BC rests on the "not sure" rule and 2 of the 25 recordings; BC is
+   level on the 62 and slightly ahead on 30-second takes.
 3. Approve opening **half of the 34 sealed ragas** to measure and fix wrong names for unknown ragas. I recommend it as the next piece of work (2.1).
 4. Find **3 people** to sing at home for a small pilot (4.1).
 5. Approve the board's ledger entry, if its findings are to be cited.

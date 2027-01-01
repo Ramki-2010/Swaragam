@@ -135,3 +135,19 @@ Run `Tonic results/run_20270101_190239_tdms_relative`; R = 0.755; control passed
 ## 10. The ratio rule with a wrong Sa and with 93 clips (rule written before it was run)
 R stays 0.755. **(a)** The 69 (held out), at 30 s, 60 s and in full, and the 62 in full, with the Sa of the clip moved by 0, +/-10, +/-20, +/-30 cents (mean of both directions): correct, wrong, UNKNOWN, and named with raga removed.
 **(b)** The 69 and the 62 with the library of 93 clips, new recordings of the held-out clip's song left out. Descriptive. A wrong Sa is dangerous if *wrong* names rise, harmless if only UNKNOWN does. Script: `scripts/sandbox_tdms_relative_more.py`.
+
+### Section 10 result (2027-01-01, run once): a wrong Sa mostly gives UNKNOWN, not a wrong name
+Run `Tonic results/run_20270101_190424_tdms_relative_more`; controls passed. Correct / wrong / UNKNOWN, then named with raga removed:
+
+| Sa off by | 69, first 30 s | 69, first 60 s | 69, full | 62, full |
+|---|---|---|---|---|
+| 0 | 20 / 2 / 47, 12 | 34 / 2 / 33, 15 | 47 / 1 / 21, 21 | 48 / 1 / 13, 16 |
+| 10 cents | 19 / 2 / 48, 11.5 | 32 / 1 / 36, 12 | 45 / 0.5 / 23.5, 20.5 | 40 / 1 / 21, 15 |
+| 20 cents | 14.5 / 1 / 53.5, 8.5 | 25.5 / 2 / 41.5, 11 | 38 / 0.5 / 30.5, 16 | 34 / 1.5 / 26.5, 17 |
+| 30 cents | 11.5 / 0.5 / 57, 5 | 19 / 1 / 49, 10 | 31 / 1 / 37, 14 | 27.5 / 2 / 32.5, 19 |
+
+Library of 93 clips: the 69 give 49 / 1 / 19, 17 named with raga removed (69 alone: 47 / 1 / 21, 21); the 62 give 48 / 0 / 14, 13 (48 / 1 / 13, 16).
+
+- **Wrong names stay at 2 or fewer in every cell (observed).** An Sa wrong by a whole note, such as singing near Pa, was not tested.
+- At 30 s the rule is unsure of most clips. A minute is clearly better (34 right against 20).
+- The larger library is slightly better on both sets; no test of significance was made.
