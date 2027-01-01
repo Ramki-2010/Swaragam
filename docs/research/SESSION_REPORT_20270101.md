@@ -106,6 +106,7 @@ new recordings were scored, three fixes to the test script, the short-take and w
   (two copies on one port, slow uploads, file types checked by content). It still uses the v1.4 models.
 - **v1.5.0:** builder and models. The first build stored data in the wrong shape; it was caught, kept as `v1.5.0.REJECTED_WRONG_SHAPE_20270101`, and rebuilt. Altered or mismatched models are refused.
 - **Dataset:** candidate v1.6.0, 93 clips, `docs/benchmark/manifest_v160_candidate.csv`; song and singer labels for the 69, `docs/benchmark/groups_v140.csv`.
+- **New method, to try by hand:** `scripts/sandbox_tdms_try.py` analyses one recording with TDMS and the ratio rule. Separate from the home beta; it gives the recorded answers on the 25 new recordings.
 - **Tests:** 21 unit tests, all passing.
 - **Documents:** project status, action board, dataset notes, architecture, README and report page corrected where out of date; new records linked above; work plan `WORKPLAN_20270101.md`.
 - **Size:** SIZELINE The list: `git log e34e48e..auto/2027-01-01-workplan`.
