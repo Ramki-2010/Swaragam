@@ -12,7 +12,9 @@
 ## 2. What is fixed before the next runs
 1. **The 62 external recordings:** both methods once, models or clips from the 69. Already seen for BC; new for TDMS, though these recordings are not new to the project.
 2. **The new concert recordings** (`UNSEEN_TEST_2.md`), unseen by everything: BC and TDMS are added as arms 3 and 4 **before any score exists**.
-   - **BC is confirmed there** if it puts the right raga first on more recordings than v1.5.0. TDMS likewise. Size is reported with the sign test; with about 25 recordings a real gain may still miss p < 0.05.
+   - **Reading, tightened before any score existed** (the first version called any lead "confirmed", which is too weak: one recording can decide it). **TDMS is the primary arm, BC the secondary.**
+     *Confirmed*: sign test over **singers** (a singer counts as gained or lost by the net of their recordings) p < 0.05. *Consistent*: more right first than v1.5.0, but not p < 0.05. *Not confirmed*: otherwise.
+     If the gain is as large as on the 62, about 25 recordings reach p < 0.05 less than half the time. Size is reported with the sign test; with about 25 recordings a real gain may still miss p < 0.05.
    - Both being tested, one success out of two is weaker evidence than it looks; both results are reported.
 3. Neither has an UNKNOWN rule. Their scores are on other scales, so 0.001 / 0.003 mean nothing for them, and **no name may be given from them** until a rule exists.
 4. Reported as well: whether TDMS distance or BC margin rises when the clip's own raga is removed (AUC). 0.5 is no use.
@@ -54,3 +56,18 @@ Run `Tonic results/run_20270101_183758_tdms_unknown`. T = 0.0571, from the 69.
 - **The cut-off does not carry over (observed).** Only 3 of 62 were withheld against 12 of 69. The external pitch comes from another tracker on full mixes, whose surfaces may simply lie closer
   together (hypothesis). The distance still ranks absent above present (AUC 0.91), so a cut-off suited to the source could work; choosing one on these 62 would be tuning on them, and is not done.
 - Thodi is named in 11 of 11 cases with its clips removed.
+
+## 6. Two more checks, rules fixed before they were run
+**6a. A few cents of error in Sa** (`scripts/sandbox_better_steadiness.py`). Steadiness was the reason for v1.5.0, so a replacement must not lose it. Every Sa moved at random within +/-3 and +/-9 cents, 100 draws each,
+seed 0, same draws for v1.5.0, BC and TDMS; 62 external recordings. **Steady enough** if the mean number of first-raga changes is not above v1.5.0's at both sizes.
+
+**6b. Takes like those at home** (`scripts/sandbox_home_like.py`). The 69 clips in leave-one-out; only the held-out clip is cut to its first 30, 60 or 120 s (or left whole) and its Sa moved by 0, +/-10, +/-20 or +/-30
+cents. v1.5.0, BC and TDMS: right raga first, mean of the two directions; for TDMS also the share beyond T. Under 200 steady frames counts as not first for v1.5.0 and BC. Descriptive. Passing would not show that
+home takes work (no phone, no room, no singer's own Sa); failing would be a strong warning.
+
+## 7. Corrections (2027-01-01)
+- **The AUC figures above favour TDMS.** Removing clips can only raise a nearest-clip distance, so its AUC cannot fall below 0.5 by construction, and a margin is not a distance. 0.91 against 0.43 is not like for like; the
+  nearest comparison is the 0.72 of a v1.5.0-histogram distance against 0.85, both on the 69.
+- **An earlier, similar idea failed.** Q-003 Phase 1-F (2026-12-13) replaced the dot product by a cosine on the old 70 clips: right raga first 40 to 41, verdict Refuted. Different Sa, features and similarity
+  (BC is not a cosine) may explain the difference; not tested.
+- BC was chosen from four similarities on recordings already seen; "nothing tuned" holds for its settings, not for its choice. The 62 hold no Abhogi.

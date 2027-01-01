@@ -100,6 +100,8 @@ def prepare():
     for (name, v, _), (f0, voiced, _), s, m, n in zip(R, got, sa, margin, near):
         np.savez_compressed(os.path.join(CACHE, name + ".npz"), f0=f0, voiced_flag=voiced)
         keep, _ = T.gate_repaired(f0, float(s), voiced)
+        if keep.sum() >= V.MIN_FRAMES:
+            V.features(T.gate_repaired(f0, float(s), voiced)[1][keep])          # raises here rather than during the one scoring run
         rows.append(dict(clip=name, raga=v["raga"], singer=v["singer"], title=v["title"], file=v["file"], sa=repr(float(s)), margin=round(float(m), 3),
                          settled=bool(m >= D.SETTLED), voiced=round(float(voiced.mean()), 3), kept=int(keep.sum()),
                          ratio=round(float(keep.sum() / max(voiced.sum(), 1)), 3), minutes=round(len(f0) * HOP / 60, 1),
@@ -131,6 +133,8 @@ def score():
     if any("saraga_av_test" in x for x in os.listdir(T.RESULTS)):
         stop("already scored; this test is run once")
     rows = [r for r in rows_of(TABLE) if r["settled"] == "True" and float(r["match"]) < SAME]
+    if DOUBTFUL not in {r["clip"] for r in rows_of(TABLE)}:
+        stop("the doubtful clip is not in the table under its expected name")
     left = [r["clip"] for r in rows_of(TABLE) if r["clip"] not in {x["clip"] for x in rows}]
     print("left out:", left)
     new, old = V.load(), B.load_models()
@@ -148,7 +152,7 @@ def score():
         a = V.score(c[keep], new) if ok else None
         b = B.recognise_pitch(f0, voiced, sa, old)
         two = X.firsts(V.features(c[keep]), X.surface(f0, voiced, sa), raga, F, S, np.ones(len(raga), bool), names) if ok else {}
-        rec = dict(clip=r["clip"], raga=r["raga"], repeated=r["repeated"] == "True")
+        rec = dict(clip=r["clip"], raga=r["raga"], singer=r["singer"], repeated=r["repeated"] == "True")
         for arm, x in (("v1.5.0", a), ("v1.4", b if "ranking" in b else None)):
             first = x["ranking"][0][0] if x else "-"
             rec[arm] = "refused" if not x else "unknown" if x["tier"] == "UNKNOWN" else "correct" if first == r["raga"] else "wrong"
@@ -173,7 +177,13 @@ def score():
         print("       right raga first of n:", res[arm + " per raga"])
         if arm != "v1.5.0":
             res[arm + " against v1.5.0"] = X.sign_test([r[arm + " first"] == r["raga"] for r in out], [r["v1.5.0 first"] == r["raga"] for r in out])
-            print("       gained, lost, p against v1.5.0: %d, %d, %.3f" % res[arm + " against v1.5.0"])
+            net = {}
+            for r in out:
+                net[r["singer"]] = net.get(r["singer"], 0) + (r[arm + " first"] == r["raga"]) - (r["v1.5.0 first"] == r["raga"])
+            res[arm + " against v1.5.0, singers"] = s = X.sign_test([v > 0 for v in net.values()], [v < 0 for v in net.values()])
+            a, b = (sum(r[k + " first"] == r["raga"] for r in out) for k in (arm, "v1.5.0"))
+            print("       against v1.5.0, recordings gained, lost, p: %d, %d, %.3f; singers: %d, %d, %.3f -> %s" % (
+                *res[arm + " against v1.5.0"], *s, "confirmed" if s[2] < .05 and s[0] > s[1] else "consistent" if a > b else "not confirmed"))
     with open(os.path.join(d, "result.json"), "w", encoding="utf-8") as fh:
         json.dump(dict(summary=res, clips=out, left_out=left, commit=_git_commit(), versions=_versions()), fh, indent=1, default=str)
     print("artifacts:", d)

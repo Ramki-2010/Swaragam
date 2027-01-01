@@ -29,9 +29,10 @@ extractor and the drone method use 360 s. The complete files, when there, must s
 ## 3. Scoring, once, on all prepared recordings
 - **Arm 1:** the saved v1.5.0 models (`v150_models.load()`). **Arm 2:** the v1.4 models the home beta uses, its own path. Margins 0.001 / 0.003. None of the 25 is in a model. The beta's path
   also refuses takes with fewer than 3 different steady notes; arm 1 does not.
-- **Arms 3 and 4, added later the same day, still before any score:** BC and TDMS of `BETTER_SCORES.md`, with its reading (section 2, item 2). Right raga first only; they have no UNKNOWN rule.
+- **Arms 3 and 4, added later the same day, still before any score:** BC and TDMS of `BETTER_SCORES.md`, with its reading (section 2, item 2: *confirmed*, *consistent* or *not confirmed*; not an adoption decision). Right raga first only; they have no UNKNOWN rule.
 - Reported: correct / wrong / UNKNOWN / refused, right raga first with a 95% Wilson interval, per raga, and the same without the 5 repeated songs, and without *Gati Neeye*.
-- **No pass mark, and no adoption decision follows.** With 25 or fewer, two or three from a raga, it can show a large failure, not a small difference. Per-raga figures are anecdotes.
+- A refused recording counts as not first in every arm and stays in the total.
+- **No pass mark for v1.5.0 or v1.4, and no adoption decision follows.** With 25 or fewer, two or three from a raga, it can show a large failure, not a small difference. Per-raga figures are anecdotes.
 - Afterwards these recordings are seen: later choices must not be tuned on them and then reported on them.
 
 ## 4. Stops

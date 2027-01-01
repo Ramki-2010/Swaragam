@@ -52,6 +52,9 @@ def main():
         P, truth = [], []
         for r in A.rows_of(A.TABLE):
             if r["settled"] == "True" and float(r["match"]) < A.SAME:
+                if int(r["kept"]) < 200 or float(r["ratio"]) < .05:
+                    print("refused, as in the test:", r["clip"])
+                    continue
                 with np.load(os.path.join(A.CACHE, r["clip"] + ".npz")) as z:
                     P.append(both(X.surface(z["f0"], z["voiced_flag"], float(r["sa"])), r["raga"], raga, S))
                 truth.append(r["raga"])

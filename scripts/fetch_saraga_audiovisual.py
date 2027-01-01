@@ -32,17 +32,24 @@ RAGAS = {"Abhogi": "Abhogi", "Bhairavi": "Bhairavi", "Kalyani": "Kalyani", "Moha
 AGENT = {"User-Agent": "python-urllib"}
 
 
-def fetch(url, first=None, last=None, tries=6):
+def fetch(url, first=None, last=None, tries=12):
+    """The whole file, or bytes first..last; a dropped connection is continued from where it stopped."""
+    got = b""
     for k in range(tries):
         try:
-            h = dict(AGENT, **({"Range": "bytes=%d-%d" % (first, last)} if first is not None else {}))
-            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=90) as r:
-                b = r.read()
-            if first is None or len(b) == last - first + 1:
-                return b
+            h = dict(AGENT, **({"Range": "bytes=%d-%d" % (first + len(got), last)} if first is not None else {}))
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
+                if first is not None and r.status != 206:
+                    raise OSError("the server ignored the range")
+                if first is None:
+                    return r.read()
+                while x := r.read1(1 << 16):
+                    got += x
         except (OSError, http.client.HTTPException) as e:
-            print("  retry after %s" % e, flush=True)
-        time.sleep(5 * 2 ** k)
+            print("  retry after %r" % e, flush=True)
+            time.sleep(min(2 ** k, 30))
+        if first is not None and len(got) == last - first + 1:
+            return got
     raise SystemExit("STOP: download failed: " + url)
 
 
@@ -148,7 +155,7 @@ def main():
         folder = os.path.join(OUT, "first_6_min")
         os.makedirs(folder, exist_ok=True)
         jobs = [(r, i, os.path.join(folder, name_of(r, i))) for r in rows for i in r["take"]]
-        with cf.ProcessPoolExecutor(5) as ex:
+        with cf.ProcessPoolExecutor(6) as ex:
             for k, p in enumerate(ex.map(head, [(i.filename, p) for _, i, p in jobs]), 1):
                 print("%d of %d  %s" % (k, len(jobs), ascii(os.path.basename(p))), flush=True)
         with open(os.path.join(folder, "fetched.csv"), "w", encoding="utf-8", newline="") as fh:
