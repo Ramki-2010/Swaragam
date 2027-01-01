@@ -17,7 +17,7 @@ the others. Two distances, both reported:
 2. **The 62 external recordings:** the same with models from the 69: raga present (22/3/37 before) and raga removed. They were used before for S72, not for this rule; their pitch
    comes from another tracker on full mixes, which alone may make them look distant.
 Reported: correct names lost, wrong names removed, for present and removed. **Descriptive, no pass mark.** A rule is worth taking further only if it removes a clearly larger share of the
-wrong names than of the correct ones; whether the price is acceptable is the researcher's choice. Real outside ragas (the 34 sealed ones) stay unopened.
+wrong names than of the correct ones; whether the price is acceptable is the researcher's choice. Real outside ragas (the 34 sealed ones) stay unopened. (2027-01-02: half of them were opened under `OUTSIDE_RAGAS_DRAFT.md`.)
 
 ## Result (2027-01-01, run once): the rule does not work well enough
 Run `Tonic results/run_20270101_183051_typicality`, commit `4e5f8b2`; controls passed.

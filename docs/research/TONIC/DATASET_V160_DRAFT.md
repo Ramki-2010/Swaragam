@@ -87,3 +87,6 @@ Listening to the complete recording instead of its first 6 minutes (25 recording
 - **Part of that is naming more freely:** with the raga removed, 3 and 2 more are named than with the 6-minute library, though still no more than with the 69 alone.
 - **Listening longer than 6 minutes does not help.** These pieces' later windows hold less voice (down to 9% of a window), as expected if they contain drum solos (not checked by ear).
 - **Recommendation:** with TDMS, the complete recordings are the better candidate of the two; with v1.5.0, neither. Needs the researcher and an ADR. No further variants were tried.
+
+**Added 2027-01-02, against section 7's preference for the complete version:** with the ratio rule at full length, the complete version names 54 of 204 recordings of ragas never taught, the first-6-minute version 33, the 69 clips alone 41
+(`OUTSIDE_RAGAS_DRAFT.md` section 6). Which version is the better candidate is open again. The researcher decided that v1.6.0 is not adopted with v1.5.0.

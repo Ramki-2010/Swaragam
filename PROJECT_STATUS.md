@@ -231,7 +231,7 @@ features computed from the unchecked Sa; review each before starting it.
 6. Re-baseline the accuracy target against 64.1% (the 72-78% target was
    calibrated against the fabricated 67.4% figure)
 
-**Work session 2027-01-01** (researcher away, general go-ahead; local branch `auto/2027-01-01-workplan`, not merged or pushed). What was run and found:
+**Work session 2027-01-01** (researcher away, general go-ahead; local branch `auto/2027-01-01-workplan`, merged into local `main` 2027-01-02 on the researcher's decision, not pushed). What was run and found:
 `docs/research/SESSION_REPORT_20270101.md`. Proposed next work, not approved: `docs/research/WORKPLAN_20270101.md`. These bear on current state:
 - With a clip's own raga removed, v1.5.0 still names 39 of 69 clips, so the margin does not recognise unfamiliar ragas (`docs/research/TONIC/ROBUSTNESS_CHECKS.md`).
 - Two other ways of comparing clips put the right raga first on 59 and 58 of the 62 external recordings against 46 (`docs/research/TONIC/BETTER_SCORES.md`; exploratory, not adopted).
@@ -239,8 +239,13 @@ features computed from the unchecked Sa; review each before starting it.
 - A candidate dataset v1.6.0 (93 clips) exists, not adopted: it lowers v1.5.0 on the external recordings, and does not harm TDMS (`docs/research/TONIC/DATASET_V160_DRAFT.md`).
 - With the complete new recordings instead of their first 6 minutes: v1.5.0 no better (38 of 62 external right first; 46 without them); TDMS with the ratio rule 52 / 0 / 10 on the 62 (48 / 1 / 13 without them),
   a gain not statistically established (same file, s.7). Not adopted.
-- TDMS with a ratio rule for UNKNOWN: on the 62 external recordings 48 correct, 1 wrong, 13 UNKNOWN, and 16 still named with their raga removed (v1.5.0: 22 / 3 / 37 and 30). Exploratory, on recordings already seen; real
-  outside ragas and home singing are untested (`docs/research/TONIC/BETTER_SCORES.md` s.9-10).
+- TDMS with a ratio rule for UNKNOWN: on the 62 external recordings 48 correct, 1 wrong, 13 UNKNOWN, and 16 still named with their raga removed (v1.5.0: 22 / 3 / 37 and 30). Exploratory, on recordings already seen; home singing is
+  untested (`docs/research/TONIC/BETTER_SCORES.md` s.9-10).
+
+**Session 2027-01-02** (researcher's written plan; local branch `auto/2027-01-02-outside-ragas`, not merged or pushed):
+- **Ragas never taught, measured for the first time on real ones** (204 recordings of 17 ragas). Given a name, always wrong, at 30 s / 60 s / up to 6 minutes: v1.4 45 / 49 / 38%, v1.5.0 44 / 45 / 36%, TDMS with the ratio rule 7 / 12 / 20%. The researcher's limits are 5% false
+  names and 10% of right names lost; no rule tried meets both, so nothing is adopted and the other 17 ragas stay sealed (`docs/research/TONIC/OUTSIDE_RAGAS_DRAFT.md` s.6).
+- Decided by the researcher: the v1.5.0 model build is confirmed; the home beta stays on v1.4 and now asks whether the raga is one of the seven; v1.6.0 is not adopted with v1.5.0; no TDMS ADR yet.
 
 ### Proven Dead Ends (do not re-attempt)
 - Abhogi per-raga weight overrides (0% at all weights -- L-044)
