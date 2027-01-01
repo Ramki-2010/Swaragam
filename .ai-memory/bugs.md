@@ -4,6 +4,7 @@
 
 ### BUG-002: OOD Sink (was Shankarabharanam, now Thodi)
 - **Status**: PARTIALLY RESOLVED — shifted from Shankarabharanam to Thodi
+- **Status note 2027-01-01**: On v1.4.0/v1.5.0 the sink differs again; with a clip's raga removed, v1.5.0 names a wrong raga on 39 of 69 (`docs/research/TONIC/ROBUSTNESS_CHECKS.md` C).
 - **Found**: 2026-02-15 (test_recognize_fix.py run)
 - **Updated**: 2026-03-10 (Phase 2 analysis)
 - **Description**:
@@ -24,6 +25,7 @@
 
 ### BUG-003: Score Compression Between Sibling Ragas
 - **Status**: IMPROVED — margins 1.6-5x better after Phase 1-2 fixes
+- **Status note 2027-01-01**: Margins are still thin: 32 of 69 UNKNOWN on v1.5.0.
 - **Found**: 2026-02-15 (test_recognize_fix.py run)
 - **Updated**: 2026-03-10 (Phase 2 ALPHA fix)
 - **Description**:
@@ -163,6 +165,7 @@
 
 ### BUG-015: Abhogi 33% LOO — Structural Janya Absorption
 - **Status**: OPEN — architectural limitation
+- **Status note 2027-01-01**: The "subset of Kalyani" cause is wrong (L-046 correction). With correct Sa, v1.5.0 names all 7 Abhogi clips correctly in leave-one-out.
 - **Found**: 2026-03-31 (sandbox_loo_9ragas.py, _sandbox_override_7raga.py)
 - **Updated**: 2026-07-11 (energy-ratio sandbox tested and rejected)
 - **Description**:
@@ -292,6 +295,7 @@
 
 ### BUG-019: Five Thodi Clips Were Extracted by a Different Pipeline (No Stability Gate) Under the Same Feature Version
 - **Status**: OPEN (recorded 2026-12-20; nothing fixed, no feature or baseline changed)
+- **Status note 2027-01-01**: The diagnostic has been run (below); the line further down saying "not authorised, not run" is the earlier state. v1.4.0 gates all clips the same way.
 - **Found**: 2026-12-20, extraction-reproducibility test (`scripts/sandbox_q004_extraction_reproducibility.py`,
   commit `e587af1`; results `run_20261220_230018_q004_extraction_repro`, gitignored).
 - **Description**: Re-extracting all 70 clips with the production extractor
@@ -341,6 +345,7 @@
 
 ### BUG-020: The Tonic Estimator Often Picks Pa (or Another Strong Note) as Sa
 - **Status**: OPEN (recorded 2026-12-24; nothing fixed, no feature or baseline changed)
+- **Status note 2027-01-01**: Corrected in dataset v1.4.0 (2026-12-26). Still open in v1.3.2 and for new audio, where the singer supplies Sa.
 - **Where**: `scripts/utils.py` and `choose_best_tonic()` in `extract_pitch_batch_v12.py`. It returns
   the most-sung of a few histogram peaks. Nothing in it looks for Sa as such.
 - **Observed** (`scripts/sandbox_tonic_evidence.py`): 44 of the 69 clips have an outside Sa value
@@ -363,6 +368,7 @@
 
 ### BUG-021: The Stability Gate Keeps Silence as Sa and Drops Steady Notes Around Sa
 - **Status**: OPEN (recorded 2026-12-24; nothing fixed)
+- **Status note 2027-01-01**: Repaired gate used in v1.4.0 and the home beta. Still open in v1.3.2.
 - **Where**: `apply_pitch_stability_gate()` in `extract_pitch_batch_v12.py`.
 - **Cause (code)**: unvoiced frames are initialised to 0 cents, which is Sa, and a window passes with
   up to 40% of them; drift is averaged on cents folded at 1200, so a steady note crossing Sa looks
@@ -423,6 +429,7 @@
 
 ### BUG-024: Histogram Bins Do Not Fit the Pitch Tracker's Steps
 - **Date**: 2026-12-26 | **Status**: OPEN (fix accepted as v1.5.0, ADR-023; no models built)
+- **Status note 2027-01-01**: v1.5.0 models built 2027-01-01 (`scripts/v150_models.py`, local). Not used by the app or the home beta.
 - **Where**: `aggregate_all_v12.py` (72 bins of 16.67 cents) with `librosa.pyin` output on a 10-cent grid; also the dyads.
 - **What happens**: a bin holds one or two pitch steps depending on Sa, so equal singing gives unequal counts, and an
   inaudible Sa shift of a few cents changes about 15 of 69 outcomes.

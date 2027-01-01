@@ -26,13 +26,13 @@ All modeling is tonic-normalized (Sa).
 
 | Gate | Question | Status |
 |---|---|---|
-| Q-001A | Is the representation sufficient for Abhogi? | ANSWERED — adequate; not the bottleneck |
+| Q-001A | Is the representation sufficient for Abhogi? | ANSWERED 2026-07 as adequate; corrected 2026-12-24 to inconclusive by the script's own rule |
 | Q-001B | Do phrase n-grams add power beyond PCD+dyads? | ACTIVE |
 | Q-001B-A | Higher-order structure in Abhogi sequences? | COMPLETED — INCONCLUSIVE |
 | Q-001B-B | Composition-held-out discrimination? | BLOCKED — only 2 compositional units |
 | Q-002 | Would a phrase model improve recognition? | Blocked by Q-001B |
 | Q-003 | Is Bhairavi limited by representation or by data? | ACTIVE — UNANSWERED |
-| Q-004 | What reproducibility artifact is legally permissible? | Pending |
+| Q-004 | What reproducibility artifact is legally permissible? | DECIDED 2026-12-20 (ADR-022): a manifest, no data |
 
 > **Q-003, the live gate.** Phase 1-A eliminated mean-PCD overlap as the mechanism; Phase 1-B localised the
 > failure to the dyad channel; Phase 1-C (complete and independently verified, `9b1dd6d`) found the dyad channel
@@ -124,7 +124,7 @@ Uniform PCD=0.8 / Dyad=0.2 for all ragas. Canonical v1.3.2 leave-one-out run
 ## Methodology and limitations
 > This section exists because the project treats limitations as results.
 
-- **Abhogi 33%** — structural, not tunable. A janya of Kalyani whose PCD is a strict subset; weight
+- **Abhogi 33%** — attributed to structure. (Correction 2026-12-24: Abhogi's Ga2 is not in Kalyani, so it is **not** a subset of it.) Weight
   overrides (L-044) and energy-ratio scoring (L-050) were both tested and rejected.
 - **Bhairavi 14%** — cause **UNPROVEN**; representation versus dataset diversity is untested, and "more
   clips" is a hypothesis, not a confirmed diagnosis. *(Correction 2026-08-25: this previously read "needs
@@ -132,9 +132,10 @@ Uniform PCD=0.8 / Dyad=0.2 for all ragas. Canonical v1.3.2 leave-one-out run
 - **Mohanam 100% decided, but 9 of 10 UNKNOWN** — the model barely commits.
 - **Kamboji excluded** — 3 real clips, Saraga exhausted, 0 new sources.
 - **Saveri is the current error sink** — 8 of 14 wrong answers land there.
-- **No OOD score floor.**
-- **ADR-016 is unmet** — no `benchmark.py` and no bundled evaluation data, so the one-command
-  reproducibility standard remains aspirational.
+- **It does not recognise a raga it was not taught.** With a clip's own raga removed, v1.5.0 still named a raga, always wrongly, for 39 of 69
+  clips ([`ROBUSTNESS_CHECKS.md`](docs/research/TONIC/ROBUSTNESS_CHECKS.md)).
+- **ADR-016 is met in part** — `benchmark.py` checks your own copies of the files and reruns the canonical figure; the
+  evaluation data cannot be bundled (ADR-022).
 
 ## Repository navigation
 ```
@@ -160,7 +161,7 @@ requirements.txt    Python dependencies
 | [`docs/START_HERE.md`](docs/START_HERE.md) | Navigation and the source-of-truth hierarchy |
 | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) | Canonical current state, gates, accuracy |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Stable conceptual architecture |
-| [`adr.md`](adr.md) | Settled decisions (ADR-001 through ADR-022) |
+| [`adr.md`](adr.md) | Settled decisions (ADR-001 through ADR-023) |
 
 ## Installation and usage
 ```bash

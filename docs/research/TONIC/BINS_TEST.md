@@ -67,3 +67,6 @@ stays at 3 of 11. Everything was developed and judged on the same 69 inspected c
 unused recordings in our ragas (metadata count, name matching). Unseen recordings must come from elsewhere before S72 is adopted.
 
 **Update 2026-12-26:** S72 was then confirmed on 62 unseen recordings (`UNSEEN_TEST.md`). Still not adopted.
+
+**Update 2027-01-01:** adopted as v1.5.0 on 2026-12-29 (ADR-023). Also, "spreading the frames is what helps" above is too exclusive: B60, which
+does not spread them, reduced the changes as well, though not enough at both sizes.

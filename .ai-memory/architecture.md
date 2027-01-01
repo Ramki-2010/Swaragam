@@ -179,7 +179,8 @@ Mirror of `DEVELOPMENT.md` §8, which carries per-constant ownership. If the two
 ## Remaining Issues
 1. Bhairavi: 14% LOO -- weak but no longer poisoning other ragas (override retired).
    Komal swaras overlap heavily with Saveri and Thodi. Needs more diverse clips.
-2. Abhogi: 33% LOO -- STRUCTURAL: janya of Kalyani, PCD is strict subset (L-044)
+2. Abhogi: 33% LOO -- attributed to structure (L-044). Corrected 2026-12-24: Abhogi has Ga2, which
+   Kalyani lacks, so it is not a subset. With correct Sa (v1.4.0/v1.5.0) Abhogi is no longer weak.
    Weight overrides tested at 0.6/0.4, 0.5/0.5, 0.4/0.6 -- all 0% for Abhogi.
    Energy-ratio scoring also tested and rejected (L-050, 2026-07-11) --
    Abhogi result identical at every tested weight. Q-001A (2026-07) found NO
@@ -189,7 +190,8 @@ Mirror of `DEVELOPMENT.md` §8, which carries per-constant ownership. If the two
 3. Mohanam: 100% decided but only 1/10 clips decides (9 UNKNOWN) -- margin too low.
    Needs diverse clips to build a stronger model signature.
 4. Kamboji: excluded (3 real clips, Saraga exhausted -- 0 new sources)
-5. No OOD score floor (margin-only detection)
+5. No OOD score floor (margin-only detection). Measured 2027-01-01: the margin does not detect an unfamiliar
+   raga (`docs/research/TONIC/ROBUSTNESS_CHECKS.md` C).
 6. BUG-009: Mix audio causes OOD false positives
 
 ## Proven Dead Ends (do not re-attempt)

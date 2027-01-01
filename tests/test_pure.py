@@ -1,0 +1,111 @@
+"""
+Fast checks of the pure functions: no audio, no dataset, no models.  Run: python -m unittest discover -s tests
+Expected values are worked out by hand from the definitions in ADR-023 and DRONE_METHOD.md, not copied from output.
+"""
+import os
+import sys
+import unittest
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import beta_recognize as B                                                                          # noqa: E402
+import beta_server as S                                                                             # noqa: E402
+import fast_pyin                                                                                    # noqa: E402
+import s72_features as S72                                                                          # noqa: E402
+import sandbox_tonic_common as T                                                                    # noqa: E402
+import v150_models as V                                                                             # noqa: E402
+
+
+class SpreadHistogram(unittest.TestCase):
+    def test_frame_on_a_bin_edge_is_halved(self):
+        pcd = S72.features(np.zeros(4))[0]                       # Sa itself: 5 cents either side of the edge between bins 71 and 0
+        self.assertAlmostEqual(pcd[71], .5, 6)
+        self.assertAlmostEqual(pcd[0], .5, 6)
+
+    def test_frame_inside_a_bin_stays_there(self):
+        self.assertAlmostEqual(S72.features(np.full(4, 10.0))[0][0], 1, 6)          # 5 to 15 cents, bin 0 is 0 to 16.67
+
+    def test_octaves_fold(self):
+        a, b = S72.features(np.full(4, 110.0)), S72.features(np.full(4, 1310.0))
+        for x, y in zip(a, b):
+            np.testing.assert_allclose(x, y)
+
+    def test_one_step_up(self):
+        _, up, down = S72.features(np.repeat([10.0, 210.0], 5))  # two steady notes, each inside one bin
+        total = 1 + 72 * 72 * .01
+        self.assertAlmostEqual(up[0, 12], 1.01 / total, 6)
+        self.assertAlmostEqual(down[0, 12], .01 / (total - 1), 6)
+
+    def test_short_notes_are_not_steady(self):
+        self.assertEqual(len(S72._steady_notes(np.repeat([10.0, 210.0], 4))), 0)
+
+    def test_refuses_off_grid_empty_and_nan(self):
+        for bad in ([0, 5.0], [], [0, np.nan], [0, 10.0004]):
+            with self.assertRaises(ValueError):
+                S72.features(bad)
+
+
+class Scoring(unittest.TestCase):
+    def setUp(self):
+        self.cents = np.tile(np.repeat([10.0, 210.0, 410.0, 710.0], 10), 6)
+
+    def test_identical_models_cannot_be_told_apart(self):
+        m = V.average([V.features(self.cents)])
+        r = V.score(self.cents, {"a": m, "b": m})
+        self.assertEqual((r["tier"], r["margin"]), ("UNKNOWN", 0))
+
+    def test_own_model_beats_a_shifted_one(self):
+        m = {k: V.average([V.features(self.cents + d)]) for k, d in (("own", 0), ("other", 100))}
+        self.assertEqual(V.score(self.cents, m)["ranking"][0][0], "own")
+
+    def test_too_short(self):
+        with self.assertRaises(ValueError):
+            V.score(self.cents[:199], {})
+
+
+class Pitch(unittest.TestCase):
+    def test_fold(self):
+        np.testing.assert_allclose(T.fold(np.array([600.0, 700.0, -700.0])), [-600, -500, 500])
+
+    def test_sa_to_hz(self):
+        self.assertAlmostEqual(B.sa_to_hz("A"), 220)
+        self.assertAlmostEqual(B.sa_to_hz("D#"), 155.563, 3)
+        for bad in ("H", "49", ""):
+            with self.assertRaises(ValueError):
+                B.sa_to_hz(bad)
+
+    def test_gate_keeps_steady_drops_silence(self):
+        f0 = np.r_[np.full(40, 220.0), np.full(40, np.nan)]
+        keep, cents = T.gate_repaired(f0, 220.0, ~np.isnan(f0))
+        self.assertTrue(keep[:30].all())
+        self.assertFalse(keep[40:].any())
+        np.testing.assert_allclose(cents[keep], 0, atol=1e-9)
+
+    def test_distinct_notes(self):
+        self.assertEqual(B.distinct_notes(np.full(50, 700.0)), 1)
+        self.assertEqual(B.distinct_notes(np.repeat([0.0, 1200.0, 200.0, 400.0], 5)), 3)      # the octave is the same note
+
+    def test_held_note_is_refused_before_scoring(self):
+        f0 = np.full(400, 330.0)
+        r = B.recognise_pitch(f0, np.ones(400, bool), 220.0, {})
+        self.assertEqual((r["status"], r["distinct_notes"]), ("couldnt_process", 1))
+
+    def test_fast_pyin_equals_librosa(self):
+        import librosa
+        t = np.arange(22050) / 22050
+        y = np.sin(2 * np.pi * (200 * t + 30 * t * t)) * (t < .7)
+        for a, b in zip(fast_pyin.pyin(y, fmin=65, fmax=800, sr=22050), librosa.pyin(y, fmin=65, fmax=800, sr=22050)):
+            np.testing.assert_array_equal(a, b)
+
+
+class Server(unittest.TestCase):
+    def test_only_this_computer_or_its_own_page(self):
+        self.assertTrue(S.local_request("127.0.0.1:8770", None))
+        self.assertTrue(S.local_request("192.168.1.5:8770", "http://192.168.1.5:8770"))
+        self.assertFalse(S.local_request("evil.example:8770", None))
+        self.assertFalse(S.local_request("127.0.0.1:8770", "http://evil.example"))
+
+
+if __name__ == "__main__":
+    unittest.main()
