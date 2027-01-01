@@ -60,6 +60,7 @@ These recordings were used to find the methods, so this table alone is not proof
 
 ### 2.5 Other checks
 - **Shared songs and singers** do not explain v1.5.0's results: removing them changed about one clip (`TONIC/ROBUSTNESS_CHECKS.md`).
+- **Nor TDMS's ranking:** with the same song, singer or source left out it still has the right raga first on 58 to 63 of 69. The number it is sure enough to name falls slightly more than chance (`TONIC/BETTER_SCORES.md` section 11).
 - **Length:** right raga first on 33 of 61 clips at 30 s, 40 at 2 minutes, 43 in full.
 - **A simple distance rule for unknown ragas failed:** it stopped 1 of 30 wrong names (`TONIC/UNKNOWN_RAGA.md`).
 - **New fault, BUG-025:** 31% of note pairs are stored in the wrong direction (up for down), because direction is read after folding octaves. Not fixed; effect on accuracy not established.
@@ -105,7 +106,7 @@ new recordings were scored, three fixes to the test script, the short-take and w
   (two copies on one port, slow uploads, file types checked by content). It still uses the v1.4 models.
 - **v1.5.0:** builder and models. The first build stored data in the wrong shape; it was caught, kept as `v1.5.0.REJECTED_WRONG_SHAPE_20270101`, and rebuilt. Altered or mismatched models are refused.
 - **Dataset:** candidate v1.6.0, 93 clips, `docs/benchmark/manifest_v160_candidate.csv`; song and singer labels for the 69, `docs/benchmark/groups_v140.csv`.
-- **Tests:** 16 unit tests, all passing (none covers TDMS yet).
+- **Tests:** 21 unit tests, all passing.
 - **Documents:** project status, action board, dataset notes, architecture, README and report page corrected where out of date; new records linked above; work plan `WORKPLAN_20270101.md`.
 - **Size:** SIZELINE The list: `git log e34e48e..auto/2027-01-01-workplan`.
 

@@ -94,3 +94,6 @@ Mohanam scale, plain notes, scored with the earlier held-Sa file (not re-recorde
 is the difference between the clip's Sa and the researcher's held note, two different sources, so it says nothing
 about whether a singer's separate Sa recording drifts from their own singing. A singer's plain scale is still
 untested. A plain scale need not be named even when heard correctly, since the models are built from performances.
+
+**2027-01-01, a one-off look at the scale take** (not in a script): the ratio rule of `BETTER_SCORES.md` section 9 answers UNKNOWN for it, with the held Sa and with Sa 30 cents either side. One played clip, so an anecdote. The
+two earlier sung takes were replaced and cannot be tried.

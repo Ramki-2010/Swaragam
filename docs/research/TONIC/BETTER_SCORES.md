@@ -157,3 +157,17 @@ A nearest-clip method could match the song or the singer instead of the raga. An
 The 69 clips, held out; for each, also leave out of the whole library every clip with **(a)** the same song, **(b)** the same singer, **(c)** either, **(d)** the same source group (Saraga, Varnam, unestablished; the hardest, since the
 match must then cross sources). Labels `docs/benchmark/groups_v140.csv`; unknown songs or singers match nothing, so (a) to (c) can miss some. **Control:** the same number of clips left out at random, from the same ragas, 200 draws, seed 0.
 Reported: right raga first, and correct / wrong / UNKNOWN with R = 0.755. Below the control's 5% point means the shared song, singer or source helps the score. A raga with no clip left counts as not first. Script: `scripts/sandbox_tdms_leakage.py`.
+
+### Section 11 result (2027-01-01, run once): mostly the raga, with a small lean on shared material
+Run `Tonic results/run_20270101_190601_tdms_leakage`; control passed.
+
+| Left out | Right raga first (random control, 5 to 95%) | Correct / wrong / UNKNOWN (control for correct) |
+|---|---|---|
+| nothing | 64 | 47 / 1 / 21 |
+| same song (25 clips affected) | 62 (60-64) | 43 / 1 / 25 (43-47) |
+| same singer (50) | 63 (63-64) | 46 / 1 / 22 (46-48) |
+| either (50) | 61 (60-63) | 42 / 1 / 26 (43-47) |
+| same source group (69) | 58 (57-63) | 39 / 0 / 30 (40-47) |
+
+- **Ranking stays within what losing that many clips costs anyway.** With every clip of the same source gone, 58 is still above v1.5.0 with all clips (48).
+- **The number named is one below the control's 5% point in two rows**, so shared songs, singers or sources seem to help the rule feel sure of some clips. Small; 20 songs have no label, so more may be hidden.
