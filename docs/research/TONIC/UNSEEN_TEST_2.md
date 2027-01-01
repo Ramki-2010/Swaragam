@@ -10,7 +10,9 @@ file; never in the repository (ADR-022). The test reads the first 365 s of each 
 extractor and the drone method use 360 s. The complete files, when there, must start with the same samples. All recordings whose published metadata names exactly one of our seven ragas under the spelling we use: 26.
 - **Left out now, 1:** *Sri Vishwanatham Bhaje* (S Pavani), labelled Bhairavi. It is a garland of fourteen ragas
   ([discussion and text](https://gayathrigirish.blogspot.com/2009/07/shri-vishvanatham-bhajeham-part-1.html)), so one label cannot be right. **25 remain.**
-- The other raga labels are Saraga's. Most were not checked against a second source; none will be dropped after scoring.
+- The other raga labels are Saraga's. Checked by title against song catalogues, mainly karnatik.com, before scoring: 23 of 24 titles are listed in the labelled raga. **One conflicts:** *Gati
+  Neeye* (labelled Thodi) is listed in [Sahana](https://karnatik.com/c6267.shtml); a similar title, *Gati neevani*, is in Thodi. It stays in the main count, a second count leaves it out, and it does not enter
+  the dataset. *Seethapati* and *Vanajaksha Ninne* fit songs in more than one raga. A catalogue shows the song's usual raga, not what was sung. None is dropped after scoring.
 - No lead singer matches a Saraga 1.5 concert (names compared). The JSON `mbid` is the singer's, so it cannot show duplicates; melody overlap is used (section 2).
 - **Song also in our 69, by title (5):** Nannu Brova (Abhogi), Vanajaksha Ninne, Sarasuda, Koluvamaragada, Pullum Silambine. Other performances, so kept, and reported apart. The songs of
   20 of our 69 are unknown, so more may repeat. *Devi Pavane* occurs twice within the 25.
@@ -26,7 +28,7 @@ extractor and the drone method use 360 s. The complete files, when there, must s
 
 ## 3. Scoring, once, on all prepared recordings
 - **Arm 1:** the saved v1.5.0 models (`v150_models.load()`). **Arm 2:** the v1.4 models the home beta uses, its own path. Margins 0.001 / 0.003. None of the 25 is in a model.
-- Reported: correct / wrong / UNKNOWN / refused, right raga first with a 95% Wilson interval, per raga, and the same without the 5 repeated songs.
+- Reported: correct / wrong / UNKNOWN / refused, right raga first with a 95% Wilson interval, per raga, and the same without the 5 repeated songs, and without *Gati Neeye*.
 - **No pass mark, and no adoption decision follows.** With 25 or fewer, two or three from a raga, it can show a large failure, not a small difference. Per-raga figures are anecdotes.
 - Afterwards these recordings are seen: later choices must not be tuned on them and then reported on them.
 

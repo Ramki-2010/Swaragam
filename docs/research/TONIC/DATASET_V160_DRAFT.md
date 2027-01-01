@@ -6,7 +6,7 @@ Scripts: `scripts/build_dataset_v160.py`, `scripts/sandbox_v160_growth.py`.
 
 ## 1. What goes in
 The 69 clips of v1.4.0, unchanged, and every recording of `UNSEEN_TEST_2.md` that has a settled Sa, passes the gate limits, is not a copy of one of ours, and whose label no
-independent source contradicts (contradicted ones are listed here before the build). **The test result plays no part**: a recording that was named wrongly goes in all the same.
+independent source contradicts (contradicted: *Gati Neeye*, labelled Thodi, listed in Sahana). **The test result plays no part**: a recording that was named wrongly goes in all the same.
 Features as in v1.4.0 (same extraction, repaired gate), so the feature version stays `v1.4`. Manifest `docs/benchmark/manifest_v160_candidate.csv`; Sa values stay in the
 local files. Audio stays on `G:` (ADR-022). Kind of audio: raw stage microphone track, not cleaned.
 

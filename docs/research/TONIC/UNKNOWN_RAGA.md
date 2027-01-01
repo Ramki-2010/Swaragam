@@ -18,3 +18,19 @@ the others. Two distances, both reported:
    comes from another tracker on full mixes, which alone may make them look distant.
 Reported: correct names lost, wrong names removed, for present and removed. **Descriptive, no pass mark.** A rule is worth taking further only if it removes a clearly larger share of the
 wrong names than of the correct ones; whether the price is acceptable is the researcher's choice. Real outside ragas (the 34 sealed ones) stay unopened.
+
+## Result (2027-01-01, run once): the rule does not work well enough
+Run `Tonic results/run_20270101_183051_typicality`, commit `4e5f8b2`; controls passed.
+
+| Set | Rule | Correct names lost | Wrong names removed (raga present) | Wrong names removed (raga absent) |
+|---|---|---|---|---|
+| 69 clips (in sample) | A | 3 of 33 | 0 of 4 | 4 of 39 |
+| | B | 2 of 33 | 3 of 4 | 9 of 39 |
+| 62 external | A | 0 of 22 | 0 of 3 | 0 of 30 |
+| | B | 0 of 22 | 0 of 3 | **1 of 30** |
+
+- **B removed some wrong names on our clips and almost none on recordings it was not chosen on.** By the reading fixed above, neither is worth taking further as it stands.
+- **The weakness itself repeats on other recordings (observed):** with its raga removed, 30 of 62 external recordings still get a name, against 25 named with it present. Saveri 10 and Thodi 10
+  are most of it.
+- Likely reason (inference): a Thodi clip is about as close to the Saveri model as Saveri's own clips are. An exploratory look found the two histograms correlate at 0.97, and that the notes which
+  differ, Ga and Ni, carry little steady pitch. So distance cannot separate them; a test aimed at those notes, or at movement between notes, might.

@@ -18,7 +18,7 @@ from feature_constants import FEATURE_VERSION_V140
 
 OUT = os.path.join(T.ROOT, "pcd_results", "features_v16_new")
 MANIFEST = os.path.join(T.ROOT, "docs", "benchmark", "manifest_v160_candidate.csv")
-CONTRADICTED = ()           # clip names whose raga label an independent source contradicts; listed in the definition
+CONTRADICTED = ("sandhyaramaswamy__gatineeye",)          # clip names whose raga label an independent source contradicts; listed in the definition
 
 
 def clips():

@@ -30,6 +30,7 @@ TABLE = os.path.join(CACHE, "prepared.csv")
 LEFT_OUT = "Sri VIshwanatham Bhaje"                               # fourteen ragas
 REPEATED = {("Abhogi", "Nannu Brova"), ("Kalyani", "Vanajaksha Ninne"), ("Saveri", "Sarasuda"), ("Thodi", "Koluvamaragada"),
             ("Shankarabharanam", "Pullum Silambine")}
+DOUBTFUL = "sandhyaramaswamy__gatineeye"                          # labelled Thodi, catalogued in Sahana
 SAME = 0.5
 
 
@@ -43,7 +44,7 @@ def recordings():
         x[slot] = r
     if len(by) != 26 or any(len(v) != 2 for v in by.values()):
         stop("expected 26 recordings with a voice track and a mix each, have %s" % sorted(map(len, by.values())))
-    if sum(k[2] != LEFT_OUT for k in by) != 25 or sum((k[0], k[2]) in REPEATED for k in by) != 5:
+    if not any(k[2] == "Gati Neeye" for k in by) or sum(k[2] != LEFT_OUT for k in by) != 25 or sum((k[0], k[2]) in REPEATED for k in by) != 5:
         stop("the left-out piece or the 5 repeated songs were not found by title")
     return [("%s__%s" % tuple(x["voice"]["file"].split("__")[1:3]), x["voice"], x["mix"]) for k, x in sorted(by.items()) if k[2] != LEFT_OUT]
 
@@ -152,12 +153,13 @@ def score():
         print("%-46s %-17s v1.5.0 %-8s %-17s v1.4 %-8s %s" % (r["clip"], r["raga"], rec["v1.5.0"], rec["v1.5.0 first"], rec["v1.4"], rec["v1.4 first"]))
     res = {}
     for arm in ("v1.5.0", "v1.4"):
-        for what, x in (("all", out), ("song not in our 69", [r for r in out if not r["repeated"]])):
+        for what, x in (("all", out), ("song not in our 69", [r for r in out if not r["repeated"]]),
+                        ("without the doubtful label", [r for r in out if r["clip"] != DOUBTFUL])):
             k = sum(r[arm + " first"] == r["raga"] for r in x)
             lo, hi = wilson(k, len(x))
             n = [sum(r[arm] == s for r in x) for s in ("correct", "wrong", "unknown", "refused")]
             res[arm + ", " + what] = dict(n=len(x), cwur=n, first=k, interval=[float(lo), float(hi)])
-            print("%-6s %-20s correct/wrong/UNKNOWN/refused %s, right raga first %d of %d (95%% %.0f-%.0f%%)" % (arm, what, n, k, len(x), 100 * lo, 100 * hi))
+            print("%-6s %-26s correct/wrong/UNKNOWN/refused %s, right raga first %d of %d (95%% %.0f-%.0f%%)" % (arm, what, n, k, len(x), 100 * lo, 100 * hi))
         res[arm + " per raga"] = {g: [sum(r[arm + " first"] == g for r in out if r["raga"] == g), sum(r["raga"] == g for r in out)] for g in sorted(new)}
         print("       right raga first of n:", res[arm + " per raga"])
     with open(os.path.join(d, "result.json"), "w", encoding="utf-8") as fh:
