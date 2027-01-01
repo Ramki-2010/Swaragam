@@ -13,8 +13,43 @@ import beta_recognize as B                                                      
 import beta_server as S                                                                             # noqa: E402
 import fast_pyin                                                                                    # noqa: E402
 import s72_features as S72                                                                          # noqa: E402
+import sandbox_better_scores as X                                                                   # noqa: E402
 import sandbox_tonic_common as T                                                                    # noqa: E402
 import v150_models as V                                                                             # noqa: E402
+
+
+class MelodySurface(unittest.TestCase):
+    """TDMS: pitch now against pitch 13 frames earlier, 120 bins of 10 cents, smoothed (BETTER_SCORES.md)."""
+    def test_held_note_peaks_on_its_own_bin(self):
+        f = np.full(40, 200 * 2 ** (305 / 1200))                 # 305 cents above Sa: bin 30
+        s = X.surface(f, np.ones(40, bool), 200.0)
+        self.assertEqual(np.unravel_index(s.argmax(), s.shape), (30, 30))
+        self.assertAlmostEqual(s.sum(), 1, 9)
+
+    def test_direction_is_kept(self):
+        f = np.r_[np.full(13, 200 * 2 ** (105 / 1200)), np.full(13, 200 * 2 ** (505 / 1200))]           # bin 10, then bin 50
+        s = X.surface(f, np.ones(26, bool), 200.0)
+        self.assertEqual(np.unravel_index(s.argmax(), s.shape), (50, 10))                              # now, earlier
+
+    def test_unpitched_frames_do_not_count(self):
+        f = np.r_[np.full(40, 205.0), np.full(40, 300.0)]
+        v = np.r_[np.ones(40, bool), np.zeros(40, bool)]
+        np.testing.assert_allclose(X.surface(f, v, 200.0), X.surface(f[:40], v[:40], 200.0))
+
+    def test_distance_to_itself_is_zero(self):
+        s = X.surface(np.full(40, 205.0), np.ones(40, bool), 200.0)
+        self.assertAlmostEqual(X.distances(s, np.sqrt(s).ravel()[None])[0], 0, 9)
+
+    def test_ratio_uses_the_second_raga_not_the_second_clip(self):
+        from sandbox_tdms_relative import ratio
+        roots = np.sqrt(np.array([[.7, .3], [.69, .31], [.2, .8]]))
+        raga = np.array(["a", "a", "b", "c"])
+        here, gone = ratio(np.array([.7, .3]), "b", raga, np.vstack([roots, np.sqrt([[.1, .9]])]), skip=0)
+        d = [-np.log(np.sqrt(np.array([.7, .3]) * np.array(q)).sum()) for q in ([.69, .31], [.2, .8])]
+        self.assertEqual(here[0], "a")
+        self.assertAlmostEqual(here[1], d[0] / d[1], 9)
+        self.assertEqual(gone[0], "a")                           # with b removed, c is the second raga
+        self.assertGreater(here[1], gone[1])
 
 
 class SpreadHistogram(unittest.TestCase):

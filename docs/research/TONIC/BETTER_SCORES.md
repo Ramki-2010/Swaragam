@@ -151,3 +151,9 @@ Library of 93 clips: the 69 give 49 / 1 / 19, 17 named with raga removed (69 alo
 - **Wrong names stay at 2 or fewer in every cell (observed).** An Sa wrong by a whole note, such as singing near Pa, was not tested.
 - At 30 s the rule is unsure of most clips. A minute is clearly better (34 right against 20).
 - The larger library is slightly better on both sets; no test of significance was made.
+
+## 11. Is TDMS only recognising the same song, singer or kind of recording? (rule written before it was run)
+A nearest-clip method could match the song or the singer instead of the raga. An agent reported 62 of 69 with the same song left out and 58 with the same source group left out, without a kept script.
+The 69 clips, held out; for each, also leave out of the whole library every clip with **(a)** the same song, **(b)** the same singer, **(c)** either, **(d)** the same source group (Saraga, Varnam, unestablished; the hardest, since the
+match must then cross sources). Labels `docs/benchmark/groups_v140.csv`; unknown songs or singers match nothing, so (a) to (c) can miss some. **Control:** the same number of clips left out at random, from the same ragas, 200 draws, seed 0.
+Reported: right raga first, and correct / wrong / UNKNOWN with R = 0.755. Below the control's 5% point means the shared song, singer or source helps the score. A raga with no clip left counts as not first. Script: `scripts/sandbox_tdms_leakage.py`.
