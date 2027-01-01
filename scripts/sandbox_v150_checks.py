@@ -9,7 +9,6 @@ import concurrent.futures as cf
 import numpy as np
 
 import recognize_raga_v12 as R
-import s72_features as S72
 import sandbox_external_common as X
 import v150_models as V
 from sandbox_tonic_test import feature_fingerprint, stop
@@ -27,7 +26,7 @@ def main():
     fp = feature_fingerprint()
     models, data = V.load(), V.clips()
     truth = [r for r, _ in data]
-    feats = [S72.features(c) for _, c in data]
+    feats = [V.features(c) for _, c in data]
     for raga, m in models.items():
         fresh = V.average([f for f, r in zip(feats, truth) if r == raga])
         if any(not np.array_equal(m[k], fresh[k]) for k in V.KEYS):

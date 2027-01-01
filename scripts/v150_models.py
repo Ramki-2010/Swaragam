@@ -34,14 +34,20 @@ def sha256(path):
         return hashlib.sha256(fh.read()).hexdigest()
 
 
-def average(features):
+def features(cents):
+    """(pcd, up, down) with the dyads as vectors, the shape the production scorer takes (a matrix would score wrongly)."""
+    pcd, up, down = S72.features(cents)
+    return pcd, up.ravel(), down.ravel()
+
+
+def average(feats):
     """One raga model: the mean of its clips' (pcd, up, down)."""
-    return {k: np.mean([f[i] for f in features], axis=0) for i, k in enumerate(KEYS)}
+    return {k: np.mean([f[i] for f in feats], axis=0) for i, k in enumerate(KEYS)}
 
 
 def score(cents, models):
     """Gated cents (on the tracker's 10-cent grid) -> ranking, margin and tier.  Off-grid pitch raises ValueError."""
-    s = R._score_models(*S72.features(cents), models, R.PCD_WEIGHT, R.DYAD_WEIGHT, pcd_weights=R.compute_pcd_weights(models))
+    s = R._score_models(*features(cents), models, R.PCD_WEIGHT, R.DYAD_WEIGHT, pcd_weights=R.compute_pcd_weights(models))
     ranked = sorted(s.items(), key=lambda x: x[1], reverse=True)
     margin = float(ranked[0][1] - ranked[1][1])
     tier = "HIGH" if margin >= R.MARGIN_STRICT else "MODERATE" if margin >= R.MIN_MARGIN_FINAL else "UNKNOWN"
@@ -90,7 +96,7 @@ def main():
         raise SystemExit("STOP: %s already exists; never overwritten" % MODELS)
     by = {}
     for raga, cents in clips():
-        by.setdefault(raga, []).append(S72.features(cents))
+        by.setdefault(raga, []).append(features(cents))
     by = dict(sorted(by.items()))
     os.makedirs(MODELS)
     path = os.path.join(MODELS, "models.npz")
