@@ -69,3 +69,5 @@ Nothing in this document modifies a dataset, a feature or a baseline.
 
 **Update 2026-12-23:** option A was approved, built and run (`PRE_REGISTRATION.md` s.12-14).
 This plan is kept as the design record.
+
+**2027-01-02:** a clip list for a possible v1.7.0 is in `V170_STAGING_DRAFT.md` (draft, not adopted).
