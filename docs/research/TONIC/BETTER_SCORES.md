@@ -40,3 +40,17 @@ external recordings and to the new ones. Script: `scripts/sandbox_tdms_unknown.p
 - **Worth taking further** only if on the 62 it names more correctly than v1.5.0 **and** names fewer with the raga removed. Equal error is a neutral choice; how many wrong names are acceptable is the
   researcher's to decide before any use.
 - One nearest clip decides, so a clip of a raga with more clips has more chances to be near; not corrected.
+
+## 5. Result of the UNKNOWN rule (2027-01-01, run once)
+Run `Tonic results/run_20270101_183758_tdms_unknown`. T = 0.0571, from the 69.
+
+| | correct / wrong / UNKNOWN | named with the raga removed |
+|---|---|---|
+| 69 clips (T set here) | 55 / 2 / 12 (v1.5.0: 33 / 4 / 32) | 12 of 69 (39) |
+| 62 external | **55 / 4 / 3** (22 / 3 / 37) | **29 of 62** (30) |
+
+- **Far more correct names, and no useful fall in names for absent ragas.** By the letter of section 4 both conditions hold (55 > 22, 29 < 30), but 29 against 30 is no reduction. So the unknown-raga
+  problem is **not solved** on these recordings.
+- **The cut-off does not carry over (observed).** Only 3 of 62 were withheld against 12 of 69. The external pitch comes from another tracker on full mixes, whose surfaces may simply lie closer
+  together (hypothesis). The distance still ranks absent above present (AUC 0.91), so a cut-off suited to the source could work; choosing one on these 62 would be tuning on them, and is not done.
+- Thodi is named in 11 of 11 cases with its clips removed.

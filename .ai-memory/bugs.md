@@ -437,3 +437,10 @@
 - **Evidence**: `docs/research/TONIC/FRAGILITY_TEST.md`. **Fix**: tested the same day (`docs/research/TONIC/BINS_TEST.md`):
   spreading frames over their step (arm S72) is steadier, confirmed on 62 unseen recordings (`docs/research/TONIC/UNSEEN_TEST.md`).
   Accepted 2026-12-29 as v1.5.0 (ADR-023), no models built; production unchanged.
+
+### BUG-025: Up and Down Are Decided After Folding Octaves
+- **Date**: 2027-01-01 | **Status**: OPEN (recorded only; no feature changed)
+- **What**: note pairs are sorted into "up" and "down" from cents folded into one octave, so a step from 1190 to 1200 cents (stored as 0) counts as down.
+- **Measured** on the 69 v1.4.0 clips with v1.5.0 features, against the unfolded pitch: 3,707 of 11,947 pairs (31%) have the wrong direction, and 2,043 of 4,045 pairs around Sa (51%). One-off check, no script kept.
+- **Where**: `scripts/s72_features.py` and, by reading, `compute_directional_dyads` in `scripts/recognize_raga_v12.py`.
+- **Effect on accuracy**: not established. The pair part is 20% of the score and changes little.
