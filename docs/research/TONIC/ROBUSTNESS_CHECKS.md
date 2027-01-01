@@ -29,3 +29,27 @@ raga, and which raga is named. With 7 ragas this stands in for unknown ragas onl
 
 ## Stops
 Tracked files modified, or rules, script or labels not committed; control not 33/4/32/48; a clip name without a label row.
+
+## Results (2027-01-01, run once)
+Run `Tonic results/run_20270101_182131_v150_robustness`, rules and script committed first in `15bed55`, run on `74c4cd9`. Control passed (33/4/32, 48 first).
+
+**A. No effect of shared songs or singers was detected among labelled clips (observed).** Same song removed 32/4/33, 48 first; same singer 33/4/32, 48;
+either 32/4/33, 48, all inside the random-removal range (either: 32-34 / 3-4 / 31-34, first 46-49). Limits: for 12 clips too few other clips were left
+for an equal control, 20 songs are unknown, and the singer part rests on 6 to 10 clips. It does not show the score is free of leakage.
+
+**B. Shorter takes name less and get the first place wrong more often (observed).** On the same 61 clips of 240 s or more:
+
+| First seconds | correct / wrong / UNKNOWN | right raga first |
+|---|---|---|
+| 30 | 21 / 6 / 34 | 33 |
+| 60 | 25 / 4 / 32 | 32 |
+| 120 | 26 / 4 / 31 | 40 |
+| 240 | 24 / 2 / 35 | 43 |
+| full (to 360) | 29 / 4 / 28 | 43 |
+
+From about 2 minutes the right raga is first nearly as often as with the full clip. One run on openings only; no minimum length is set from it.
+
+**C. The margin does not recognise an unfamiliar raga (observed). This is the most important result here.** With its own raga removed, v1.5.0 still named a raga for
+**39 of 69** clips, always wrongly; with it present it names 37 of 69. Saveri 8 of 8 (all as Thodi), Thodi 10 of 11 (all as Saveri), Shankarabharanam 7 of 9 (6 as
+Mohanam), Kalyani 5 of 14, Bhairavi 4 of 11, Mohanam 3 of 9, Abhogi 2 of 7. So a raga outside the seven can be expected to get a wrong name often. How often, for real
+outside ragas, is not established.

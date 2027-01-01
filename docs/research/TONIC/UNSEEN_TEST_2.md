@@ -1,0 +1,31 @@
+# v1.5.0 on new concert recordings (Saraga Audiovisual): test rules
+
+**Written 2027-01-01, before any of these recordings was measured or scored.** The researcher authorised the download and adding the recordings to the
+dataset. They are unseen only once, so they are **tested first and added afterwards**. Scripts: `scripts/fetch_saraga_audiovisual.py`,
+`scripts/sandbox_saraga_av_test.py`.
+
+## 1. Data
+Saraga Audiovisual, Zenodo record 17405610, CC BY-NC 4.0 as stated there. Audio on `G:\Swaragam\Datasets\Audio\saraga_audiovisual\` with source, size, CRC and SHA-256 per
+file; never in the repository (ADR-022). All recordings whose published metadata names exactly one of our seven ragas under the spelling we use: 26.
+- **Left out now, 1:** *Sri Vishwanatham Bhaje* (S Pavani), labelled Bhairavi. It is a garland of fourteen ragas
+  ([discussion and text](https://gayathrigirish.blogspot.com/2009/07/shri-vishvanatham-bhajeham-part-1.html)), so one label cannot be right. **25 remain.**
+- The other raga labels are Saraga's. Most were not checked against a second source; none will be dropped after scoring.
+- No lead singer matches a Saraga 1.5 concert (names compared). The JSON `mbid` is the singer's, so it cannot show duplicates; melody overlap is used (section 2).
+- **Song also in our 69, by title (5):** Nannu Brova (Abhogi), Vanajaksha Ninne, Sarasuda, Koluvamaragada, Pullum Silambine. Other performances, so kept, and reported apart. The songs of
+  20 of our 69 are unknown, so more may repeat. *Devi Pavane* occurs twice within the 25.
+
+## 2. Preparation (no raga score; its output is read before scoring)
+- **Sa:** the frozen drone method (`DRONE_METHOD.md` section 1, all its development recordings) on the first 360 s of the **full mix**. Settled at margin 0.20 or more. **Unsettled recordings
+  are left out and listed**, not guessed. Two recordings of one singer should have the same Sa; disagreements are reported.
+- **Pitch:** the separate voice track, first 360 s, as `beta_recognize.extract`. It is a stage microphone track, so other instruments may be audible; it is not cleaned.
+- **Gate:** repaired gate; under 200 steady frames or under 5% kept counts as *refused*, as in the dataset build.
+- **Same recording as one of ours:** best-aligned melody share of 0.5 or more stops the test for that recording. Known copies gave 0.607 or more and others 0.378 or less.
+
+## 3. Scoring, once, on all prepared recordings
+- **Arm 1:** the saved v1.5.0 models (`v150_models.load()`). **Arm 2:** the v1.4 models the home beta uses, its own path. Margins 0.001 / 0.003. None of the 25 is in a model.
+- Reported: correct / wrong / UNKNOWN / refused, right raga first with a 95% Wilson interval, per raga, and the same without the 5 repeated songs.
+- **No pass mark, and no adoption decision follows.** With 25 or fewer, two or three from a raga, it can show a large failure, not a small difference. Per-raga figures are anecdotes.
+- Afterwards these recordings are seen: later choices must not be tuned on them and then reported on them.
+
+## 4. Stops
+Files incomplete or hash different; rules or script uncommitted, or tracked files modified; scoring already run.

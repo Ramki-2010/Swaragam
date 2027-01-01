@@ -5,9 +5,10 @@ Source: Zenodo record 17405610, "Saraga Audiovisual", CC BY-NC 4.0 as stated the
 Files go to G:/Swaragam/Datasets/Audio/saraga_audiovisual/ (never into the repository; ADR-022), with a table of source, size, CRC and SHA-256.
 
     python scripts/fetch_saraga_audiovisual.py --list      what the archive holds for these ragas; downloads nothing but its index
-    python scripts/fetch_saraga_audiovisual.py             fetches what is missing; can be stopped and started again
+    python scripts/fetch_saraga_audiovisual.py             fetches the voice track and the full mix of each; can be stopped and started again
 """
 import argparse
+import concurrent.futures as cf
 import csv
 import hashlib
 import io
@@ -43,9 +44,11 @@ def fetch(url, first=None, last=None, tries=6):
 
 
 class Remote(io.RawIOBase):
-    """The archive as a read-only file, fetched in pieces as zipfile asks for them."""
+    """The archive as a read-only file, fetched in pieces as zipfile asks for them; reading on, AHEAD pieces at a time."""
+    AHEAD = 5
+
     def __init__(self, piece=8 << 20):
-        self.pos, self.piece, self.have = 0, piece, {}
+        self.pos, self.piece, self.have, self.pool, self.last = 0, piece, {}, cf.ThreadPoolExecutor(self.AHEAD), -9
 
     def seekable(self):
         return True
@@ -64,9 +67,11 @@ class Remote(io.RawIOBase):
         k = self.pos // self.piece
         if self.pos >= AUDIO_SIZE:
             return 0
-        if k not in self.have:
-            self.have = {k: fetch(AUDIO, k * self.piece, min((k + 1) * self.piece, AUDIO_SIZE) - 1)}
-        part = self.have[k][self.pos - k * self.piece:][:len(b)]
+        ahead = self.AHEAD if k in (self.last, self.last + 1) else 1
+        self.last = k
+        self.have = {j: self.have.get(j) or self.pool.submit(fetch, AUDIO, j * self.piece, min((j + 1) * self.piece, AUDIO_SIZE) - 1)
+                     for j in range(k, k + ahead) if j * self.piece < AUDIO_SIZE}
+        part = self.have[k].result()[self.pos - k * self.piece:][:len(b)]
         b[:len(part)] = part
         self.pos += len(part)
         return len(part)
@@ -97,14 +102,13 @@ def wanted():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true")
-    ap.add_argument("--match", default="vocal", help="take audio entries whose file name contains this")
     a = ap.parse_args()
     z = zipfile.ZipFile(io.BufferedReader(Remote(), 1 << 20))
     audio = [i for i in z.infolist() if not i.is_dir() and "__MACOSX" not in i.filename]
     rows = wanted()
     for r in rows:
         r["all"] = [i for i in audio if plain(r["singer"]) in map(plain, i.filename.split("/")) and plain(r["folder"]) in map(plain, i.filename.split("/"))]
-        r["take"] = [i for i in r["all"] if a.match in os.path.basename(i.filename).lower()]
+        r["take"] = [i for i in r["all"] if "vocal" in (b := os.path.basename(i.filename).lower()) or "multitrack" not in b]
     if a.list:
         print("%d entries in the archive; %d recordings of our ragas" % (len(audio), len(rows)))
         for r in rows:
