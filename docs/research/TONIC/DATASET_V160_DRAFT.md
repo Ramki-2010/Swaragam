@@ -2,7 +2,7 @@
 
 **Written 2027-01-01, before the new recordings were scored.** The researcher asked that day for the recordings to be downloaded, added to the dataset and used. v1.4.0
 and its files stay as they are; this is a new version beside it, **a candidate, not adopted**. v1.3.2 stays canonical. Built only after `UNSEEN_TEST_2.md` has been run.
-Scripts: `scripts/build_dataset_v160.py`, `scripts/sandbox_v160_growth.py`.
+Scripts: `scripts/build_dataset_v160.py`, `scripts/sandbox_v160_growth.py`. Complete recordings instead of their first 6 minutes: sections 6 and 7.
 
 ## 1. What goes in
 The 69 clips of v1.4.0, unchanged, and every recording of `UNSEEN_TEST_2.md` that has a settled Sa, passes the gate limits, is not a copy of one of ours, and whose label no
@@ -62,3 +62,28 @@ that raises its "probability". The system gives **no probability**, only a margi
   scale of the v1.5.0 margin, so a larger lead without more right answers is not an improvement.
 - **Limits:** every recording here has been seen before, so this describes, it does not test. Complete concert pieces may hold drum solos, other instruments' bleed and passages in other ragas, with no
   annotations to remove them; voiced and kept shares are reported per window and no window is dropped. No choice of dataset follows by itself. If it does not help, no variants are tried.
+
+## 7. Result of section 6 (2027-01-01, scored once)
+Extracted: 105 windows from 25 complete files, all matching their SHA-256; window 1 equalled the cached first 6 minutes in all 25. 18 of the 24 added recordings gained material. Run
+`Tonic results/run_20270101_225811_v160_full`; every recorded count of the two earlier libraries came back. Manifest `docs/benchmark/manifest_v160_full_candidate.csv`; histograms per raga `v160_histograms.png`.
+
+| | 69 alone | 69 + first 6 min | 69 + complete |
+|---|---|---|---|
+| **69 clips**, right raga first: v1.5.0 / BC / TDMS | 48 / 61 / 64 | 49 / 62 / 65 | 49 / 63 / 64 |
+| **62 external**, right raga first: v1.5.0 / BC / TDMS | 46 / 59 / 58 | 39 / 58 / 60 | **38** / 59 / 60 |
+| 69 clips, v1.5.0 correct / wrong / UNKNOWN; named with raga removed | 33 / 4 / 32; 39 | 33 / 2 / 34; 35 | 33 / 2 / 34; 36 |
+| 62 external, the same | 22 / 3 / 37; 30 | 24 / 5 / 33; 30 | 23 / 4 / 35; 31 |
+| 69 clips, TDMS with the ratio rule, the same | 47 / 1 / 21; 21 | 49 / 1 / 19; 17 | **53 / 1 / 15**; 20 |
+| 62 external, the same | 48 / 1 / 13; 16 | 48 / 0 / 14; 13 | **52 / 0 / 10**; 15 |
+
+Lead of the true raga, 69 alone to 69 + complete (the nearest thing to "probability"): v1.5.0 up on 39 and down on 30 of the 69, up 26 and down 36 of the 62; TDMS up 34 and down 17, up 37 and down 14, the rest unchanged.
+
+Listening to the complete recording instead of its first 6 minutes (25 recordings, the 69 as library): v1.5.0 15 / 0 / 10 against 16 / 0 / 9, right first 20 against 21; BC 22 against 21; TDMS 23 and 20 / 0 / 5 both times, but
+6 named with the raga removed against 3.
+
+- **v1.5.0 is not improved, and stays worse on the external recordings (observed):** 46 to 38, gained 1, lost 9, p = 0.021 (one of 15 comparisons looked at, not corrected).
+- **TDMS ranks no better with the complete recordings, but is sure more often (observed):** right raga first is unchanged within 1 clip of the 6-minute library, while 4 more clips in each set are named correctly.
+  Not established: clip by clip, correct names gained and lost are 9 and 3 (p = 0.15) and 6 and 2 (p = 0.29) against the 69 alone, 7 and 3 (p = 0.34) and 4 and 0 (p = 0.13) against the 6-minute library.
+- **Part of that is naming more freely:** with the raga removed, 3 and 2 more are named than with the 6-minute library, though still no more than with the 69 alone.
+- **Listening longer than 6 minutes does not help.** These pieces' later windows hold less voice (down to 9% of a window), as expected if they contain drum solos (not checked by ear).
+- **Recommendation:** with TDMS, the complete recordings are the better candidate of the two; with v1.5.0, neither. Needs the researcher and an ADR. No further variants were tried.

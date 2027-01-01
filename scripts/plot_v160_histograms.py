@@ -39,7 +39,7 @@ def main():
         for s in a.spines.values():
             s.set_color(LINE)
         a.spines[["top", "right"]].set_visible(False)
-        a.set_ylim(bottom=0)
+    ax[0].set_ylim(0, 1.05 * max(np.mean(h, 0).max() for h in H.values()))         # shared by all seven
     ax[3].set_ylabel("share of steady singing, %", color=SOFT)
     ax[-1].set_xticks(np.arange(13) * 100, "S R1 R2 G2 G3 M1 M2 P D1 D2 N2 N3 S".split())
     ax[-1].set_xlim(0, 1200)

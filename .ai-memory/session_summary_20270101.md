@@ -11,7 +11,7 @@
 ## Where things are
 - Branch `auto/2027-01-01-workplan`, local, on top of `e34e48e`. Not merged, not pushed.
 - Results: `docs/research/TONIC/UNSEEN_TEST_2.md` s.5, `BETTER_SCORES.md`, `DATASET_V160_DRAFT.md`, `ROBUSTNESS_CHECKS.md`, `UNKNOWN_RAGA.md`. New bug: BUG-025.
-- Complete audio files: `scripts/fetch_saraga_audiovisual.py` with no option continues the download to `G:`; they must start with the same samples as `first_6_min/`.
+- Complete audio files: all 52 are on `G:` and checked. Later the same evening they were extracted in full, added and scored: `DATASET_V160_DRAFT.md` s.6-7, `scripts/sandbox_v160_full.py`.
 
 ## Waiting for the researcher
 Session report section 8. Nothing there has been approved. The 34 sealed ragas are unopened; the 25 new recordings are now seen.

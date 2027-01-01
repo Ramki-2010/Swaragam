@@ -133,3 +133,8 @@ new recordings were scored, three fixes to the test script, the short-take and w
    `TONIC/OUTSIDE_RAGAS_DRAFT.md`; you need to set two limits there: how often a wrong name is acceptable, and how many right names you would give up for it.
 4. Find **3 people** to sing at home for a small pilot (4.1).
 5. Approve the board's ledger entry, if its findings are to be cited.
+
+## Addendum, later the same evening: the complete recordings
+The researcher asked for the complete recordings to be extracted, added and the model run again. Rules first, then one run: `TONIC/DATASET_V160_DRAFT.md` sections 6 and 7; histograms `TONIC/v160_histograms.png`.
+v1.5.0 did not improve (62 external, right raga first: 46 without the new recordings, 39 with their first 6 minutes, 38 with all of them). TDMS with the ratio rule named more correctly (48 without, 48, then 52, none wrong), a gain
+too small to be established. Nothing adopted, pushed or merged.
