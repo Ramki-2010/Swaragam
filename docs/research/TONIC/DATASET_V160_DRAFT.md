@@ -64,6 +64,7 @@ that raises its "probability". The system gives **no probability**, only a margi
   annotations to remove them; voiced and kept shares are reported per window and no window is dropped. No choice of dataset follows by itself. If it does not help, no variants are tried.
 
 ## 7. Result of section 6 (2027-01-01, scored once)
+(2027-01-02: why complete recordings bring more false names on outside ragas: `LENGTH_DIAGNOSTIC.md`.)
 Extracted: 105 windows from 25 complete files, all matching their SHA-256; window 1 equalled the cached first 6 minutes in all 25. 18 of the 24 added recordings gained material. Run
 `Tonic results/run_20270101_225811_v160_full`; every recorded count of the two earlier libraries came back. Manifest `docs/benchmark/manifest_v160_full_candidate.csv`; histograms per raga `v160_histograms.png`.
 

@@ -911,3 +911,13 @@
 - **Rule**: Removing a known class only imitates an unknown one. Set and judge a refusal rule on classes that are really outside, separately for each length of input, and check
   that a cut-off carries over to classes it was not set on before spending sealed data.
 - **Update, same day:** the cut-off passed that check and still failed on 17 sealed ragas (5.9 to 7.8% against 5%), much of it from one raga a single note away from ours. With 17 classes, one hard class decides the result.
+
+### L-063: A Path on This Computer Can Hide a Broken Test
+- **Date**: 2027-01-02
+- **Context**: 26 unit tests passed here and in an exported copy, then failed at once on GitHub: two old scripts read `D:\Swaragam` when imported, and on this computer that folder exists even for the copy.
+- **Rule**: Before relying on a clean-copy test, run it where the real project folder cannot be opened. Scripts do their work under `if __name__ == "__main__":`.
+
+### L-064: In a Nearest-Clip Library, Every Clip Needs the Same Length
+- **Date**: 2027-01-02
+- **Context**: Adding complete recordings raised false names from 33 to 54 of 204. One 40-minute Bhairavi recording caused 19 of the 21; no 6-minute part of it did (`docs/research/TONIC/LENGTH_DIAGNOSTIC.md` s.1).
+- **Rule**: Cap library clips at one length before comparing. Look for a single clip that draws many others before explaining a raga as a "sink".

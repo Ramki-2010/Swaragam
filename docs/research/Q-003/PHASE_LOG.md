@@ -1036,3 +1036,22 @@ https://ibiblio.org/guruguha/ssp_cakram1-4.pdf. Read directly. It has no entry f
 - *No number changes.* The phase results compare measured histograms and note pairs, not this table. The Dhaivatam check (2026-10-28) set its windows independently of it.
 - *Hypothesis, not tested:* if Saveri is mostly sung with the lower ga and ni, its notes are those of Thodi. That would fit the two models' near-equal histograms (correlation 0.97, `docs/research/TONIC/UNKNOWN_RAGA.md`) and Thodi clips taken for Saveri.
   If so, no histogram could separate the two well, and movement between notes would be needed. It could be tested on the existing clips by measuring the steady pitch of ga and ni in Saveri; that needs its own authorisation.
+
+## Saveri: lower or higher ga and ni? (2027-01-02)
+
+**Status.** Check of the hypothesis in the entry above, authorised by the researcher. Exploratory, on recordings already seen. Script: `scripts/sandbox_q003_saveri_bug025.py saveri`; its reading was fixed in the script before the run.
+No phase is authorised, Q-003 stays open.
+
+Share of the **lower** note (G2 against G3, N2 against N3; within 50 cents) among steady frames, middle clip (lowest to highest):
+
+| Raga | ga, our clips + 25 new | ga, 62 outside recordings | ni, our clips + 25 new | ni, 62 outside recordings |
+|---|---|---|---|---|
+| **Saveri** | **0.21** (0.09 to 0.30) | **0.22** (0.17 to 0.36) | **0.22** (0.07 to 0.42) | **0.30** (0.21 to 0.35) |
+| Shankarabharanam (G3, N3) | 0.18 | 0.20 | 0.27 | 0.33 |
+| Thodi (G2, N2) | 0.51 | 0.48 | 0.57 | 0.51 |
+| Bhairavi (G2, N2) | 0.68 | 0.62 | 0.54 | 0.50 |
+
+- *Observed:* in none of the 24 Saveri recordings is the lower ga or ni in the majority. Saveri's shares are those of Shankarabharanam, not of Thodi.
+- **The hypothesis is not supported.** By the fixed rule the measurement is only partly trusted: Thodi's ga should lie above 0.5 in the middle clip and gives 0.48 in one of the two groups, probably because its ga swings far up (*inference*). So: evidence against the hypothesis, not a clean refutation.
+- *Not settled:* the printed book says the lower notes come **going down**. Too few steady notes remain when movements are split by direction (1 to 5 Saveri clips for ga, none for ni).
+- *Consequence:* the near-equal average histograms of Saveri and Thodi (0.97, `TONIC/UNKNOWN_RAGA.md`) are not explained by a shared lower ga and ni. The cause stays open.
