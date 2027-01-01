@@ -1,5 +1,7 @@
 # Session handoff -- 2026-12-29 (ADR-023 accepted as v1.5.0; no models built)
 
+> **HISTORICAL since 2027-01-01.** Current handoff: `.ai-memory/session_summary_20270101.md`.
+
 > **Handoff, not a source of truth.** It links to state and copies none. If it
 > disagrees with `PROJECT_STATUS.md`, `PROJECT_STATUS.md` wins (CLAUDE.md §4a).
 > When a newer `session_summary_*.md` exists, this one is historical.
