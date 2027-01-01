@@ -113,6 +113,16 @@ finding is separately approved for recording in a source-of-truth document.
   - **Run date and HEAD:** the Board ran on 2026-12-23 from about 23:41 (+05:30) and the package was built on 2026-12-24. The HEAD above is the one at export; at launch it was `f9e25dab4b8efd170c8d72a8681c2dec4b3b5514` (git reflog).
   - **Isolation check:** with the researcher's permission, the parent searched the Read, Grep and Glob calls in the six original reviewer logs for `.claude/projects`, `subagents`, `review_board_archive` and `.jsonl`, and Grep and Glob results for the first three. No access to a session log, another reviewer's output or the archive was found. One reviewer (`aa3fea4a17fd8e2df`) read a fetched PDF from this session's `tool-results` folder; whether the brief supplied that path was not re-checked. One Grep of `.ai-memory/lessons.md` returned the word "subagents" from that file's own text. Limits: string patterns only. The "Isolation verification" line above is unchanged.
 
+### 2027-01-01 - better_scores_plan
+
+- **Kind:** live. **Exploratory review record, not experimental proof** (researcher, 2027-01-02). No canonical document may cite it as evidence for a result.
+- **Question:** the plan and the reading of the comparison of BC and TDMS with v1.5.0
+- **Reviewers:** 6 of 6 reported. Agent ids and perspectives: in the package
+- **Package:** `review_board_archive/2027-01-01/better_scores_plan_1847` (local, untracked)
+- **Secret scan:** 0 findings (best-effort)
+- **Incomplete entry:** repository HEAD, reviewer ids, isolation check and SHA-256 values are **not entered**. The export script wrote them to `provenance_entry.md` in the package, but `.claude/settings.json` denies the assistant that folder.
+  Rule 4 is met only once the researcher appends that file below. Source of the lines above: `docs/research/SESSION_REPORT_20270101.md` section 3.
+
 Historical runs are **not** backfilled: the 2026-10-12 Q-003 Research Council, the 2026-10-12
 Review Board smoke-test and runtime-validation runs, and the 2026-10-13 Q-003 Review Board.
 Packages derived from the migrated exports exist in `review_board_archive/`. Entering them

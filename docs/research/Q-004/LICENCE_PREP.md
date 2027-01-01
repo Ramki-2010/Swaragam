@@ -494,9 +494,26 @@ Zenodo 4301737 says CC BY-NC-SA 4.0; `LICENSE.md` of github.com/MTG/saraga says 
 
 ### A. The Saraga conflict (26 clips)
 - [ ] Until it is settled, keep to the stricter reading, CC BY-NC-SA 4.0 (ADR-022).
-- [ ] The researcher writes to mtg-info@upf.edu (the address on the Zenodo record). Draft:
-  > Dear MTG team, we use Saraga 1.5 (Carnatic) in a non-commercial research project on raga recognition. Zenodo record 4301737 states CC BY-NC-SA 4.0, while LICENSE.md in github.com/MTG/saraga states CC BY-NC 4.0 for the audio and annotations.
-  > Which applies to the audio, and which to the annotations? And do you regard averaged pitch statistics computed from the audio as adapted material under it? Thank you.
+- [ ] The researcher sends the letter below to mtg-info@upf.edu (the address on the Zenodo record). Final text, 2027-01-02; not sent.
+
+  > **Subject:** Saraga 1.5 (Carnatic): which Creative Commons licence applies?
+  >
+  > Dear MTG team,
+  >
+  > I use the Carnatic part of Saraga 1.5 in a private, non-commercial research project on recognising ragas. Thank you for making it available.
+  >
+  > I found two different licence statements:
+  > - the Zenodo record (https://zenodo.org/records/4301737) says CC BY-NC-SA 4.0;
+  > - LICENSE.md in https://github.com/MTG/saraga says CC BY-NC 4.0 for the audio and the annotations.
+  >
+  > Could you tell me:
+  > 1. Which licence applies to the audio, and which to the annotations?
+  > 2. Do you regard numerical features computed from the audio (pitch tracks, pitch histograms, averages over several recordings) as adapted material under that licence?
+  > 3. If I publish results or such averaged features for non-commercial use, is citing the Saraga paper (Srinivasamurthy et al., Empirical Musicology Review 16(1), 2021) and the Zenodo record enough, or do you ask for anything more?
+  >
+  > Kind regards,
+  > [name]
+
 - [ ] File the answer here with its date. Change `licence_status` only in a new manifest version, never in `manifest_v140.csv` (its hash is pinned).
 - [ ] No answer after about a month: record "asked, no answer" and keep the stricter reading.
 

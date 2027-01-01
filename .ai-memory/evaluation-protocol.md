@@ -41,10 +41,11 @@ and that number must trace to a script, not a manually written table.
 ## 3. Running a Canonical LOO
 
 ```powershell
-Set-Location D:\Swaragam\scripts
-.\my_virtual_env_swarag\Scripts\Activate.ps1
-python sandbox_loo_v131_canonical.py
+Set-Location D:\Swaragam
+.\my_virtual_env_swarag\Scripts\python.exe scripts\sandbox_loo_v131_canonical.py
 ```
+
+> **Changed 2027-01-02, approved by the researcher.** The commands used the environment `scripts/my_virtual_env_swarag`, retired on 2026-08-17 (`CLAUDE.md` section 9). Only the way the script is started changed; the protocol did not.
 
 `sandbox_loo_v131_canonical.py` is the permanent ground-truth rerun script
 (added commit `b1a1ac9`). Use it, not a new ad-hoc script, unless the
