@@ -486,3 +486,30 @@ matches could be coincidence. The Thodi file also matches on title and is linked
 Not matched: `Bhairavi_clean_2`, `Bhairavi_clean_6`. **No licence follows from any of this**; the
 section 14 consequence is unchanged. Use: the singer names allow performer-held-out checks later.
 No published Sa value was found for any of the 25 clips (dataset lists were only partly readable).
+
+## 16. Checklist to settle the open licences (2027-01-02, work plan 5.4)
+
+Prepared for the researcher; nothing was sent, removed or replaced. Not legal advice. The licence pages were read again on 2027-01-02 (through a subagent), with the same result as section 9:
+Zenodo 4301737 says CC BY-NC-SA 4.0; `LICENSE.md` of github.com/MTG/saraga says CC BY-NC 4.0 for audio and annotations. Also: Zenodo 1257118 (varnam) CC BY-NC-ND 4.0, 17405610 (Saraga Audiovisual) CC BY-NC 4.0, 7278506 (features) CC BY 4.0.
+
+### A. The Saraga conflict (26 clips)
+- [ ] Until it is settled, keep to the stricter reading, CC BY-NC-SA 4.0 (ADR-022).
+- [ ] The researcher writes to mtg-info@upf.edu (the address on the Zenodo record). Draft:
+  > Dear MTG team, we use Saraga 1.5 (Carnatic) in a non-commercial research project on raga recognition. Zenodo record 4301737 states CC BY-NC-SA 4.0, while LICENSE.md in github.com/MTG/saraga states CC BY-NC 4.0 for the audio and annotations.
+  > Which applies to the audio, and which to the annotations? And do you regard averaged pitch statistics computed from the audio as adapted material under it? Thank you.
+- [ ] File the answer here with its date. Change `licence_status` only in a new manifest version, never in `manifest_v140.csv` (its hash is pinned).
+- [ ] No answer after about a month: record "asked, no answer" and keep the stricter reading.
+
+### B. The 25 clips without an established licence
+None can be cleared by more searching alone: a source found on YouTube or a CD brings no permission with it (section 14). For each, one of three endings: **permission in writing**, **replaced by a licensed clip**, or **research-only, never released**.
+
+| Group | Clips | First step | Likely ending |
+|---|---|---|---|
+| Likely singer and video known (section 15) | `Bhairavi_clean_1, 3, 4, 5`; `Kalyani_clean_1` to `6`; `Shankarabharanam_1` to `6`; `MS Subbulakshmi-Dasharathi Ni Runamu` (17) | Confirm by listening to clip and video side by side; then ask the channel, or replace | Replace. Living singers can be asked; for M S Subbulakshmi and Semmangudi the rights lie with labels or heirs |
+| CD or website copies, by tags | `05-Koluvamaregada-MalladiBros`, `19b_FILLER_gajavadana`, `kamalambike`, `nI-vantidaivamu-HydBros` (4) | Ask the label or shivkumar.org only if the clip is indispensable | Replace |
+| Nothing known | `Bhairavi_clean_2`, `Bhairavi_clean_6`, `mohanam kirthi`, `Thodi kirthi` (4) | The researcher's own memory or download history; the two `.mp4` files have no known maker | Replace |
+
+- [ ] Decide the purpose first: for private research nothing has to happen now; before any release of audio, features or models each clip needs one of the three endings.
+- [ ] **Replacements at hand:** the 24 added recordings of candidate v1.6.0 (CC BY-NC 4.0). By raga the 25 are Kalyani 6, Bhairavi 6, Shankarabharanam 6, Thodi 6, Mohanam 1. The other 44 clips of v1.4.0 hold 3 to 8 per raga (Shankarabharanam 3); with the 24 every raga would have at least 6 (Bhairavi 6, Shankarabharanam 7).
+- [ ] A dataset without the 25 is a **new version**, scored beside the old one. What dropping them costs is not measured. v1.3.2 and v1.4.0 stay as they are.
+- [ ] Models are averages over these clips. Whether sharing them needs permission is a legal question: ask before any release.

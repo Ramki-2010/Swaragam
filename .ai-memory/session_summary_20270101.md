@@ -1,7 +1,7 @@
 # Session handoff -- 2027-01-01 (new recordings tested; TDMS leads; branch not merged)
 
 > **Handoff, not a source of truth.** It links to state and copies none. If it disagrees with `PROJECT_STATUS.md`, `PROJECT_STATUS.md` wins (CLAUDE.md §4a).
-> When a newer `session_summary_*.md` exists, this one is historical.
+> When a newer `session_summary_*.md` exists, this one is historical. **Superseded 2027-01-02** by `session_summary_20270102.md`.
 
 ## Read first
 1. `CLAUDE.md`, then `PROJECT_STATUS.md` ("Work session 2027-01-01").

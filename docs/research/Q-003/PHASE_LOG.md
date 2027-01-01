@@ -1014,3 +1014,25 @@ Work: `docs/research/TONIC/ACTION_BOARD.md`.
 Bhairavi still ranks first on only 3 of its 11 clips; Saveri is no longer its main confuser (4 to 2 of its misses in arm T1), Abhogi is
 (`docs/research/TONIC/PRE_REGISTRATION.md` s.7). *Interpretation:* wrong Sa explains part of the Saveri pattern
 described in Phases 1-A to 1-F, not Bhairavi's low result. Q-003 stays open; no phase is authorised.
+
+## Check of the working swara table against a printed source (2027-01-02)
+
+**Status.** A source check authorised by the researcher (work plan 3.3). No phase is authorised, no result is re-run, no script is changed, Q-003 stays open.
+
+**Source.** Subbarama Dikshitar, *Sangita Sampradaya Pradarsini* (the title page of the translation gives 1905, its web page 1904), English web edition, Volume I, January 2008, sections 15.23 (Saveri, p. 248) and 20.9 (Bhairavi, pp. 389-390):
+https://ibiblio.org/guruguha/ssp_cakram1-4.pdf. Read directly. It has no entry for Abhogi in that volume. Online pages for comparison: Wikipedia, "List of Janya ragas". *Limit:* one book of one tradition, and a modern translation; no teacher was asked.
+
+**The table** is `RAGA_SWARAS` in `scripts/sandbox_absent_swara_v2.py`. Limitation 3 of Phase 1-C already called it a working definition.
+
+| Raga | Table | Printed source | Online list | Finding |
+|---|---|---|---|---|
+| Bhairavi | R1 G2 M1 P D1 N2 | scale of mela 20 (R2 G2 M1 P D1 N2); the higher dha (D2) "in some places" | R2 G2 M1 P D2 N2 up, D1 down | **Table wrong: R1 should be R2, and D2 is missing** |
+| Saveri | R1 M1 P D1, "G3, N3 sparingly" | ga and ni left out going up; going down, by tradition mostly the lower ga and ni (G2, N2), with G3 in some phrases | G3 and N3 going down | **Table incomplete, and the sources differ on which ga and ni** |
+| Abhogi | R2 G2 **M2** D2 | not in this volume | R2 G2 M1 D2 | M2 does not match; already noted in L-046 |
+
+**Consequences (labelled).**
+- *Observed:* the table gives Bhairavi and Thodi the same notes. By both sources they differ in ri (R2 against R1), and Bhairavi also has D2. Any sentence that treats the two as identical in notes rests on a wrong table.
+- *Observed:* the bin ranges beside the table are wrong as well (Pa at 450-517 cents; L-046).
+- *No number changes.* The phase results compare measured histograms and note pairs, not this table. The Dhaivatam check (2026-10-28) set its windows independently of it.
+- *Hypothesis, not tested:* if Saveri is mostly sung with the lower ga and ni, its notes are those of Thodi. That would fit the two models' near-equal histograms (correlation 0.97, `docs/research/TONIC/UNKNOWN_RAGA.md`) and Thodi clips taken for Saveri.
+  If so, no histogram could separate the two well, and movement between notes would be needed. It could be tested on the existing clips by measuring the steady pitch of ga and ni in Saveri; that needs its own authorisation.

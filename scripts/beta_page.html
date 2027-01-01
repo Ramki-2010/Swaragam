@@ -7,7 +7,7 @@
 <title>Swaragam beta</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap">
 <style>
-:root{--bg:#F5E2C5;--ink:#5C3A21;--accent:#7A1F2B;--line:#B08B5E;--on:#FBEFD9;
+:root{--bg:#F5E2C5;--ink:#5C3A21;--accent:#7A1F2B;--line:#B08B5E;--edge:#8F6B3F;--on:#FBEFD9;
 --display:'Cormorant Garamond',Garamond,Georgia,serif;--text:'EB Garamond',Garamond,Georgia,serif}
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -31,7 +31,7 @@ h2{margin:0;font:600 1.6rem/1.2 var(--display);color:var(--accent);letter-spacin
 h2 + p{margin:.3rem 0 1.3rem}
 .pick{display:inline-flex;flex-direction:column;align-items:center;gap:.7rem;cursor:pointer}
 .pick input{position:absolute;opacity:0;width:1px;height:1px}
-.ring{width:5.5rem;height:5.5rem;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);
+.ring{width:5.5rem;height:5.5rem;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;color:var(--accent);
  box-shadow:0 0 0 .35rem var(--bg),0 0 0 calc(.35rem + 1px) rgba(176,139,94,.45);transition:background .25s,color .25s}
 .pick:hover .ring{background:var(--on)}
 .pick:active .ring{transform:scale(.97)}
@@ -48,7 +48,7 @@ button{display:block;width:100%;margin:2.4rem 0 0;padding:1.05rem;cursor:pointer
 button:disabled{cursor:default;background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none;opacity:.55}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 fieldset{border:0;margin:0;padding:0;min-width:0}
-.opt{display:flex;align-items:center;gap:.8rem;margin:.6rem 0;padding:.75rem 1.1rem;border:1px solid var(--line);border-radius:1.6rem;cursor:pointer;text-align:left}
+.opt{display:flex;align-items:center;gap:.8rem;margin:.6rem 0;padding:.75rem 1.1rem;border:1px solid var(--edge);border-radius:1.6rem;cursor:pointer;text-align:left}
 .opt input{flex:none;width:1.25rem;height:1.25rem;margin:0;accent-color:var(--accent)}
 .opt:has(input:checked){background:var(--on);border-color:var(--accent)}
 .opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
@@ -68,7 +68,8 @@ footer{margin-top:3rem}
 <header><div class="logo" role="img" aria-label="Swaragam"></div>
 <div class="caps">Carnatic music &middot; Research &middot; Technology</div></header>
 
-<p class="lede">Sing a little. See which raga it sounds closest to.</p>
+<main>
+<h1 class="lede">Sing a little. See which raga it sounds closest to.</h1>
 <p class="note">Beta test: it knows only Abhogi, Bhairavi, Kalyani, Mohanam, Saveri, Shankarabharanam and Thodi. It cannot tell when you sing any other raga, and may still give one of these names. Even for these seven it can be wrong.<br>Your recordings are not kept.</p>
 
 <div class="rule"><i></i></div>
@@ -101,6 +102,7 @@ footer{margin-top:3rem}
 <div id="result" role="status"></div>
 </section>
 
+</main>
 <footer class="caps">Where tradition resonates with technology</footer>
 
 <script>
@@ -114,7 +116,11 @@ const show=(id,...parts)=>$(id).replaceChildren(...parts);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
 function wave(text){const t=document.createElement('template');
  t.innerHTML='<svg class="wave" viewBox="0 0 192 36" aria-hidden="true"><path stroke="#7A1F2B" d="M2 18Q26 0 50 18T98 18T146 18T190 18"/><path stroke="#B08B5E" d="M2 18Q26 34 50 18T98 18T146 18T190 18"/></svg>';
- return [t.content,el('span','name',text)]}
+ const [what,secs]=text.split(' \u00b7 '),tick=el('span','secs',secs?' \u00b7 '+secs:'');tick.setAttribute('aria-hidden','true');
+ const line=el('span','name',what);line.append(tick);return [t.content,line]}
+// only the seconds change while it works, so a screen reader hears "Listening" once, not every second
+function progress(id,text){const [what,secs]=text.split(' \u00b7 '),line=$(id).querySelector('.wave + .name');
+ if(line&&line.firstChild.data===what)line.lastChild.textContent=secs?' \u00b7 '+secs:'';else show(id,...wave(text))}
 async function run(url,file,say){say('Sending');
  let r=await fetch(url,{method:'POST',body:file}),j=await r.json();if(!r.ok)throw new Error(j.error);
  const t=Date.now();let lost=0;for(;;){await new Promise(k=>setTimeout(k,1000));let s;
@@ -125,14 +131,14 @@ function chose(input,name,pick){const f=$(input).files[0];$(name).textContent=f?
 $('know').onchange=()=>{$('knowm').textContent=WARN[know()];show('result');ready()};
 $('saf').onclick=()=>{$('saf').value=''};
 $('saf').onchange=async()=>{const mine=++turn;sa=null;ready();const f=chose('saf','san','sap');show('sam');if(!f)return;
- try{const m=await run('sa',f,x=>mine===turn&&show('sam',...wave(x)));
+ try{const m=await run('sa',f,x=>mine===turn&&progress('sam',x));
   if(mine!==turn)return;
   if(m.status!=='measured')return show('sam',el('span','',m.reason));
   sa=m.sa_hz;show('sam',el('span','caps','Your Sa'),el('span','sa',m.note.replace('#','\u266f')),el('span','name',m.sa_hz.toFixed(1)+' Hz'));ready()}
  catch(e){if(mine===turn)show('sam',el('span','','That did not work: '+e.message))}};
 $('songf').onchange=()=>{show('result');chose('songf','songn','songp');ready()};
 $('go').onclick=async()=>{busy=true;ready();const say=(...p)=>show('result',...p);
- try{const m=await run('recognise?sa='+sa,$('songf').files[0],x=>say(...wave(x)));
+ try{const m=await run('recognise?sa='+sa,$('songf').files[0],x=>progress('result',x));
   if(m.status==='named')say(el('span','caps',know()==='yes'?'Closest of the seven':'Closest of the seven, only a guess'),el('span','raga',m.raga),
    know()==='yes'?el('span','name','Not a confirmation. If you sang any other raga, this name is wrong.')
    :el('p','warn','You were not sure your raga is one of the seven. If it is not, this name is wrong, and the beta cannot tell. Ask a teacher or compare with a recording before you rely on it.'));

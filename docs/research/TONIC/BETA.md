@@ -100,3 +100,20 @@ untested. A plain scale need not be named even when heard correctly, since the m
 
 **2027-01-01, a one-off look at the scale take** (not in a script): the ratio rule of `BETTER_SCORES.md` section 9 answers UNKNOWN for it, with the held Sa and with Sa 30 cents either side. One played clip, so an anecdote. The
 two earlier sung takes were replaced and cannot be tried.
+
+## Phone and screen-reader audit of the page (2027-01-02, work plan 4.3)
+Checked in the built-in browser at phone width (375 x 812) and by reading the page's accessibility tree and code. **No real phone and no real screen reader was used;** that still needs a person.
+
+| Found | Status |
+|---|---|
+| The seconds counter sat in a live region rebuilt every second, so a screen reader would read "Listening, 12 s" each second | Fixed: "Listening" is announced once, the seconds change silently |
+| No main heading and no main landmark to jump to | Fixed |
+| Outline of the upload circles and answer boxes too faint (2.5 : 1; 3 : 1 is the usual minimum for controls) | Fixed: 3.8 : 1 |
+| Text contrast: body 8.0, small note 5.5, red 8.1, button 9.0 to 1 (4.5 needed) | Good |
+| Touch targets: smallest 110 x 124 and 327 x 54 pixels; no sideways scrolling, also with text at 200% | Good |
+| Keyboard: answers, file buttons and main button are native controls with a visible focus ring; movement stops when the device asks for reduced motion | Good, by reading the code |
+| Two controls are both announced as "Choose a recording", each with its heading in front ("First, your Sa ...") | Acceptable |
+| A greyed-out "Find the raga" does not say what is missing | Open: a line such as "Still needed: your Sa" would help |
+| Fonts come from Google, so the page contacts Google and looks plainer offline | Open, known |
+| Recording inside the page needs a secure (https) address, so the singer records in another app and picks the file | Open, known |
+| The page is in English only | Open |
