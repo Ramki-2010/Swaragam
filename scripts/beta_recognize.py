@@ -1,8 +1,9 @@
 """
 Home-beta recogniser: the singer gives Sa; features match the v1.4.0 models.
 
-Differs from recognize_raga_v12.py in two ways only: Sa is supplied (never estimated), and the
-repaired stability gate is applied, as it was to the models.  Scoring, weights and margins are
+Differs from recognize_raga_v12.py in three ways only: Sa is supplied (never estimated), the repaired
+stability gate is applied, as it was to the models, and a take with fewer than MIN_NOTES different steady
+notes is refused.  Scoring, weights and margins are
 imported from recognize_raga_v12.py unchanged.  Not a baseline; v1.3.2 stays canonical.
 
 Usage: python scripts/beta_recognize.py AUDIO --sa D#        (note name, A4 = 440)
@@ -19,6 +20,8 @@ import os
 import librosa
 import numpy as np
 
+import fast_pyin
+import s72_features as S72
 import sandbox_tonic_common as T
 from feature_constants import FEATURE_VERSION_V140
 
@@ -29,6 +32,9 @@ with contextlib.redirect_stdout(io.StringIO()):
 MODELS = os.path.join(T.ROOT, "pcd_results", "beta_models", FEATURE_VERSION_V140)
 NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 MIN_FRAMES, MIN_GATING = 200, 0.05          # the limits build_dataset_v140.py uses
+# Fewest notes in any Carnatic raga (Balamuralikrishna's three-note ragas): a definition, not a tuned figure.  It stops held
+# notes, which the scoring would name.  Passing it does not show that the input is a raga: glides and random notes pass.
+MIN_NOTES = 3
 
 
 def sa_to_hz(text):
@@ -53,7 +59,7 @@ def measure_sa(audio_path):
     """Sa of one held note: {"status": "measured", "sa_hz", "note", "steady"} or couldnt_process."""
     try:
         y, sr = librosa.load(audio_path, sr=SR, duration=SA_SECONDS)
-        voiced = librosa.pyin(y, fmin=70, fmax=700, sr=sr, hop_length=SA_HOP)[1]
+        voiced = fast_pyin.pyin(y, fmin=70, fmax=700, sr=sr, hop_length=SA_HOP)[1]
         f0 = librosa.yin(y, fmin=70, fmax=700, sr=sr, hop_length=SA_HOP)
     except Exception as e:
         return dict(status="couldnt_process", reason="%s: %s" % (type(e).__name__, e))
@@ -98,8 +104,13 @@ def score(pcd, up, down, models):
 def extract(audio_path):
     """Pitch track with the extraction settings the models were built from."""
     y, sr = librosa.load(audio_path, sr=SR, duration=MAX_DURATION_SEC)
-    f0, voiced, _ = librosa.pyin(y, fmin=FMIN, fmax=FMAX, sr=sr)
+    f0, voiced, _ = fast_pyin.pyin(y, fmin=FMIN, fmax=FMAX, sr=sr)
     return f0, voiced
+
+
+def distinct_notes(gated):
+    """How many different semitones above Sa are held for at least S72.MIN_RUN frames, octaves ignored."""
+    return len(set(np.round(S72._steady_notes(gated) / 100).astype(int) % 12))
 
 
 def recognise_pitch(f0, voiced, sa_hz, models):
@@ -110,6 +121,10 @@ def recognise_pitch(f0, voiced, sa_hz, models):
                 kept_frames=int(len(gated)), gating_ratio=round(float(ratio), 3))
     if len(gated) < MIN_FRAMES or ratio < MIN_GATING:
         return dict(status="couldnt_process", reason="not enough steady singing", **info)
+    info["distinct_notes"] = distinct_notes(gated)
+    if info["distinct_notes"] < MIN_NOTES:
+        return dict(status="couldnt_process", reason="fewer than 3 different steady notes; sing a longer phrase or the "
+                    "full scale, holding some notes", **info)
     return dict(score(*R_features(gated), models), **info)
 
 

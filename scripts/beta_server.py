@@ -48,8 +48,19 @@ FILES = {"/": (os.path.join(HERE, "beta_page.html"), "text/html; charset=utf-8")
          "/banner.png": (os.path.join(HERE, os.pardir, "docs", "assets", "swaragam-banner.png"), "image/png")}
 
 
+def looks_like_audio(path):
+    """Only the usual recording formats reach the decoders; libsndfile also opens rare ones with known faults."""
+    with open(path, "rb") as fh:
+        h = fh.read(12)
+    return (h[:4] == b"RIFF" and h[8:] == b"WAVE") or h[4:8] == b"ftyp" or h[:3] == b"ID3" \
+        or h[:4] in (b"fLaC", b"OggS", b"caff", b"\x1aE\xdf\xa3") or h[:5] == b"#!AMR" \
+        or (len(h) > 1 and h[0] == 0xFF and h[1] & 0xE0 == 0xE0)          # MP3 or AAC frames
+
+
 def decode_if_needed(path):
     """soundfile formats go straight through; others become WAV at their own rate (librosa resamples)."""
+    if not looks_like_audio(path):
+        return None
     try:
         soundfile.info(path)
         return path
@@ -150,7 +161,12 @@ def local_request(host, origin):
 
 
 class Server(ThreadingHTTPServer):
-    allow_reuse_address = os.name != "nt"           # on Windows it would let two servers share the port
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self):
+        if os.name == "nt":                         # otherwise a second server, e.g. with --lan, could share the port
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 def handler(app):
@@ -233,7 +249,7 @@ def handler(app):
             try:
                 with os.fdopen(fd, "wb") as fh:
                     while left:
-                        chunk = self.rfile.read(min(left, 1 << 20))
+                        chunk = self.rfile.read1(min(left, 1 << 20))     # what has arrived, so the limit below is reached
                         if not chunk:
                             break
                         fh.write(chunk)

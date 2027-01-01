@@ -1,0 +1,144 @@
+"""
+Fetch the Saraga Audiovisual recordings of our seven ragas, without the whole 63 GB archive.
+
+Source: Zenodo record 17405610, "Saraga Audiovisual", CC BY-NC 4.0 as stated there.  Downloads authorised by the researcher 2027-01-01.
+Files go to G:/Swaragam/Datasets/Audio/saraga_audiovisual/ (never into the repository; ADR-022), with a table of source, size, CRC and SHA-256.
+
+    python scripts/fetch_saraga_audiovisual.py --list      what the archive holds for these ragas; downloads nothing but its index
+    python scripts/fetch_saraga_audiovisual.py             fetches what is missing; can be stopped and started again
+"""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import os
+import re
+import time
+import unicodedata
+import urllib.request
+import zipfile
+
+BASE = "https://zenodo.org/api/records/17405610/files/"
+AUDIO, AUDIO_SIZE = BASE + "saraga%20audio.zip/content", 63483045992
+META, META_MD5 = BASE + "saraga%20metadata.zip/content", "1f5cd4b1287d07a87e8dd51a178dd0a1"
+OUT = r"G:\Swaragam\Datasets\Audio\saraga_audiovisual"
+RAGAS = {"Abhogi": "Abhogi", "Bhairavi": "Bhairavi", "Kalyani": "Kalyani", "Mohanam": "Mohanam", "Saveri": "Saveri",
+         "Shankarabharanam": "Shankarabharanam", "Thodi": "Thodi"}      # the archive's spelling -> ours
+AGENT = {"User-Agent": "python-urllib"}
+
+
+def fetch(url, first=None, last=None, tries=6):
+    for k in range(tries):
+        try:
+            h = dict(AGENT, **({"Range": "bytes=%d-%d" % (first, last)} if first is not None else {}))
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=90) as r:
+                b = r.read()
+            if first is None or len(b) == last - first + 1:
+                return b
+        except OSError as e:
+            print("  retry after %s" % e, flush=True)
+        time.sleep(5 * 2 ** k)
+    raise SystemExit("STOP: download failed: " + url)
+
+
+class Remote(io.RawIOBase):
+    """The archive as a read-only file, fetched in pieces as zipfile asks for them."""
+    def __init__(self, piece=8 << 20):
+        self.pos, self.piece, self.have = 0, piece, {}
+
+    def seekable(self):
+        return True
+
+    def readable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, off, whence=0):
+        self.pos = off + (0, self.pos, AUDIO_SIZE)[whence]
+        return self.pos
+
+    def readinto(self, b):
+        k = self.pos // self.piece
+        if self.pos >= AUDIO_SIZE:
+            return 0
+        if k not in self.have:
+            self.have = {k: fetch(AUDIO, k * self.piece, min((k + 1) * self.piece, AUDIO_SIZE) - 1)}
+        part = self.have[k][self.pos - k * self.piece:][:len(b)]
+        b[:len(part)] = part
+        self.pos += len(part)
+        return len(part)
+
+
+def plain(s):
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def wanted():
+    b = fetch(META)
+    if hashlib.md5(b).hexdigest() != META_MD5:
+        raise SystemExit("STOP: metadata does not match the MD5 on Zenodo")
+    out = []
+    with zipfile.ZipFile(io.BytesIO(b)) as z:
+        for n in z.namelist():
+            if n.endswith(".json") and "__MACOSX" not in n:
+                d = json.loads(z.read(n))
+                hit = [RAGAS[x["name"]] for x in d.get("raaga") or [] if x["name"] in RAGAS]
+                if hit and len(d["raaga"]) == 1:
+                    lead = [a["name"] for a in d["artists"] if a.get("lead")]
+                    out.append(dict(raga=hit[0], singer=n.split("/")[1], lead="; ".join(lead), title=d["title"], folder=n.split("/")[2],
+                                    meta_entry=n, mbid=d.get("mbid", "")))
+    return sorted(out, key=lambda r: (r["raga"], r["singer"], r["folder"]))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--list", action="store_true")
+    ap.add_argument("--match", default="vocal", help="take audio entries whose file name contains this")
+    a = ap.parse_args()
+    z = zipfile.ZipFile(io.BufferedReader(Remote(), 1 << 20))
+    audio = [i for i in z.infolist() if not i.is_dir() and "__MACOSX" not in i.filename]
+    rows = wanted()
+    for r in rows:
+        r["all"] = [i for i in audio if plain(r["singer"]) in map(plain, i.filename.split("/")) and plain(r["folder"]) in map(plain, i.filename.split("/"))]
+        r["take"] = [i for i in r["all"] if a.match in os.path.basename(i.filename).lower()]
+    if a.list:
+        print("%d entries in the archive; %d recordings of our ragas" % (len(audio), len(rows)))
+        for r in rows:
+            print(ascii("%-16s %-24s %-28s" % (r["raga"], r["singer"], r["title"])), [(os.path.basename(i.filename), round(i.file_size / 1e6)) for i in r["all"]])
+        print("to fetch: %.2f GB" % (sum(i.compress_size for r in rows for i in r["take"]) / 1e9))
+        return
+    os.makedirs(OUT, exist_ok=True)
+    table = os.path.join(OUT, "fetched.csv")
+    done = {}
+    if os.path.exists(table):
+        with open(table, encoding="utf-8", newline="") as fh:
+            done = {r["entry"]: r for r in csv.DictReader(fh)}
+    for r in rows:
+        for i in r["take"]:
+            if i.filename in done:
+                continue
+            name = "%s__%s__%s__%s" % (r["raga"], plain(r["singer"]), plain(r["folder"]), re.sub(r"[^\w.-]", "_", os.path.basename(i.filename)))
+            path, t, h = os.path.join(OUT, name), time.time(), hashlib.sha256()
+            with z.open(i) as src, open(path + ".part", "wb") as dst:         # zipfile checks the CRC at the end
+                while b := src.read(1 << 20):
+                    dst.write(b)
+                    h.update(b)
+            os.replace(path + ".part", path)
+            done[i.filename] = dict(file=name, raga=r["raga"], singer=r["singer"], title=r["title"], lead=r["lead"], entry=i.filename,
+                                    bytes=i.file_size, crc32="%08x" % i.CRC, sha256=h.hexdigest(), meta_entry=r["meta_entry"],
+                                    source="zenodo 17405610", licence="CC BY-NC 4.0")
+            with open(table + ".new", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, list(done[i.filename]))
+                w.writeheader()
+                w.writerows(done.values())
+            os.replace(table + ".new", table)
+            print("%s  %.0f MB in %.0f s" % (ascii(name), i.file_size / 1e6, time.time() - t), flush=True)
+    print("DONE: %d files in %s" % (len(done), OUT))
+
+
+if __name__ == "__main__":
+    main()

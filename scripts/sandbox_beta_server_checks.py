@@ -102,7 +102,10 @@ def main():
     res = post("/sa", read(tone("sa.wav", 157.9)))
     check(res["status"] == "measured" and res["note"] == "D#", "/sa measures a held tone")
     check(post("/recognise?sa=D%23", read(silence))["status"] == "couldnt_process", "silent song")
+    check("steady notes" in post("/recognise?sa=D%23", read(tone("held.wav", 233.9, 12)))["reason"], "one held note is not named")
     check(post("/sa", b"this is not audio" * 100)["status"] == "couldnt_process", "not audio")
+    mat = b"\0\0\0\0\1\0\0\0\1\0\0\0" + bytes(4000)
+    check(post("/sa", mat)["status"] == "couldnt_process", "rare sound formats refused")
     lst = b"#EXTM3U\n#EXTINF:1,\n" + seed.encode() + b"\n"
     check(post("/sa", lst)["status"] == "couldnt_process", "playlist pointing at a local file refused")
     check(call("/recognise?sa=H", b"x")[0] == 400, "bad Sa is 400")
@@ -140,10 +143,25 @@ def main():
     check(held == [True] * S.MAX_JOBS_WAITING + [False] and call("/sa", b"x")[0] == 503, "uploads still arriving count as waiting")
     for _ in range(S.MAX_JOBS_WAITING):
         app.release()
-    S.MAX_UPLOAD_SECONDS, keep = -1, S.MAX_UPLOAD_SECONDS
+    try:
+        S.Server(("0.0.0.0", srv.server_address[1]), None).server_close()
+        second = True
+    except OSError:
+        second = False
+    check(not second, "a second server on the same port refused")
+    S.MAX_UPLOAD_SECONDS, keep = 1, S.MAX_UPLOAD_SECONDS
     c = socket.create_connection(srv.server_address)
-    c.sendall(b"POST /sa HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 5000000\r\n\r\n" + b"x" * (1 << 20))
-    check(c.recv(100).startswith(b"HTTP/1.0 400") and emptied(), "upload past its time limit stopped, file removed")
+    c.sendall(b"POST /sa HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 5000000\r\n\r\n")
+    c.settimeout(.2)
+    answer = b""
+    for _ in range(50):                             # a trickle: always some data, never finished
+        try:
+            c.sendall(b"x")
+            answer = c.recv(100)
+            break
+        except TimeoutError:
+            pass
+    check(answer.startswith(b"HTTP/1.0 400") and emptied(), "upload past its time limit stopped, file removed")
     c.close()
     S.MAX_UPLOAD_SECONDS = keep
     for _ in range(50):
@@ -164,7 +182,7 @@ def main():
         raise subprocess.TimeoutExpired(cmd, 1)
 
     S.subprocess.run = broken
-    res = post("/sa", b"not audio" * 100)
+    res = post("/sa", b"ID3not audio" * 100)
     S.subprocess.run = real
     check(res.get("state") == "error" and emptied(), "failed conversion: error reported, files removed")
     check(emptied() and app.waiting() == 0, "no uploaded audio or queue place left behind")
