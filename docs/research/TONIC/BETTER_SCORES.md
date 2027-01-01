@@ -16,3 +16,27 @@
    - Both being tested, one success out of two is weaker evidence than it looks; both results are reported.
 3. Neither has an UNKNOWN rule. Their scores are on other scales, so 0.001 / 0.003 mean nothing for them, and **no name may be given from them** until a rule exists.
 4. Reported as well: whether TDMS distance or BC margin rises when the clip's own raga is removed (AUC). 0.5 is no use.
+
+## 3. Result on the 62 external recordings (2027-01-01, rules above, run once)
+Run `Tonic results/run_20270101_183712_better_scores`, commit `8c9abcc`; control passed (48 and 46).
+
+| Right raga first | v1.5.0 | BC | TDMS |
+|---|---|---|---|
+| 69 clips, leave-one-out (used to find them) | 48 | 61 (14 gained, 1 lost) | 64 (18, 2) |
+| 62 external | 46 | 59 (13, 0; p 0.0002; already seen for BC) | **58 (13, 1; p 0.002; first run)** |
+| Bhairavi, external | 4 of 10 | 10 of 10 | 10 of 10 |
+| AUC, own raga absent against present: 69 / 62 | 0.45 / 0.43 | 0.59 / 0.60 | **0.85 / 0.91** |
+
+- **The gain from TDMS carries over to recordings it was not chosen on (observed).** The weakness in Bhairavi disappears with either method, so on this evidence it came from how clips were
+  compared, not from the clips or the notes recorded (interpretation; gate Q-003 is not closed by it).
+- **TDMS distance tells an absent raga from a present one (observed),** which no quantity of v1.5.0 did. "Absent" here is one of our ragas removed, not a real outside raga.
+- p values assume independent recordings; several share a singer or concert, so they are too small.
+
+## 4. An UNKNOWN rule for TDMS (fixed before it was computed on the 62 or the new recordings)
+Name the raga of the nearest clip if its distance is at most **T**, otherwise answer UNKNOWN. **T is set on the 69 clips only:** the distance at which, in leave-one-out, the share of clips withheld with
+their raga present equals the share named with their raga removed (the equal-error point; the midpoint between the two neighbouring distances). No other value is tried. It is then applied unchanged to the 62
+external recordings and to the new ones. Script: `scripts/sandbox_tdms_unknown.py`.
+- Reported: correct / wrong / UNKNOWN with the raga present; named with it removed; beside v1.5.0 (22/3/37 and 30 named on the 62).
+- **Worth taking further** only if on the 62 it names more correctly than v1.5.0 **and** names fewer with the raga removed. Equal error is a neutral choice; how many wrong names are acceptable is the
+  researcher's to decide before any use.
+- One nearest clip decides, so a clip of a raga with more clips has more chances to be near; not corrected.
