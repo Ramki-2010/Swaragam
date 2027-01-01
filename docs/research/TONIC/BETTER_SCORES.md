@@ -131,7 +131,7 @@ Run `Tonic results/run_20270101_190239_tdms_relative`; R = 0.755; control passed
 - **Limits.** This is the third rule tried this day for unknown ragas (after section 4 and `UNKNOWN_RAGA.md`), and the 62 and 25 were already seen, though R was not set on them. Removing one of seven known ragas only
   imitates an unknown raga. About one in four clips of a removed raga on the 62 is still named, most for Thodi (6 of 11). Short takes are cut from the same 69 studio and concert clips.
 - **Next:** freeze R and test it once on real outside ragas (work plan 2.1 and 2.2). **Done 2027-01-02** (`OUTSIDE_RAGAS_DRAFT.md` section 6): R names 7, 12 and 20% of them at 30 s, 60 s and full length, against 44, 45 and 36% for v1.5.0.
-  So the advantage is real, but one cut-off does not serve all lengths, and 5% is not reached.
+  So one cut-off does not serve all lengths, and 5% is not reached. On the other 17 ragas (section 8 there) R names 10, 16 and 33% against 46, 33 and 34%: the advantage holds on short takes and disappears at full length.
 
 ## 10. The ratio rule with a wrong Sa and with 93 clips (rule written before it was run)
 R stays 0.755. **(a)** The 69 (held out), at 30 s, 60 s and in full, and the 62 in full, with the Sa of the clip moved by 0, +/-10, +/-20, +/-30 cents (mean of both directions): correct, wrong, UNKNOWN, and named with raga removed.

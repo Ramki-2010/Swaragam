@@ -244,7 +244,8 @@ features computed from the unchecked Sa; review each before starting it.
 
 **Session 2027-01-02** (researcher's written plan; local branch `auto/2027-01-02-outside-ragas`, not merged or pushed):
 - **Ragas never taught, measured for the first time on real ones** (204 recordings of 17 ragas). Given a name, always wrong, at 30 s / 60 s / up to 6 minutes: v1.4 45 / 49 / 38%, v1.5.0 44 / 45 / 36%, TDMS with the ratio rule 7 / 12 / 20%. The researcher's limits are 5% false
-  names and 10% of right names lost; no rule tried meets both, so nothing is adopted and the other 17 ragas stay sealed (`docs/research/TONIC/OUTSIDE_RAGAS_DRAFT.md` s.6).
+  names and 10% of right names lost; no rule tried met both on these ragas (`docs/research/TONIC/OUTSIDE_RAGAS_DRAFT.md` s.6).
+- **Later the same day the other 17 ragas were opened, once, with a final rule (B, "none of these" set): FAILED.** It names 7.0 / 5.9 / 7.8% at 30 s / 60 s / full length against the limit of 5% (v1.5.0: 46 / 33 / 34%). Nothing adopted, no TDMS ADR; no unopened outside raga is left in this data set (same file, s.7-8).
 - Decided by the researcher: the v1.5.0 model build is confirmed; the home beta stays on v1.4 and now asks whether the raga is one of the seven; v1.6.0 is not adopted with v1.5.0; no TDMS ADR yet.
 - Q-003: the working swara table was checked against a printed source; its Bhairavi, Saveri and Abhogi rows are wrong or incomplete. No result changes; the gate stays open (`docs/research/Q-003/PHASE_LOG.md`, last entry).
 - Production scripts no longer hold `D:\` paths or create folders when imported (output identical before and after). 16 old one-time scripts are archived behind a guard and one is guarded in place. Unit tests are set to run on GitHub at the next push; that has not happened yet.

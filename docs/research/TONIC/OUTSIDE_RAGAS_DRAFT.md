@@ -122,3 +122,22 @@ Parameters: `docs/benchmark/outside_rule_final.json`, fitted on the development 
 
 **The gate:** at most 5% of the sealed takes named at **each of 30, 60 and 360 s**. The other lengths are reported and decide nothing. One run; no change afterwards, whatever comes out.
 **What to expect:** drawing 17 ragas with replacement from the development half, about half of the draws (51%) pass at all three lengths. So a fail would not show that the rule is bad, and a pass would not show that the true rate is under 5%.
+
+## 8. Result, sealed half (2027-01-02, run once): the gate FAILED
+Run `Tonic results/run_20270102_010424_outside_sealed`, commit `4a459eb`; controls passed. R and rule B recounted with separate code (`scripts/sandbox_outside_recheck.py sealed`): the same counts.
+
+| Sealed half, share named (always wrong) | 30 s (199 takes) | 60 s (204) | Full (204) |
+|---|---|---|---|
+| **Rule B, final** | **14 = 7.0%** (3 to 13) | **12 = 5.9%** (2 to 11) | **16 = 7.8%** (2 to 15) |
+| Limit | 5% | 5% | 5% |
+| TDMS, R | 19 = 9.5% | 33 = 16.2% | 67 = 32.8% |
+| v1.5.0 | 92 = 46.2% | 68 = 33.3% | 70 = 34.3% |
+| v1.4 (home beta) | 97 = 48.7% | 80 = 39.2% | 80 = 39.2% |
+
+Between the gate's lengths (reported, not part of the gate) rule B names 5.4% at 90 s, 6.9 at 120, 8.3 at 150, 10.3 at 180, 9.8 at 210, 7.8 at 240 and 8.8 at 300.
+
+- **Verdict, fixed beforehand: failed at all three lengths.** Nothing is adopted, no TDMS ADR is drafted, and nothing was changed after the run. Both halves are now seen; **no unopened outside raga is left in this data set.**
+- **Observed:** rule B misses the limit by 1 to 3 points, and the 5 to 95% ranges include 5%. It still names about a fifth to a seventh as many unknown recordings as v1.5.0.
+- **Observed:** one raga carries much of it. Sriranjani gets a name in 6, 6 and 7 of its 12 recordings. By section 3 its notes are Abhogi's plus one (N2), and Abhogi is the name most often given (7, 7 and 9 times). Removing it after the fact would not turn the fail into a pass and is not done.
+- **Observed, and worse than section 6 suggested: R alone is no better than v1.5.0 at full length here** (32.8 against 34.3%). The advantage of R at full length on the development half did not carry over; at 30 and 60 s it did.
+- *Interpretation:* an outside raga that differs from one of ours by a single note is the hard case, and a "none of these" set helps only if something like it is in the set.

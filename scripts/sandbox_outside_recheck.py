@@ -2,6 +2,8 @@
 Independent recount of the development-half result of OUTSIDE_RAGAS_DRAFT.md: own reading, surface, distance and counting code.
 Also, chosen after the result was seen and so only descriptive: for rules A and B, the share named if exactly 10% of R's right names may be lost.
 Opens only the 17 development ragas, already opened by sandbox_outside_ragas.py dev.  Prints; writes nothing.
+
+    python scripts/sandbox_outside_recheck.py sealed     recount of the sealed run, after it was made: R and the final rule B
 """
 import concurrent.futures as cf
 import io
@@ -93,5 +95,35 @@ def main():
         print(line)
 
 
+def sealed():
+    run = [x for x in os.listdir(O.T.RESULTS) if x.endswith("outside_sealed")]
+    if not run:
+        raise SystemExit("STOP: the sealed run comes first")
+    with open(os.path.join(O.T.RESULTS, run[0], "result.json"), encoding="utf-8") as fh:
+        rec = json.load(fh)["result"]
+    with open(O.FINAL, encoding="utf-8") as fh:
+        cut = json.load(fh)["cut"]
+    own, dev, new = O.known()["69"], O.outside("development"), O.outside("sealed")
+    with cf.ProcessPoolExecutor(8) as ex:
+        A, D, S = [list(ex.map(job, x, chunksize=4)) for x in ([q[3] for q in own], [o[2] for o in dev], [o[2] for o in new])]
+    lib, none, taken = np.array([s[2] for s in A]), np.array([s[2] for s in D]), O.features({"s": [(*o[:2], -1, o[2]) for o in new]})["s"]
+    for j, sec in enumerate((30, 60, 360)):
+        n = [0, 0, 0]
+        for o, s, t in zip(new, S, taken):
+            if t[sec] is None:
+                continue
+            near = {}
+            for q, y in zip(own, lib):
+                near[q[0]] = min(near.get(q[0], 9), -math.log(float(y @ s[j])))
+            a, b = sorted(near.values())[:2]
+            away = min(-math.log(float(y @ s[j])) for y, x in zip(none, dev) if x[1] != o[1])
+            n[0] += 1
+            n[1] += a / b <= O.R
+            n[2] += a / min(b, away) <= cut[str(sec)]
+        print("%3d s  takes %d; R names %d (recorded %d); rule B names %d (recorded %d)" % (
+            sec, n[0], n[1], rec["TDMS, R"]["outside"][str(sec)]["named"], n[2], rec["calibrated"]["B"]["outside"][str(sec)]["named"]))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    sealed() if sys.argv[1:] == ["sealed"] else main()

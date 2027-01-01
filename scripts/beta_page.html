@@ -109,7 +109,7 @@ footer{margin-top:3rem}
 const $=i=>document.getElementById(i);let sa=null,busy=false,turn=0;
 const know=()=>(document.querySelector('input[name=know]:checked')||{}).value;
 const WARN={yes:'',
- unsure:'Take any name you get as a guess. In a test on 204 concert recordings of other ragas, this beta gave one of its seven names, always wrong, to four or five of every ten.',
+ unsure:'Take any name you get as a guess. In a test on 408 concert recordings of 34 other ragas, this beta gave one of its seven names, always wrong, to four or five of every ten.',
  no:'This beta cannot help with that raga. Any name it gave would be wrong, so it will not analyse the song.'};
 const ready=()=>{$('go').disabled=busy||!(sa&&$('songf').files[0]&&(know()==='yes'||know()==='unsure'));document.querySelectorAll('#know input').forEach(i=>i.disabled=busy);$('saf').disabled=$('songf').disabled=busy};
 const show=(id,...parts)=>$(id).replaceChildren(...parts);

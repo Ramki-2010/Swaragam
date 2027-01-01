@@ -910,3 +910,4 @@
   named 7% at 30 s, 12% at 60 s and 20% at full length (`docs/research/TONIC/OUTSIDE_RAGAS_DRAFT.md` s.6).
 - **Rule**: Removing a known class only imitates an unknown one. Set and judge a refusal rule on classes that are really outside, separately for each length of input, and check
   that a cut-off carries over to classes it was not set on before spending sealed data.
+- **Update, same day:** the cut-off passed that check and still failed on 17 sealed ragas (5.9 to 7.8% against 5%), much of it from one raga a single note away from ours. With 17 classes, one hard class decides the result.
