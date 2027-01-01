@@ -15,8 +15,9 @@ Names given to the 204 outside takes by TDMS with rule R, by how much of the 24 
 | + complete, without *Raksha Bettare* | 35 | - |
 
 - **Observed: one recording does it.** The only Bhairavi among the 24, *Raksha Bettare* (Shruthi Bhat, 7 windows), is the nearest clip in 23 of the 54 cases. Made complete alone, it adds 19 of the 21 extra names. Three Saveri recordings add 2 or 3 each.
-- **Observed: it is the length, not a passage.** Any single 6-minute window of it gives 33 to 39 names; all seven joined give 52. Drawing a random 6-minute window for each of the 13 long recordings gives 31 to 40 (20 draws), against 33 for the first window.
-- *Interpretation:* a long recording's surface fills in and comes close to many things. That it becomes a "sink" is a property of unequal clip lengths in a nearest-clip method.
+- **Observed: no single passage does it, only the joined recording.** Any single 6-minute window of it gives 33 to 39 names; all seven joined give 52. Drawing a random 6-minute window for each of the 13 long recordings gives 31 to 40 (20 draws), against 33 for the first window.
+- **The mechanism is not established.** *Hypothesis:* a long recording's surface fills in and comes close to many things. Support is weak: this one widens only from 8704 to 9103 effective cells (median of the 24: 7124 to 7766).
+- **All this rests on one recording.** The other 23 made complete raise false names only from 33 to 35.
 - **Not established:** whether tanam or kalpanaswara passages play a part. The collection marks no sections; the window test speaks against a single passage being the cause.
 - Each 6-minute window as its own entry (90 entries): 41 false names.
 
@@ -28,7 +29,7 @@ What it does for our own ragas (correct / wrong / no name):
 | + complete, without *Raksha Bettare* | 52 / 1 / 16 | 51 / 0 / 11 |
 | windows as own entries | 51 / 0 / 18 | 48 / 0 / 14 |
 
-**Proposed rule for the library (for the researcher): one clip length for all, at most 6 minutes each.** Leaving out *Raksha Bettare* would look better still, but choosing a clip by this result would be tuning.
+**Cautious proposal for the library (for the researcher): one clip length for all, at most 6 minutes each.** It costs about 4 right names in each group (53 to 49 and 52 to 48). Leaving out *Raksha Bettare* would look better still, but choosing a clip by this result would be tuning.
 
 ## 2. Why rule R names more outside ragas as takes get longer
 | Take | Outside: nearest / second / ratio | Ours: nearest / second / ratio | Ours told from outside (AUC) | Outside under R |

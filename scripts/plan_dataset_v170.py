@@ -81,6 +81,7 @@ def main(meta, saved=None):
     if os.path.exists(OUT):
         raise SystemExit("STOP: %s exists" % OUT)
     R, have = recordings(meta, saved), {(r["raga_label"], r["source_entry"]): r for r in rows_of(os.path.join(BENCH, "manifest_v160_candidate.csv")) if r["source_group"] == "saraga_av"}
+    whole = {r["entry"]: r["sha256"] for r in rows_of(os.path.join(F.OUT, "fetched.csv"))}       # of the complete files, as the sizes are
     table = []
     for r in rows_of(os.path.join(BENCH, "manifest_v140.csv")):
         gone = r["source_group"] == "unestablished"
@@ -94,7 +95,7 @@ def main(meta, saved=None):
         if r["raga"] in OURS:
             m = have.get((r["raga"], r["voice"]))
             table.append(dict(clip=m["clip"] if m else "(new)", raga=r["raga"], status="candidate", source="zenodo 17405610", source_entry=r["voice"] or "", singer=r["singer"], title=r["title"], bytes=r["bytes"],
-                              sha256=m["seed_sha256"] if m else "", licence="CC BY-NC 4.0 (Zenodo record)", licence_ready="yes", what_is_missing="" if m else "download, Sa, copy check"))
+                              sha256=whole.get(r["voice"], ""), licence="CC BY-NC 4.0 (Zenodo record)", licence_ready="yes", what_is_missing="" if m else "download, Sa, copy check"))
     for g in sorted(OURS):
         new, old = [t for t in table if t["raga"] == g and t["status"] == "candidate"], [t for t in table if t["raga"] == g and t["status"].startswith("leaves")]
         for o in sorted(old, key=lambda t: t["clip"] not in BY_TITLE):

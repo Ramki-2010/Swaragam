@@ -445,4 +445,4 @@
 - **Where**: `scripts/s72_features.py` and, by reading, `compute_directional_dyads` in `scripts/recognize_raga_v12.py`.
 - **Effect on accuracy**: not established. The pair part is 20% of the score and changes little.
 - **Measured 2027-01-02** (`scripts/sandbox_q003_saveri_bug025.py bug025`; the count 3,707 of 11,947 came back). With directions from the real pitch, v1.5.0 puts the right raga first exactly as often (48 of 69, 46 of 62, 21 of 25); its first raga changes on 5 of the 156, its named answers from 33/4/32 to 34/4/31, unchanged, and from 16/0/9 to 15/0/10.
-  BC: no first raga changes. TDMS does not use these pairs at all. *Recommendation:* close as without effect; if v1.5.0's features are ever remade, use the real pitch. Closing is the researcher's decision.
+  BC: no first raga changes. TDMS does not use these pairs at all. **Not tested:** the older v1.3.2 / v1.4 path, which the home beta uses. *Recommendation:* close for v1.5.0, BC and TDMS; if v1.5.0's features are ever remade, use the real pitch. Closing is the researcher's decision.

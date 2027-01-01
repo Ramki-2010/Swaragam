@@ -141,3 +141,7 @@ Between the gate's lengths (reported, not part of the gate) rule B names 5.4% at
 - **Observed:** one raga carries much of it. Sriranjani gets a name in 6, 6 and 7 of its 12 recordings. By section 3 its notes are Abhogi's plus one (N2), and Abhogi is the name most often given (7, 7 and 9 times). Removing it after the fact would not turn the fail into a pass and is not done.
 - **Observed, and worse than section 6 suggested: R alone is no better than v1.5.0 at full length here** (32.8 against 34.3%). The advantage of R at full length on the development half did not carry over; at 30 and 60 s it did.
 - *Interpretation:* an outside raga that differs from one of ours by a single note is the hard case, and a "none of these" set helps only if something like it is in the set.
+
+**Corrections to section 8, 2027-01-02, same day** (the text above is left as written):
+1. "Removing it after the fact would not turn the fail into a pass" is **wrong**. Without Sriranjani rule B names 8 of 187 (4.3%), 6 of 192 (3.1%) and 9 of 192 (4.7%), all under 5%. This is known only after the fact and changes nothing: the gate was set on all 17 ragas and **failed**. It shows how much the result hangs on one raga.
+2. "About a fifth to a seventh as many" should read **about a quarter to a seventh** of v1.5.0's (14 of 92, 12 of 68, 16 of 70).

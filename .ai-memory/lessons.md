@@ -917,7 +917,7 @@
 - **Context**: 26 unit tests passed here and in an exported copy, then failed at once on GitHub: two old scripts read `D:\Swaragam` when imported, and on this computer that folder exists even for the copy.
 - **Rule**: Before relying on a clean-copy test, run it where the real project folder cannot be opened. Scripts do their work under `if __name__ == "__main__":`.
 
-### L-064: In a Nearest-Clip Library, Every Clip Needs the Same Length
+### L-064: In a Nearest-Clip Library, Look for the One Clip That Draws the Others
 - **Date**: 2027-01-02
 - **Context**: Adding complete recordings raised false names from 33 to 54 of 204. One 40-minute Bhairavi recording caused 19 of the 21; no 6-minute part of it did (`docs/research/TONIC/LENGTH_DIAGNOSTIC.md` s.1).
-- **Rule**: Cap library clips at one length before comparing. Look for a single clip that draws many others before explaining a raga as a "sink".
+- **Rule**: Before explaining a raga as a "sink", count which clip is nearest. Be careful with clips of very different length; why length matters is not established, and this is one recording.
