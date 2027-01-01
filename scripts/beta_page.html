@@ -47,6 +47,13 @@ button{display:block;width:100%;margin:2.4rem 0 0;padding:1.05rem;cursor:pointer
  box-shadow:inset 0 0 0 3px var(--accent),inset 0 0 0 4px rgba(251,239,217,.45)}
 button:disabled{cursor:default;background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none;opacity:.55}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.opt{display:flex;align-items:center;gap:.8rem;margin:.6rem 0;padding:.75rem 1.1rem;border:1px solid var(--line);border-radius:1.6rem;cursor:pointer;text-align:left}
+.opt input{flex:none;width:1.25rem;height:1.25rem;margin:0;accent-color:var(--accent)}
+.opt:has(input:checked){background:var(--on);border-color:var(--accent)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.warn{margin:1rem 0 0;padding:.9rem 1.1rem;border:2px solid var(--accent);border-radius:1rem;color:var(--accent);font-size:1.05rem}
+.warn:empty{display:none}
 #result:empty{display:none}
 #result{margin-top:2rem}
 .raga{font:600 3rem/1.1 var(--display);color:var(--accent);display:block;margin:.3rem 0}
@@ -63,6 +70,17 @@ footer{margin-top:3rem}
 
 <p class="lede">Sing a little. See which raga it sounds closest to.</p>
 <p class="note">Beta test: it knows only Abhogi, Bhairavi, Kalyani, Mohanam, Saveri, Shankarabharanam and Thodi. It cannot tell when you sing any other raga, and may still give one of these names. Even for these seven it can be wrong.<br>Your recordings are not kept.</p>
+
+<div class="rule"><i></i></div>
+<section>
+<h2 id="hknow">Is your raga one of these seven?</h2><p>Abhogi, Bhairavi, Kalyani, Mohanam, Saveri, Shankarabharanam, Thodi</p>
+<fieldset id="know" aria-labelledby="hknow">
+<label class="opt"><input type="radio" name="know" value="yes">Yes, it is one of them</label>
+<label class="opt"><input type="radio" name="know" value="unsure">I don't know</label>
+<label class="opt"><input type="radio" name="know" value="no">No, it is another raga</label>
+</fieldset>
+<p class="warn" id="knowm" role="status"></p>
+</section>
 
 <div class="rule"><i></i></div>
 <section>
@@ -87,7 +105,11 @@ footer{margin-top:3rem}
 
 <script>
 const $=i=>document.getElementById(i);let sa=null,busy=false,turn=0;
-const ready=()=>{$('go').disabled=busy||!(sa&&$('songf').files[0]);$('saf').disabled=$('songf').disabled=busy};
+const know=()=>(document.querySelector('input[name=know]:checked')||{}).value;
+const WARN={yes:'',
+ unsure:'Take any name you get as a guess. In a test on 204 concert recordings of other ragas, this beta gave one of its seven names, always wrong, to four or five of every ten.',
+ no:'This beta cannot help with that raga. Any name it gave would be wrong, so it will not analyse the song.'};
+const ready=()=>{$('go').disabled=busy||!(sa&&$('songf').files[0]&&(know()==='yes'||know()==='unsure'));document.querySelectorAll('#know input').forEach(i=>i.disabled=busy);$('saf').disabled=$('songf').disabled=busy};
 const show=(id,...parts)=>$(id).replaceChildren(...parts);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
 function wave(text){const t=document.createElement('template');
@@ -100,6 +122,7 @@ async function run(url,file,say){say('Sending');
   if(!r.ok||s.state==='error')throw new Error(s.error);
   if(s.state==='done')return s.result;say('Listening \u00b7 '+Math.round((Date.now()-t)/1000)+' s')}}
 function chose(input,name,pick){const f=$(input).files[0];$(name).textContent=f?f.name:'Choose a recording';$(pick).classList.toggle('done',!!f);return f}
+$('know').onchange=()=>{$('knowm').textContent=WARN[know()];show('result');ready()};
 $('saf').onclick=()=>{$('saf').value=''};
 $('saf').onchange=async()=>{const mine=++turn;sa=null;ready();const f=chose('saf','san','sap');show('sam');if(!f)return;
  try{const m=await run('sa',f,x=>mine===turn&&show('sam',...wave(x)));
@@ -110,7 +133,9 @@ $('saf').onchange=async()=>{const mine=++turn;sa=null;ready();const f=chose('saf
 $('songf').onchange=()=>{show('result');chose('songf','songn','songp');ready()};
 $('go').onclick=async()=>{busy=true;ready();const say=(...p)=>show('result',...p);
  try{const m=await run('recognise?sa='+sa,$('songf').files[0],x=>say(...wave(x)));
-  if(m.status==='named')say(el('span','caps','Closest of the seven'),el('span','raga',m.raga),el('span','name','Not a confirmation. If you sang any other raga, this name is wrong.'));
+  if(m.status==='named')say(el('span','caps',know()==='yes'?'Closest of the seven':'Closest of the seven, only a guess'),el('span','raga',m.raga),
+   know()==='yes'?el('span','name','Not a confirmation. If you sang any other raga, this name is wrong.')
+   :el('p','warn','You were not sure your raga is one of the seven. If it is not, this name is wrong, and the beta cannot tell. Ask a teacher or compare with a recording before you rely on it.'));
   else if(m.status==='cant_tell')say(el('span','raga','Not sure'),el('span','name','The top matches are too close to choose. Nearest of the seven: '+m.ranking.slice(0,3).map(x=>x[0]).join(', ')+'. This is not a result.'));
   else say(el('span','','Could not use this recording: '+m.reason))}
  catch(e){say(el('span','','That did not work: '+e.message))}

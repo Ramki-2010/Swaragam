@@ -50,6 +50,9 @@ Accuracy on home recordings is not established.
 was answered "Mohanam". The scoring has no check that the input is a melody. One occurrence; not studied.
 **Update 2027-01-01:** a take with fewer than 3 different steady notes is now refused (a definition, not a tuned figure), so held notes are no longer named.
 Glides and random notes still pass. Analysis is about 8 times faster with identical pitch (`scripts/fast_pyin.py`), and the page says it knows only seven ragas.
+**Update 2027-01-02:** the page asks "Is your raga one of these seven?" before it analyses a song (work plan 1.4). "I don't know" shows a stronger warning, before and with the result; "No" stops the analysis. Reason, measured on 204 recordings of 17
+ragas it was never taught: this beta (v1.4) names 38 to 49% of them, depending on the length of the take (`OUTSIDE_RAGAS_DRAFT.md` section 6). Tried in a browser at phone width; the step from an uploaded song to the shown result was tried there with a stand-in answer only,
+while the server itself passes all its checks. The command line (`beta_recognize.py`) does not ask. The beta stays on v1.4 (researcher, 2027-01-02).
 
 The same v1.4.0 models were tested on 62 unseen recordings with published pitch and Sa (`UNSEEN_TEST.md`). That
 test did not use this audio path or `measure_sa`.
