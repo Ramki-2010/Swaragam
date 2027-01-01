@@ -105,3 +105,12 @@ The lead does not depend on an exact Sa. The same seen recordings, so this is no
   one-off check not in a script: v1.5.0 names 15 of those 25.
 - So T carried over better to these recordings, whose pitch comes from our own tracker on a voice track, than to the 62 (29 named). That fits the idea that the pitch source matters (hypothesis, not isolated).
 - **TDMS is the candidate to take forward.** BC isolates the comparison but showed no gain here.
+
+## 9. One more UNKNOWN rule: relative distance (rule written before it was run)
+Section 6b showed that a distance cut-off from full takes refuses every short one, because every distance grows when a surface is sparse. A ratio may not.
+- **Value:** nearest distance of the best raga divided by the nearest distance of the second raga (0 = certain, 1 = no preference). Above the cut-off: UNKNOWN.
+- **Cut-off R:** equal-error on the 69 full clips, the same method as T. One R, used unchanged everywhere.
+- **Run once:** the 69 at 30, 60, 120 s and in full; the 62; the 25. The last two are already seen. Each with the clip's raga present and removed. T is shown beside it. For the 25, also v1.5.0 with the raga removed (the one-off figure of section 8, now in a script).
+- **Useful** if, for the 69 at 30 and 60 s, more clips get the right name than are named with their raga removed, and on the 62 and the 25 fewer are named with the raga removed than v1.5.0 names (30 and 15), with at least as many right
+  names as v1.5.0 (22 and 16). Otherwise it is recorded as failed, and no second variant is tried in this session.
+Script: `scripts/sandbox_tdms_relative.py`.
