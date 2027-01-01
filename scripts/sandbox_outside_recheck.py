@@ -55,6 +55,8 @@ def main():
     todo = [(s, q) for s in sets for q in sets[s]] + [("dev", (*o[:2], -1, o[2])) for o in dev]
     with cf.ProcessPoolExecutor(8) as ex:
         surf = list(ex.map(job, [q[3] for _, q in todo], chunksize=4))
+    taken = [t for t in O.features({"dev": [(*o[:2], -1, o[2]) for o in dev]})["dev"]]      # which takes the test refused; only this is taken from its code
+    first = len(todo) - len(dev)
     lib = np.array([s[2] for s, (w, _) in zip(surf, todo) if w == "69"])
     ragas = [q[0] for w, q in todo if w == "69"]
     none = np.array([s[2] for s, (w, _) in zip(surf, todo) if w == "dev"])
@@ -64,7 +66,9 @@ def main():
     for j, sec in enumerate((30, 60, 360)):
         refused = rec["TDMS, R"]["outside"][str(sec)]["refused"]
         val = {"A": [], "B": []}
-        for (w, q), s in zip(todo, surf):
+        for n, ((w, q), s) in enumerate(zip(todo, surf)):
+            if w == "dev" and taken[n - first][sec] is None:
+                continue
             near = {}
             for i, (g, y) in enumerate(zip(ragas, lib)):
                 if i != q[2]:
@@ -74,7 +78,7 @@ def main():
             val["A"].append((w, g1 == q[0], a / b))
             val["B"].append((w, g1 == q[0], a / min([b] + away)))
         base = sum(w != "dev" and ok and v <= O.R for w, ok, v in val["A"])
-        line = "%3d s  R names %d outside takes (recorded %d, %d refused there), %d right names (recorded %d)" % (
+        line = "%3d s  R names %d outside takes (recorded %d, %d refused), %d right names (recorded %d)" % (
             sec, sum(w == "dev" and v <= O.R for w, _, v in val["A"]), rec["TDMS, R"]["outside"][str(sec)]["named"], refused,
             base, sum(x[0] for x in rec["TDMS, R"]["ours"][str(sec)].values()))
         for k in "AB":
@@ -85,7 +89,7 @@ def main():
             line += "\n       %s: %d named, %d right (recorded %d, %d); with 10%% of right names lost %d of %d named" % (
                 k, sum(w == "dev" and v <= cut for w, _, v in val[k]), sum(w != "dev" and ok and v <= cut for w, ok, v in val[k]),
                 rec["calibrated"][k]["outside"][str(sec)]["named"], sum(x[0] for x in rec["calibrated"][k]["ours"][str(sec)].values()),
-                sum(w == "dev" and v <= at for w, _, v in val[k]), len(dev))
+                sum(w == "dev" and v <= at for w, _, v in val[k]), len(dev) - refused)
         print(line)
 
 

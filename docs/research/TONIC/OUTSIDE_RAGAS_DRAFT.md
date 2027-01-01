@@ -51,7 +51,8 @@ The singers of the 69 and the 25 are not matched against the outside clips, whic
 | Close relatives | Not decided by the researcher; defined in section 3 from an online list |
 
 ## 6. Result, development half (2027-01-02, run once): no rule meets the limits; the sealed half stays shut
-Run `Tonic results/run_20270102_001537_outside_dev`, commit `edae340`; every control passed. Recounted with separately written code (`scripts/sandbox_outside_recheck.py`): the same counts.
+Run `Tonic results/run_20270102_001537_outside_dev`, commit `edae340`; every control passed. Recounted with separately written code (`scripts/sandbox_outside_recheck.py`): the same counts for R, A and B.
+Not recounted: v1.4, v1.5.0, the 93-clip libraries and the carry-over check.
 
 **Outside ragas given a name** (always wrong; 5 to 95% over ragas):
 
@@ -93,10 +94,11 @@ Run `Tonic results/run_20270102_001537_outside_dev`, commit `edae340`; every con
 - **Which ragas:** for TDMS at full length relatives are named more often (32 of 120) than others (9 of 84); Begada and Gaula most (7 of 12 each). For v1.5.0 that divide is weaker (45 of 120, 28 of 84): it named all 12 Behag recordings and 7 of 12 in Varali.
 - **Complete recordings in the library** named more outside recordings (54) than the 69 alone (41), most as Bhairavi. This weighs against the preference for the complete version in `DATASET_V160_DRAFT.md` section 7. One comparison, no significance test.
 
-**Looked at after the result, so descriptive only:** if exactly 10% of R's right names may be lost, A names 10, 18 and 30 and B names 10, 17 and 23 of the 204 outside recordings (30 s, 60 s, full): 5%, 8 to 9%, 11 to 15%. So the two limits cannot be met together
+**Looked at after the result, so descriptive only:** if exactly 10% of R's right names may be lost, A names 10, 18 and 30 and B names 9, 17 and 23 of the 196, 203 and 204 outside takes (30 s, 60 s, full): 5%, 8 to 9%, 11 to 15%. So the two limits cannot be met together
 with these two rules, except perhaps at 30 s.
 
 **Limits.** 17 ragas, concert recordings, known Sa, published pitch. R's right names are the yardstick for the loss; against v1.5.0's right names A and B lose nothing at full length (the limit was not defined that way, and is not being redefined here).
 The development half is now seen.
 
 **For the researcher.** Three ways on: (1) accept about 20 to 25% fewer right names for 5% false names; (2) allow about 10 to 15% false names for 10% fewer right names; (3) look for a better rule on the development half. Each needs a new decision before the sealed half may be opened.
+For (1) that includes the carry-over check, which this text added and the researcher did not set: B exceeds 5% there at 30 s and at full length, A at every length. Cut-offs exist only for takes of 30 s, 60 s and 360 s; lengths between have none.
