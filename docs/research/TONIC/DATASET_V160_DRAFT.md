@@ -18,3 +18,8 @@ local files. Audio stays on `G:` (ADR-022). Kind of audio: raw stage microphone 
 - The 62 external recordings (seen before) are scored with both sets of models, as a reproduction and a second look, not a test.
 - **Reading:** more clips also change the margins' scale, so correct / wrong / UNKNOWN can move without better ranking; right raga first is the fairer figure. 69 inspected clips cannot
   show a small gain. No pass mark; adoption needs the researcher and an ADR.
+
+## 4. The enlarged dataset with BC and TDMS (rule written after section 2 was run, before this was)
+Section 2 uses the v1.5.0 comparison. The same question for BC and TDMS, since an average model and a nearest-clip library can react differently to added clips: right raga first on the 69 (leave-one-out, new
+recordings of the held-out clip's song left out) and on the 62 external recordings, with the 69 alone and with all 93. Controls: 48, 61, 64 and 46, 59, 58. Sign test of gained against lost. Descriptive; no choice of
+dataset follows from it alone. Script: `scripts/sandbox_v160_better.py`.
