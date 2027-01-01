@@ -114,3 +114,24 @@ Section 6b showed that a distance cut-off from full takes refuses every short on
 - **Useful** if, for the 69 at 30 and 60 s, more clips get the right name than are named with their raga removed, and on the 62 and the 25 fewer are named with the raga removed than v1.5.0 names (30 and 15), with at least as many right
   names as v1.5.0 (22 and 16). Otherwise it is recorded as failed, and no second variant is tried in this session.
 Script: `scripts/sandbox_tdms_relative.py`.
+
+### Section 9 result (2027-01-01, run once): useful by every condition set beforehand
+Run `Tonic results/run_20270101_190239_tdms_relative`; R = 0.755; control passed. Recomputed with separately written code: the same counts for the 69 in full, the 62 and the 25.
+
+| | Ratio rule: correct / wrong / UNKNOWN | Named with raga removed | v1.5.0: the same two |
+|---|---|---|---|
+| 69, full (R set here) | 47 / 1 / 21 | 21 of 69 | 33 / 4 / 32, 39 |
+| 69, first 120 s | 34 / 2 / 33 | 17 | not run |
+| 69, first 60 s | 34 / 2 / 33 | 15 | not run |
+| 69, first 30 s | 20 / 2 / 47 | 12 | not run |
+| 62 external (seen) | **48 / 1 / 13** | **16 of 62** | 22 / 3 / 37, 30 |
+| 25 new (seen) | **20 / 0 / 5** | **3 of 25** | 16 / 0 / 9, 15 |
+
+- **Observed:** about twice as many right names as v1.5.0 on the 62 and about half as many names for a removed raga, with one cut-off for all sources and lengths. The fixed cut-off T failed on both counts.
+- **Limits.** This is the third rule tried this day for unknown ragas (after section 4 and `UNKNOWN_RAGA.md`), and the 62 and 25 were already seen, though R was not set on them. Removing one of seven known ragas only
+  imitates an unknown raga. About one in four clips of a removed raga on the 62 is still named, most for Thodi (6 of 11). Short takes are cut from the same 69 studio and concert clips.
+- **Next:** freeze R and test it once on real outside ragas (work plan 2.1 and 2.2).
+
+## 10. The ratio rule with a wrong Sa and with 93 clips (rule written before it was run)
+R stays 0.755. **(a)** The 69 (held out), at 30 s, 60 s and in full, and the 62 in full, with the Sa of the clip moved by 0, +/-10, +/-20, +/-30 cents (mean of both directions): correct, wrong, UNKNOWN, and named with raga removed.
+**(b)** The 69 and the 62 with the library of 93 clips, new recordings of the held-out clip's song left out. Descriptive. A wrong Sa is dangerous if *wrong* names rise, harmless if only UNKNOWN does. Script: `scripts/sandbox_tdms_relative_more.py`.
