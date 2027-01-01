@@ -12,18 +12,9 @@ import sandbox_saraga_av_test as A
 import sandbox_tonic_common as T
 import v150_models as V
 from build_dataset_v140 import OUT_FEAT, OUT_MANIFEST, rows_of
+from sandbox_better_scores import ratio
 from sandbox_tdms_unknown import both, table, threshold
 from sandbox_tonic_test import _git_commit, _versions, stop
-
-
-def ratio(s, true, raga, S, skip=-1):
-    """((first, nearest / nearest of the second raga) with the clip's raga present, the same with it removed)."""
-    d = X.distances(s, S)
-    if skip >= 0:
-        d[skip] = np.inf
-    near = sorted((float(d[raga == g].min()), str(g)) for g in set(raga.tolist()))
-    gone = [x for x in near if x[1] != true]
-    return tuple((v[0][1], v[0][0] / v[1][0]) for v in (near, gone))
 
 
 def main():

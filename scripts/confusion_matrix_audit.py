@@ -210,58 +210,59 @@ def run_loo_cm(processed, label, per_raga_weights=None):
 
 
 # ── Main ────────────────────────────────────────────────────────────────────
-print("=" * 70)
-print("Loading features...")
-all_clips = load_clips()
+if __name__ == "__main__":                       # not on import: other scripts and the unit tests use the functions above
+    print("=" * 70)
+    print("Loading features...")
+    all_clips = load_clips()
 
-raga_counts = Counter(c["raga"] for c in all_clips)
-eligible    = {r for r, n in raga_counts.items() if n >= MIN_CLIPS}
-clips       = [c for c in all_clips if c["raga"] in eligible]
+    raga_counts = Counter(c["raga"] for c in all_clips)
+    eligible    = {r for r, n in raga_counts.items() if n >= MIN_CLIPS}
+    clips       = [c for c in all_clips if c["raga"] in eligible]
 
-print("Eligible clips: {} ({} ragas)".format(len(clips), len(eligible)))
+    print("Eligible clips: {} ({} ragas)".format(len(clips), len(eligible)))
 
-# Pre-compute features once
-processed = []
-for c in clips:
-    pcd, up, down = compute_features(c["cents"])
-    processed.append({"fname": c["fname"], "raga": c["raga"],
-                      "pcd": pcd, "up": up, "down": down})
+    # Pre-compute features once
+    processed = []
+    for c in clips:
+        pcd, up, down = compute_features(c["cents"])
+        processed.append({"fname": c["fname"], "raga": c["raga"],
+                          "pcd": pcd, "up": up, "down": down})
 
-# ── Scenario 1: Full 7-raga, uniform 0.8/0.2, no override (CANONICAL v1.3.2) ─
-c1, w1, u1, a1 = run_loo_cm(
-    processed,
-    "SCENARIO 1: 7 ragas, uniform 0.8/0.2, NO override (CANONICAL, v1.3.2)",
-    per_raga_weights=PER_RAGA_WEIGHTS
-)
+    # ── Scenario 1: Full 7-raga, uniform 0.8/0.2, no override (CANONICAL v1.3.2) ─
+    c1, w1, u1, a1 = run_loo_cm(
+        processed,
+        "SCENARIO 1: 7 ragas, uniform 0.8/0.2, NO override (CANONICAL, v1.3.2)",
+        per_raga_weights=PER_RAGA_WEIGHTS
+    )
 
-# ── Scenario 2: Full 7-raga, WITH Bhairavi override (RETIRED, historical) ──
-c2, w2, u2, a2 = run_loo_cm(
-    processed,
-    "SCENARIO 2: 7 ragas, WITH Bhairavi 0.5/0.5 override (RETIRED -- confirmed 0% decided for Bhairavi)",
-    per_raga_weights=PER_RAGA_WEIGHTS_RETIRED_BHAIRAVI_OVERRIDE
-)
+    # ── Scenario 2: Full 7-raga, WITH Bhairavi override (RETIRED, historical) ──
+    c2, w2, u2, a2 = run_loo_cm(
+        processed,
+        "SCENARIO 2: 7 ragas, WITH Bhairavi 0.5/0.5 override (RETIRED -- confirmed 0% decided for Bhairavi)",
+        per_raga_weights=PER_RAGA_WEIGHTS_RETIRED_BHAIRAVI_OVERRIDE
+    )
 
-# ── Scenario 3: 5-raga, Bhairavi + Abhogi excluded ─────────────────────────
-exclude      = {"Bhairavi", "Abhogi"}
-proc_5raga   = [c for c in processed if c["raga"] not in exclude]
-c3, w3, u3, a3 = run_loo_cm(
-    proc_5raga,
-    "SCENARIO 3: 5 ragas, Bhairavi + Abhogi excluded (upper-bound stable ragas)",
-    per_raga_weights={}
-)
+    # ── Scenario 3: 5-raga, Bhairavi + Abhogi excluded ─────────────────────────
+    exclude      = {"Bhairavi", "Abhogi"}
+    proc_5raga   = [c for c in processed if c["raga"] not in exclude]
+    c3, w3, u3, a3 = run_loo_cm(
+        proc_5raga,
+        "SCENARIO 3: 5 ragas, Bhairavi + Abhogi excluded (upper-bound stable ragas)",
+        per_raga_weights={}
+    )
 
-# ── Comparison summary ──────────────────────────────────────────────────────
-print()
-print("=" * 70)
-print("SUMMARY COMPARISON")
-print("=" * 70)
-print("  {:<52} {:>7} {:>6} {:>6} {:>8}".format(
-    "Scenario", "Correct", "Wrong", "Unk", "Acc"))
-print("  " + "-" * 82)
-for label, c, w, u, a in [
-    ("1. 7-raga, uniform 0.8/0.2, NO override (CANONICAL)", c1, w1, u1, a1),
-    ("2. 7-raga, WITH Bhairavi 0.5/0.5 override (RETIRED)",  c2, w2, u2, a2),
-    ("3. 5-raga, Bhairavi+Abhogi excluded",       c3, w3, u3, a3),
-]:
-    print("  {:<52} {:>7} {:>6} {:>6}  {:>6.1f}%".format(label, c, w, u, a * 100))
-print()
+    # ── Comparison summary ──────────────────────────────────────────────────────
+    print()
+    print("=" * 70)
+    print("SUMMARY COMPARISON")
+    print("=" * 70)
+    print("  {:<52} {:>7} {:>6} {:>6} {:>8}".format(
+        "Scenario", "Correct", "Wrong", "Unk", "Acc"))
+    print("  " + "-" * 82)
+    for label, c, w, u, a in [
+        ("1. 7-raga, uniform 0.8/0.2, NO override (CANONICAL)", c1, w1, u1, a1),
+        ("2. 7-raga, WITH Bhairavi 0.5/0.5 override (RETIRED)",  c2, w2, u2, a2),
+        ("3. 5-raga, Bhairavi+Abhogi excluded",       c3, w3, u3, a3),
+    ]:
+        print("  {:<52} {:>7} {:>6} {:>6}  {:>6.1f}%".format(label, c, w, u, a * 100))
+    print()

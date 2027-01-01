@@ -23,7 +23,6 @@ import sandbox_external_common as E
 import sandbox_tonic_common as T
 import v150_models as V
 from build_dataset_v140 import OUT_FEAT, OUT_MANIFEST, rows_of
-from sandbox_tonic_test import _git_commit, _versions, stop
 
 SPLIT = os.path.join(T.ROOT, "docs", "benchmark", "outside_ragas_split.csv")
 FINAL = os.path.join(T.ROOT, "docs", "benchmark", "outside_rule_final.json")
@@ -32,6 +31,10 @@ R = 0.7549                                              # run_20270101_190239_td
 MAX_NAMED, MAX_LOSS = .05, .10                          # the researcher's limits, 2027-01-02
 RECORDED = {"69": {30: [20, 2, 47], 60: [34, 2, 33], 360: [47, 1, 21]}, "62": {360: [48, 1, 13]}, "25": {360: [20, 0, 5]}}
 RECORDED_V150 = {"69": [33, 4, 32], "62": [22, 3, 37], "25": [16, 0, 9]}
+
+
+def stop(msg):
+    raise SystemExit("STOP: " + msg)
 
 
 def published(path):
@@ -47,13 +50,13 @@ def published(path):
 def take(job):
     """One recording -> {length: None if refused, else (features v1.5.0, features v1.4, surface, passes the three-note check)}.
     Refused: the two limits the recorded tests used.  The beta's three-note check is only counted: published pitch rarely holds one 10-cent step long enough."""
-    key, src = job
+    key, src, lengths = job
     f0, voiced, sa = src if isinstance(src, tuple) else (None, None, None)
     if f0 is None:
         f0, sa = published(src)
         voiced = ~np.isnan(f0)
     out = {}
-    for sec in LENGTHS:
+    for sec in lengths:
         k = None if sec == 360 else 1 + int(sec * 22050) // 512
         keep, c = T.gate_repaired(f0[:k], sa, voiced[:k])
         g = c[keep]
@@ -119,9 +122,9 @@ def interval(named, ragas):
     return [round(float(q), 3) for q in np.percentile(k[i].sum(1) / np.maximum(n[i].sum(1), 1), (5, 95))]
 
 
-def features(sets):
+def features(sets, lengths=LENGTHS):
     """{set: [take() result]} in parallel."""
-    jobs = [((s, i), q[3]) for s, Q in sets.items() for i, q in enumerate(Q)]
+    jobs = [((s, i), q[3], lengths) for s, Q in sets.items() for i, q in enumerate(Q)]
     with cf.ProcessPoolExecutor(8) as ex:
         got = dict(ex.map(take, jobs, chunksize=4))
     return {s: [got[s, i] for i in range(len(Q))] for s, Q in sets.items()}
@@ -233,6 +236,7 @@ def final_rule():
 
 
 def main(mode):
+    from sandbox_tonic_test import _git_commit, _versions       # here: its imports read the local feature cache, which a fresh checkout lacks
     t0 = time.time()
     rule = final_rule() if mode == "sealed" else None
     lib, sets = Library(), known()

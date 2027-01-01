@@ -48,7 +48,7 @@ class MelodySurface(unittest.TestCase):
         self.assertAlmostEqual(X.distances(s, np.sqrt(s).ravel()[None])[0], 0, 9)
 
     def test_ratio_uses_the_second_raga_not_the_second_clip(self):
-        from sandbox_tdms_relative import ratio
+        from sandbox_better_scores import ratio
         roots = np.sqrt(np.array([[.7, .3], [.69, .31], [.2, .8]]))
         raga = np.array(["a", "a", "b", "c"])
         here, gone = ratio(np.array([.7, .3]), "b", raga, np.vstack([roots, np.sqrt([[.1, .9]])]), skip=0)

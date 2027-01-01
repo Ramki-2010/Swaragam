@@ -50,6 +50,16 @@ def distances(x, roots):
     return -np.log(np.maximum(roots @ np.sqrt(x).ravel(), 1e-300))
 
 
+def ratio(s, true, raga, S, skip=-1):
+    """((first, nearest / nearest of the second raga) with the clip's raga present, the same with it removed)."""
+    d = distances(s, S)
+    if skip >= 0:
+        d[skip] = np.inf
+    near = sorted((float(d[raga == g].min()), str(g)) for g in set(raga.tolist()))
+    gone = [x for x in near if x[1] != true]
+    return tuple((v[0][1], v[0][0] / v[1][0]) for v in (near, gone))
+
+
 def dataset():
     """(raga array, v1.5.0 features, sqrt surfaces) of the 69 clips."""
     data, S = V.clips(), []
