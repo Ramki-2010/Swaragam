@@ -37,7 +37,7 @@ from sandbox_v150_robustness import GROUPS, answer, score as v150_score
 from sandbox_v160_growth import OLD_SONG
 
 WINDOW = B.MAX_DURATION_SEC
-WORKERS = 8
+WORKERS = 12
 PARTS = os.path.join(T.ROOT, "pcd_results", "saraga_av_full")
 OUT = os.path.join(T.ROOT, "pcd_results", "features_v16_full")
 NEW_MANIFEST = os.path.join(T.ROOT, "docs", "benchmark", "manifest_v160_full_candidate.csv")
@@ -160,6 +160,25 @@ def both_lengths():
     return out
 
 
+def external():
+    """sandbox_better_scores.external(), same numbers; each recording is read once and the zip file's contents list once, not hundreds of times."""
+    import contextlib
+    import functools
+    import types
+    import zipfile
+
+    import sandbox_external_common as E
+    read, module = E.read, E.zipfile
+    with zipfile.ZipFile(E.ZIP) as z:
+        E.zipfile, E.read = types.SimpleNamespace(ZipFile=lambda path: contextlib.nullcontext(z)), functools.lru_cache(2)(lambda p: read(dict(path=p)))
+        cached = E.read
+        E.read = lambda e: cached(e["path"])
+        try:
+            return X.external()
+        finally:
+            E.zipfile, E.read = module, read
+
+
 def judge(x, s, true, raga, F, S, use, names, cut):
     """One clip against one library: {method: (outcome, first, lead of the true raga, named with it removed)}."""
     out = {}
@@ -193,7 +212,7 @@ def score():
     if len(song) != 93 or [r["clip"] for r, _ in clips() if r["source_group"] == "saraga_av"] != [c for c in both["complete"] if c not in CONTRADICTED]:
         stop("the 24 added recordings are not those of the candidate")
     Q69 = [(raga[i], [f[i] for f in F], S[i].reshape(X.BINS, X.BINS) ** 2, i) for i in range(n)]
-    Q62 = [(*x, -1) for x in X.external()]
+    Q62 = [(*x, -1) for x in external()]
     runs = {}
     for lib, (g, f, s) in libs.items():
         for what, Q in (("69", Q69), ("62", Q62)):
