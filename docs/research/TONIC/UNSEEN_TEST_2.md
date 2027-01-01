@@ -6,7 +6,8 @@ dataset. They are unseen only once, so they are **tested first and added afterwa
 
 ## 1. Data
 Saraga Audiovisual, Zenodo record 17405610, CC BY-NC 4.0 as stated there. Audio on `G:\Swaragam\Datasets\Audio\saraga_audiovisual\` with source, size, CRC and SHA-256 per
-file; never in the repository (ADR-022). All recordings whose published metadata names exactly one of our seven ragas under the spelling we use: 26.
+file; never in the repository (ADR-022). The test reads the first 365 s of each file (`first_6_min/`, fetched first because the complete files take hours); the
+extractor and the drone method use 360 s. The complete files, when there, must start with the same samples. All recordings whose published metadata names exactly one of our seven ragas under the spelling we use: 26.
 - **Left out now, 1:** *Sri Vishwanatham Bhaje* (S Pavani), labelled Bhairavi. It is a garland of fourteen ragas
   ([discussion and text](https://gayathrigirish.blogspot.com/2009/07/shri-vishvanatham-bhajeham-part-1.html)), so one label cannot be right. **25 remain.**
 - The other raga labels are Saraga's. Most were not checked against a second source; none will be dropped after scoring.
@@ -16,10 +17,12 @@ file; never in the repository (ADR-022). All recordings whose published metadata
 
 ## 2. Preparation (no raga score; its output is read before scoring)
 - **Sa:** the frozen drone method (`DRONE_METHOD.md` section 1, all its development recordings) on the first 360 s of the **full mix**. Settled at margin 0.20 or more. **Unsettled recordings
-  are left out and listed**, not guessed. Two recordings of one singer should have the same Sa; disagreements are reported.
+  are left out and listed**, not guessed. Two recordings of one singer should have the same Sa; a difference over 50 cents is
+  reported and changes nothing, since either value may be the wrong one.
 - **Pitch:** the separate voice track, first 360 s, as `beta_recognize.extract`. It is a stage microphone track, so other instruments may be audible; it is not cleaned.
 - **Gate:** repaired gate; under 200 steady frames or under 5% kept counts as *refused*, as in the dataset build.
-- **Same recording as one of ours:** best-aligned melody share of 0.5 or more stops the test for that recording. Known copies gave 0.607 or more and others 0.378 or less.
+- **Same recording as one of ours:** best-aligned melody share of 0.5 or more stops the test for that recording. Known copies gave 0.607 or more and others 0.378 or less;
+  different clips within our 69 reach 0.476, so a hit is looked at before it is left out.
 
 ## 3. Scoring, once, on all prepared recordings
 - **Arm 1:** the saved v1.5.0 models (`v150_models.load()`). **Arm 2:** the v1.4 models the home beta uses, its own path. Margins 0.001 / 0.003. None of the 25 is in a model.

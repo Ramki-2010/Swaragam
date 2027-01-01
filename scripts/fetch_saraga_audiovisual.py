@@ -6,6 +6,7 @@ Files go to G:/Swaragam/Datasets/Audio/saraga_audiovisual/ (never into the repos
 
     python scripts/fetch_saraga_audiovisual.py --list      what the archive holds for these ragas; downloads nothing but its index
     python scripts/fetch_saraga_audiovisual.py             fetches the voice track and the full mix of each; can be stopped and started again
+    python scripts/fetch_saraga_audiovisual.py --heads     first 365 s of each, into first_6_min/ (all that our extractor reads)
 """
 import argparse
 import concurrent.futures as cf
@@ -15,6 +16,7 @@ import io
 import json
 import os
 import re
+import struct
 import time
 import unicodedata
 import urllib.request
@@ -99,9 +101,34 @@ def wanted():
     return sorted(out, key=lambda r: (r["raga"], r["singer"], r["folder"]))
 
 
+def head(job):
+    """First 365 s of one entry as a valid WAV: the same samples, with the two length fields of the header changed."""
+    entry, path = job
+    if os.path.exists(path):
+        return path
+    with zipfile.ZipFile(io.BufferedReader(Remote(4 << 20), 1 << 20)) as z, z.open(entry) as src:
+        b = src.read(1 << 16)
+        f, d = b.index(b"fmt "), b.index(b"data")
+        rate, align = struct.unpack("<I", b[f + 16:f + 20])[0] // 1, struct.unpack("<H", b[f + 20:f + 22])[0]
+        size = min(365 * (rate - rate % align), struct.unpack("<I", b[d + 4:d + 8])[0])
+        while len(b) < d + 8 + size and (x := src.read(1 << 20)):
+            b += x
+    b = b[:d + 8 + size]
+    b = b[:4] + struct.pack("<I", len(b) - 8) + b[8:d + 4] + struct.pack("<I", len(b) - d - 8) + b[d + 8:]
+    with open(path + ".part", "wb") as fh:
+        fh.write(b)
+    os.replace(path + ".part", path)
+    return path
+
+
+def name_of(r, i):
+    return "%s__%s__%s__%s" % (r["raga"], plain(r["singer"]), plain(r["folder"]), re.sub(r"[^\w.-]", "_", os.path.basename(i.filename)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--heads", action="store_true")
     a = ap.parse_args()
     z = zipfile.ZipFile(io.BufferedReader(Remote(), 1 << 20))
     audio = [i for i in z.infolist() if not i.is_dir() and "__MACOSX" not in i.filename]
@@ -116,6 +143,23 @@ def main():
         print("to fetch: %.2f GB" % (sum(i.compress_size for r in rows for i in r["take"]) / 1e9))
         return
     os.makedirs(OUT, exist_ok=True)
+    if a.heads:
+        folder = os.path.join(OUT, "first_6_min")
+        os.makedirs(folder, exist_ok=True)
+        jobs = [(r, i, os.path.join(folder, name_of(r, i))) for r in rows for i in r["take"]]
+        with cf.ProcessPoolExecutor(5) as ex:
+            for k, p in enumerate(ex.map(head, [(i.filename, p) for _, i, p in jobs]), 1):
+                print("%d of %d  %s" % (k, len(jobs), ascii(os.path.basename(p))), flush=True)
+        with open(os.path.join(folder, "fetched.csv"), "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow("file,raga,singer,title,lead,entry,bytes,sha256,source,licence".split(","))
+            for r, i, p in jobs:
+                with open(p, "rb") as f:
+                    b = f.read()
+                w.writerow([os.path.basename(p), r["raga"], r["singer"], r["title"], r["lead"], i.filename, len(b), hashlib.sha256(b).hexdigest(),
+                            "zenodo 17405610", "CC BY-NC 4.0"])
+        print("DONE heads: %d files" % len(jobs))
+        return
     table = os.path.join(OUT, "fetched.csv")
     done = {}
     if os.path.exists(table):
@@ -125,7 +169,7 @@ def main():
         for i in r["take"]:
             if i.filename in done:
                 continue
-            name = "%s__%s__%s__%s" % (r["raga"], plain(r["singer"]), plain(r["folder"]), re.sub(r"[^\w.-]", "_", os.path.basename(i.filename)))
+            name = name_of(r, i)
             path, t, h = os.path.join(OUT, name), time.time(), hashlib.sha256()
             with z.open(i) as src, open(path + ".part", "wb") as dst:         # zipfile checks the CRC at the end
                 while b := src.read(1 << 20):

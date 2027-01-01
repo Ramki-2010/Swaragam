@@ -2,7 +2,7 @@
 Is fast_pyin.pyin bit-identical to librosa.pyin?  Writes nothing; exits non-zero on the first difference.
 
 1. Viterbi alone on random and awkward inputs (ties, moves that need the fallback), against librosa's own function.
-2. All 69 clips from audio, against the stored f0 and voiced_flag, which librosa.pyin made.
+2. The 68 clips that have a local file from audio, against the stored f0 and voiced_flag, which librosa.pyin made.
 """
 import concurrent.futures as cf
 import os
@@ -52,6 +52,8 @@ def one(job):
 def main():
     viterbi_cases()
     jobs = [(c["seed_file"], c["f0"], c["voiced"]) for c in T.load_clips() if c["seed_file"]]      # one clip has no seed file
+    if len(jobs) != 68:
+        sys.exit("STOP: expected 68 clips, have %d" % len(jobs))
     bad, took, audio = [], 0, 0
     with cf.ProcessPoolExecutor(8) as ex:
         for name, same, sec, length in ex.map(one, jobs):

@@ -24,6 +24,7 @@ from fetch_saraga_audiovisual import OUT as AUDIO
 from sandbox_external_common import HOP, LAG_MIN, STEP, onehot
 from sandbox_tonic_test import _git_commit, _versions, stop
 
+HEADS = os.path.join(AUDIO, "first_6_min")                         # the first 365 s of each; the extractor and drone method read 360
 CACHE = os.path.join(T.ROOT, "pcd_results", "saraga_av")          # gitignored; Sa values stay local
 TABLE = os.path.join(CACHE, "prepared.csv")
 LEFT_OUT = "Sri VIshwanatham Bhaje"                               # fourteen ragas
@@ -35,10 +36,15 @@ SAME = 0.5
 def recordings():
     """[(clip name, voice row, mix row)] of the 25, every file's hash checked."""
     by = {}
-    for r in rows_of(os.path.join(AUDIO, "fetched.csv")):
-        by.setdefault((r["raga"], r["singer"], r["title"]), {})["voice" if "vocal" in r["entry"].lower() else "mix"] = r
+    for r in rows_of(os.path.join(HEADS, "fetched.csv")):
+        x, slot = by.setdefault((r["raga"], r["singer"], r["title"]), {}), "voice" if "vocal" in r["entry"].split("/")[-1].lower() else "mix"
+        if slot in x:
+            stop("two %s files: %s" % (slot, r["entry"]))
+        x[slot] = r
     if len(by) != 26 or any(len(v) != 2 for v in by.values()):
         stop("expected 26 recordings with a voice track and a mix each, have %s" % sorted(map(len, by.values())))
+    if sum(k[2] != LEFT_OUT for k in by) != 25 or sum((k[0], k[2]) in REPEATED for k in by) != 5:
+        stop("the left-out piece or the 5 repeated songs were not found by title")
     return [("%s__%s" % tuple(x["voice"]["file"].split("__")[1:3]), x["voice"], x["mix"]) for k, x in sorted(by.items()) if k[2] != LEFT_OUT]
 
 
@@ -46,13 +52,13 @@ def work(job):
     name, voice, mix = job
     for r in (voice, mix):
         h = hashlib.sha256()
-        with open(os.path.join(AUDIO, r["file"]), "rb") as fh:
+        with open(os.path.join(HEADS, r["file"]), "rb") as fh:
             while b := fh.read(1 << 20):
                 h.update(b)
         if h.hexdigest() != r["sha256"]:
             raise RuntimeError("STOP: file changed: " + r["file"])
-    f0, voiced = B.extract(os.path.join(AUDIO, voice["file"]))
-    return f0, voiced, D.profile((name, os.path.join(AUDIO, mix["file"])))[1]
+    f0, voiced = B.extract(os.path.join(HEADS, voice["file"]))
+    return f0, voiced, D.profile((name, os.path.join(HEADS, mix["file"])))[1]
 
 
 def nearest(f0):
@@ -71,7 +77,7 @@ def nearest(f0):
 def committed():
     g = lambda *a: subprocess.run(["git", "-C", T.ROOT, *a], capture_output=True, text=True).stdout.splitlines()
     mine = ["docs/research/TONIC/UNSEEN_TEST_2.md", "scripts/sandbox_saraga_av_test.py"]
-    if [x for x in g("status", "--porcelain", "--", *mine, "scripts") if not x.startswith("??")] or len(g("ls-files", "--", *mine)) != 2:
+    if [x for x in g("status", "--porcelain", "--", *mine, "scripts", "docs") if not x.startswith("??")] or len(g("ls-files", "--", *mine)) != 2:
         stop("rules or scripts not committed")
 
 
@@ -101,10 +107,13 @@ def prepare():
         w = csv.DictWriter(fh, list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    for s in {r["singer"] for r in rows}:
+    for s in sorted({r["singer"] for r in rows}):
         x = [r for r in rows if r["singer"] == s]
+        if len(x) > 2:
+            stop("more than two recordings of " + s)
         if len(x) == 2:
             print("same singer, Sa apart by %4.0f cents: %s" % (abs(float(T.fold(1200 * np.log2(float(x[0]["sa"]) / float(x[1]["sa"]))))), s))
+    print("not settled, left out:", [r["clip"] for r in rows if not r["settled"]])
     print("repeated songs %d of 5; settled %d of %d; possible copies: %s" % (sum(r["repeated"] for r in rows), sum(r["settled"] for r in rows), len(rows),
                                                                       [r["clip"] for r in rows if r["match"] >= SAME]))
 
@@ -120,7 +129,11 @@ def score():
     if any("saraga_av_test" in x for x in os.listdir(T.RESULTS)):
         stop("already scored; this test is run once")
     rows = [r for r in rows_of(TABLE) if r["settled"] == "True" and float(r["match"]) < SAME]
+    left = [r["clip"] for r in rows_of(TABLE) if r["clip"] not in {x["clip"] for x in rows}]
+    print("left out:", left)
     new, old = V.load(), B.load_models()
+    d = os.path.join(T.RESULTS, time.strftime("run_%Y%m%d_%H%M%S_saraga_av_test"))
+    os.makedirs(d)                                  # before any score is shown: a crash does not allow a second run
     out = []
     for r in rows:
         with np.load(os.path.join(CACHE, r["clip"] + ".npz")) as d:
@@ -147,10 +160,8 @@ def score():
             print("%-6s %-20s correct/wrong/UNKNOWN/refused %s, right raga first %d of %d (95%% %.0f-%.0f%%)" % (arm, what, n, k, len(x), 100 * lo, 100 * hi))
         res[arm + " per raga"] = {g: [sum(r[arm + " first"] == g for r in out if r["raga"] == g), sum(r["raga"] == g for r in out)] for g in sorted(new)}
         print("       right raga first of n:", res[arm + " per raga"])
-    d = os.path.join(T.RESULTS, time.strftime("run_%Y%m%d_%H%M%S_saraga_av_test"))
-    os.makedirs(d)
     with open(os.path.join(d, "result.json"), "w", encoding="utf-8") as fh:
-        json.dump(dict(summary=res, clips=out, commit=_git_commit(), versions=_versions()), fh, indent=1, default=str)
+        json.dump(dict(summary=res, clips=out, left_out=left, commit=_git_commit(), versions=_versions()), fh, indent=1, default=str)
     print("artifacts:", d)
 
 

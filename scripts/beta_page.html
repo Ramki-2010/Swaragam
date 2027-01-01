@@ -62,7 +62,7 @@ footer{margin-top:3rem}
 <div class="caps">Carnatic music &middot; Research &middot; Technology</div></header>
 
 <p class="lede">Sing a little. See which raga it sounds closest to.</p>
-<p class="note">Beta test: it knows only Abhogi, Bhairavi, Kalyani, Mohanam, Saveri, Shankarabharanam and Thodi. Results can be wrong.<br>Your recordings are not kept.</p>
+<p class="note">Beta test: it knows only Abhogi, Bhairavi, Kalyani, Mohanam, Saveri, Shankarabharanam and Thodi. It cannot tell when you sing any other raga, and may still give one of these names. Even for these seven it can be wrong.<br>Your recordings are not kept.</p>
 
 <div class="rule"><i></i></div>
 <section>
@@ -110,8 +110,8 @@ $('saf').onchange=async()=>{const mine=++turn;sa=null;ready();const f=chose('saf
 $('songf').onchange=()=>{show('result');chose('songf','songn','songp');ready()};
 $('go').onclick=async()=>{busy=true;ready();const say=(...p)=>show('result',...p);
  try{const m=await run('recognise?sa='+sa,$('songf').files[0],x=>say(...wave(x)));
-  if(m.status==='named')say(el('span','caps','Sounds like'),el('span','raga',m.raga));
-  else if(m.status==='cant_tell')say(el('span','raga','Not sure'),el('span','name','The top matches are too close to choose. Nearest: '+m.ranking[0][0]+' (not a result).'));
+  if(m.status==='named')say(el('span','caps','Closest of the seven'),el('span','raga',m.raga),el('span','name','Not a confirmation. If you sang any other raga, this name is wrong.'));
+  else if(m.status==='cant_tell')say(el('span','raga','Not sure'),el('span','name','The top matches are too close to choose. Nearest of the seven: '+m.ranking.slice(0,3).map(x=>x[0]).join(', ')+'. This is not a result.'));
   else say(el('span','','Could not use this recording: '+m.reason))}
  catch(e){say(el('span','','That did not work: '+e.message))}
  busy=false;ready()};
