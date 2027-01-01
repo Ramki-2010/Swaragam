@@ -32,7 +32,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 MODELS = os.path.join(T.ROOT, "pcd_results", "beta_models", FEATURE_VERSION_V140)
 NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 MIN_FRAMES, MIN_GATING = 200, 0.05          # the limits build_dataset_v140.py uses
-# Fewest notes in any Carnatic raga (Balamuralikrishna's three-note ragas): a definition, not a tuned figure.  It stops held
+# Fewest notes in any Carnatic raga (M. Balamuralikrishna's three-note ragas; secondary source, Wikipedia): a definition, not a tuned figure.  It stops held
 # notes, which the scoring would name.  Passing it does not show that the input is a raga: glides and random notes pass.
 MIN_NOTES = 3
 

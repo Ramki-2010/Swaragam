@@ -12,6 +12,7 @@ import argparse
 import concurrent.futures as cf
 import csv
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -39,7 +40,7 @@ def fetch(url, first=None, last=None, tries=6):
                 b = r.read()
             if first is None or len(b) == last - first + 1:
                 return b
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             print("  retry after %s" % e, flush=True)
         time.sleep(5 * 2 ** k)
     raise SystemExit("STOP: download failed: " + url)

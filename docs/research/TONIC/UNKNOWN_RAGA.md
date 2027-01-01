@@ -3,7 +3,7 @@
 **Written 2027-01-01, before the rule was computed.** Cause: `ROBUSTNESS_CHECKS.md` C (39 of 69 clips named although their raga was removed). Run under the researcher's
 general go-ahead; nothing is adopted. Script: `scripts/sandbox_v150_typicality.py`.
 
-**Known beforehand (an exploratory look the same day, all 69 clips):** score, margin and relative margin do not separate present from absent ragas (AUC 0.43-0.45); the
+**Known beforehand (an exploratory look the same day, all 69 clips, one-off by an agent, no script kept):** score, margin and relative margin do not separate present from absent ragas (AUC 0.43-0.45); the
 Bhattacharyya distance between the clip's histogram and the winning model does, moderately (0.72). So arm B below was chosen partly on these clips.
 
 ## Rule (no number to tune)

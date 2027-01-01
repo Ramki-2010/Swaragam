@@ -37,7 +37,7 @@ Run `Tonic results/run_20270101_182131_v150_robustness`, rules and script commit
 either 32/4/33, 48, all inside the random-removal range (either: 32-34 / 3-4 / 31-34, first 46-49). Limits: for 12 clips too few other clips were left
 for an equal control, 20 songs are unknown, and the singer part rests on 6 to 10 clips. It does not show the score is free of leakage.
 
-**B. Shorter takes name less and get the first place wrong more often (observed).** On the same 61 clips of 240 s or more:
+**B. Every shortened take names fewer clips than the full one, without a steady trend, and the shortest put the right raga first less often (observed).** On the same 61 clips of 240 s or more:
 
 | First seconds | correct / wrong / UNKNOWN | right raga first |
 |---|---|---|

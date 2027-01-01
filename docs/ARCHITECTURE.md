@@ -248,7 +248,8 @@ but its Ga2 is not in Kalyani. Its parent is Kharaharapriya, which is not among 
 Absent-swara penalty is a proven dead end (L-046: gamakas leak Pa/Ni energy
 into Abhogi clips, making binary detection unreliable). Swara energy-ratio
 scoring was also tested and rejected (ADR-014 / L-050). Q-001A (2026-07)
-confirmed the representation itself is adequate for Abhogi (no evidence of
+was read as showing the representation adequate for Abhogi (corrected 2026-12-24:
+inconclusive by its own rule; no evidence of
 degradation vs easy ragas), so the path forward is phrase-level / sequence
 features -- pursued under Q-001B with candidates discovered from data, not
 assumed.

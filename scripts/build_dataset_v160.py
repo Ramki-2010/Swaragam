@@ -37,7 +37,7 @@ def main():
     from sandbox_saraga_av_test import CACHE, SAME, TABLE
     if os.path.exists(OUT) or os.path.exists(MANIFEST):
         raise SystemExit("STOP: output already exists; never overwritten")
-    if not any("saraga_av_test" in x for x in os.listdir(T.RESULTS)):
+    if not any(os.path.exists(os.path.join(T.RESULTS, x, "result.json")) for x in os.listdir(T.RESULTS) if "saraga_av_test" in x):
         raise SystemExit("STOP: the recordings are tested before they are added")
     V.clips()                                                   # v1.4.0 intact, or stop
     old = [dict(r, feature_dir="features_v14") for r in rows_of(OUT_MANIFEST)]

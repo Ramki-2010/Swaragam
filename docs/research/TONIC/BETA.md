@@ -48,6 +48,8 @@ Accuracy on home recordings is not established.
 
 **One held note can get a raga name (observed):** on the test page, a computer-generated tone a fifth above the Sa
 was answered "Mohanam". The scoring has no check that the input is a melody. One occurrence; not studied.
+**Update 2027-01-01:** a take with fewer than 3 different steady notes is now refused (a definition, not a tuned figure), so held notes are no longer named.
+Glides and random notes still pass. Analysis is about 8 times faster with identical pitch (`scripts/fast_pyin.py`), and the page says it knows only seven ragas.
 
 The same v1.4.0 models were tested on 62 unseen recordings with published pitch and Sa (`UNSEEN_TEST.md`). That
 test did not use this audio path or `measure_sa`.

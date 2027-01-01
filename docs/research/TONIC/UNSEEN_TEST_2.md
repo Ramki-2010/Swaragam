@@ -24,10 +24,12 @@ extractor and the drone method use 360 s. The complete files, when there, must s
 - **Pitch:** the separate voice track, first 360 s, as `beta_recognize.extract`. It is a stage microphone track, so other instruments may be audible; it is not cleaned.
 - **Gate:** repaired gate; under 200 steady frames or under 5% kept counts as *refused*, as in the dataset build.
 - **Same recording as one of ours:** best-aligned melody share of 0.5 or more stops the test for that recording. Known copies gave 0.607 or more and others 0.378 or less;
-  different clips within our 69 reach 0.476, so a hit is looked at before it is left out.
+  different clips within our 69 reach 0.476, a hit is left out and named in the output, so that it can be looked at.
 
 ## 3. Scoring, once, on all prepared recordings
-- **Arm 1:** the saved v1.5.0 models (`v150_models.load()`). **Arm 2:** the v1.4 models the home beta uses, its own path. Margins 0.001 / 0.003. None of the 25 is in a model.
+- **Arm 1:** the saved v1.5.0 models (`v150_models.load()`). **Arm 2:** the v1.4 models the home beta uses, its own path. Margins 0.001 / 0.003. None of the 25 is in a model. The beta's path
+  also refuses takes with fewer than 3 different steady notes; arm 1 does not.
+- **Arms 3 and 4, added later the same day, still before any score:** BC and TDMS of `BETTER_SCORES.md`, with its reading (section 2, item 2). Right raga first only; they have no UNKNOWN rule.
 - Reported: correct / wrong / UNKNOWN / refused, right raga first with a 95% Wilson interval, per raga, and the same without the 5 repeated songs, and without *Gati Neeye*.
 - **No pass mark, and no adoption decision follows.** With 25 or fewer, two or three from a raga, it can show a large failure, not a small difference. Per-raga figures are anecdotes.
 - Afterwards these recordings are seen: later choices must not be tuned on them and then reported on them.

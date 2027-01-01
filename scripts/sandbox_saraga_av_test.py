@@ -1,5 +1,5 @@
 """
-v1.5.0 and the beta's v1.4 models on Saraga Audiovisual recordings.  Rules: docs/research/TONIC/UNSEEN_TEST_2.md.
+v1.5.0, the beta's v1.4 models, and the two scores of BETTER_SCORES.md on Saraga Audiovisual recordings.  Rules: docs/research/TONIC/UNSEEN_TEST_2.md.
 
     python scripts/sandbox_saraga_av_test.py prepare    Sa, pitch, overlap with our clips; no raga score
     python scripts/sandbox_saraga_av_test.py score      once
@@ -16,6 +16,7 @@ import time
 import numpy as np
 
 import beta_recognize as B
+import sandbox_better_scores as X
 import sandbox_tonic_common as T
 import sandbox_tonic_drone as D
 import v150_models as V
@@ -133,35 +134,46 @@ def score():
     left = [r["clip"] for r in rows_of(TABLE) if r["clip"] not in {x["clip"] for x in rows}]
     print("left out:", left)
     new, old = V.load(), B.load_models()
+    raga, F, S = X.dataset()
+    names = sorted(set(raga.tolist()))
     d = os.path.join(T.RESULTS, time.strftime("run_%Y%m%d_%H%M%S_saraga_av_test"))
     os.makedirs(d)                                  # before any score is shown: a crash does not allow a second run
     out = []
     for r in rows:
-        with np.load(os.path.join(CACHE, r["clip"] + ".npz")) as d:
-            f0, voiced = d["f0"], d["voiced_flag"]
+        with np.load(os.path.join(CACHE, r["clip"] + ".npz")) as z:
+            f0, voiced = z["f0"], z["voiced_flag"]
         sa = float(r["sa"])
         keep, c = T.gate_repaired(f0, sa, voiced)
         ok = keep.sum() >= V.MIN_FRAMES and keep.sum() / max(voiced.sum(), 1) >= B.MIN_GATING
         a = V.score(c[keep], new) if ok else None
         b = B.recognise_pitch(f0, voiced, sa, old)
+        two = X.firsts(V.features(c[keep]), X.surface(f0, voiced, sa), raga, F, S, np.ones(len(raga), bool), names) if ok else {}
         rec = dict(clip=r["clip"], raga=r["raga"], repeated=r["repeated"] == "True")
         for arm, x in (("v1.5.0", a), ("v1.4", b if "ranking" in b else None)):
             first = x["ranking"][0][0] if x else "-"
             rec[arm] = "refused" if not x else "unknown" if x["tier"] == "UNKNOWN" else "correct" if first == r["raga"] else "wrong"
             rec[arm + " first"], rec[arm + " margin"] = first, round(x["margin"], 5) if x else None
+        if ok and two["v1.5.0"][0] != rec["v1.5.0 first"]:
+            stop("the two v1.5.0 scorers disagree on " + r["clip"])
+        for arm in ("BC", "TDMS"):
+            rec[arm + " first"] = two[arm][0] if ok else "-"
         out.append(rec)
-        print("%-46s %-17s v1.5.0 %-8s %-17s v1.4 %-8s %s" % (r["clip"], r["raga"], rec["v1.5.0"], rec["v1.5.0 first"], rec["v1.4"], rec["v1.4 first"]))
+        print("%-46s %-17s v1.5.0 %-8s %-17s v1.4 %-8s %-17s BC %-17s TDMS %s" % (r["clip"], r["raga"], rec["v1.5.0"], rec["v1.5.0 first"], rec["v1.4"], rec["v1.4 first"], rec["BC first"],
+              rec["TDMS first"]))
     res = {}
-    for arm in ("v1.5.0", "v1.4"):
+    for arm in ("v1.5.0", "v1.4", "BC", "TDMS"):
         for what, x in (("all", out), ("song not in our 69", [r for r in out if not r["repeated"]]),
                         ("without the doubtful label", [r for r in out if r["clip"] != DOUBTFUL])):
             k = sum(r[arm + " first"] == r["raga"] for r in x)
             lo, hi = wilson(k, len(x))
-            n = [sum(r[arm] == s for r in x) for s in ("correct", "wrong", "unknown", "refused")]
+            n = [sum(r.get(arm) == s for r in x) for s in ("correct", "wrong", "unknown", "refused")]
             res[arm + ", " + what] = dict(n=len(x), cwur=n, first=k, interval=[float(lo), float(hi)])
             print("%-6s %-26s correct/wrong/UNKNOWN/refused %s, right raga first %d of %d (95%% %.0f-%.0f%%)" % (arm, what, n, k, len(x), 100 * lo, 100 * hi))
         res[arm + " per raga"] = {g: [sum(r[arm + " first"] == g for r in out if r["raga"] == g), sum(r["raga"] == g for r in out)] for g in sorted(new)}
         print("       right raga first of n:", res[arm + " per raga"])
+        if arm != "v1.5.0":
+            res[arm + " against v1.5.0"] = X.sign_test([r[arm + " first"] == r["raga"] for r in out], [r["v1.5.0 first"] == r["raga"] for r in out])
+            print("       gained, lost, p against v1.5.0: %d, %d, %.3f" % res[arm + " against v1.5.0"])
     with open(os.path.join(d, "result.json"), "w", encoding="utf-8") as fh:
         json.dump(dict(summary=res, clips=out, left_out=left, commit=_git_commit(), versions=_versions()), fh, indent=1, default=str)
     print("artifacts:", d)
