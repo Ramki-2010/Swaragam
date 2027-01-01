@@ -9,15 +9,13 @@ from recognize_raga_v12 import recognize_raga, load_aggregated_models
 # =========================
 # CONFIG
 # =========================
-BASE_DIR     = r"D:\Swaragam"
+BASE_DIR     = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATASET_DIR  = os.path.join(BASE_DIR, "datasets", "seed_carnatic")
-AGG_FOLDER   = r"D:\Swaragam\pcd_results\aggregation\v1.2\run_20260331_232228"  # v1.3.1: 7 ragas, 70 clips
+AGG_FOLDER   = os.path.join(BASE_DIR, "pcd_results", "aggregation", "v1.2", "run_20260331_232228")  # v1.3.1: 7 ragas, 70 clips
 
 EVAL_BASE_DIR = os.path.join(BASE_DIR, "pcd_results", "evaluation")
 timestamp     = datetime.now().strftime("%Y%m%d_%H%M%S")
 RUN_DIR       = os.path.join(EVAL_BASE_DIR, f"run_{timestamp}")
-
-os.makedirs(RUN_DIR, exist_ok=True)
 
 PER_FILE_CSV = os.path.join(RUN_DIR, "per_file_results.csv")
 PER_RAGA_CSV = os.path.join(RUN_DIR, "per_raga_results.csv")
@@ -38,6 +36,7 @@ def evaluate():
     if not models:
         print(f"No models found in: {AGG_FOLDER}")
         return
+    os.makedirs(RUN_DIR, exist_ok=True)      # here, not on import
 
     print(f"\nSwarag v1.2.5 -- Seed Dataset Evaluation")
     print(f"AGG folder : {AGG_FOLDER}")

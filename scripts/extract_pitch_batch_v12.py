@@ -19,11 +19,9 @@ DRIFT_THRESHOLD = 25
 VOICED_RATIO_THRESHOLD = 0.6
 EPS = 1e-8
 
-BASE_DIR = r"D:\Swaragam"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATASET_DIR = os.path.join(BASE_DIR, "datasets", "seed_carnatic")
 FEATURE_DIR = os.path.join(BASE_DIR, "pcd_results", "features_v12")
-
-os.makedirs(FEATURE_DIR, exist_ok=True)
 
 
 # =========================
@@ -114,6 +112,7 @@ def process_file(audio_path, raga_label):
         f"{base_name}_{timestamp}.npz"
     )
 
+    os.makedirs(FEATURE_DIR, exist_ok=True)      # here, not on import
     np.savez(
         out_path,
         feature_version=FEATURE_VERSION,

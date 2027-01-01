@@ -6,10 +6,11 @@ import os
 import subprocess
 import shutil
 
-DEMUCS_PYTHON = r"D:\Swaragam\demucs_env\Scripts\python.exe"
-STAGING_DIR = r"D:\Swaragam\demucs_staging"
-DEMUCS_OUTPUT = r"D:\Swaragam\demucs_outputs\saraga_batch"
-SEED_DIR = r"D:\Swaragam\datasets\seed_carnatic"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEMUCS_PYTHON = os.path.join(BASE_DIR, "demucs_env", "Scripts", "python.exe")
+STAGING_DIR = os.path.join(BASE_DIR, "demucs_staging")
+DEMUCS_OUTPUT = os.path.join(BASE_DIR, "demucs_outputs", "saraga_batch")
+SEED_DIR = os.path.join(BASE_DIR, "datasets", "seed_carnatic")
 
 print("=" * 80)
 print("DEMUCS VOCAL ISOLATION — Saraga Mix Files")

@@ -6,7 +6,7 @@ from datetime import datetime
 # =========================
 # CONFIG
 # =========================
-BASE_DIR = r"D:\Swaragam"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEATURES_DIR = os.path.join(BASE_DIR, "pcd_results", "features_v12")
 AGG_BASE_DIR = os.path.join(BASE_DIR, "pcd_results", "aggregation")
 
@@ -25,9 +25,6 @@ RUN_DIR = os.path.join(VERSION_DIR, f"run_{timestamp}")
 
 PCD_DIR = os.path.join(RUN_DIR, "pcd_stats")
 DYAD_DIR = os.path.join(RUN_DIR, "dyad_stats")
-
-os.makedirs(PCD_DIR, exist_ok=True)
-os.makedirs(DYAD_DIR, exist_ok=True)
 
 
 def _require(cond, msg):
@@ -202,6 +199,8 @@ def aggregate_all():
     # =========================
     # SAVE PER RAGA
     # =========================
+    os.makedirs(PCD_DIR, exist_ok=True)      # here, not on import, so importing or a failed run leaves no empty folders
+    os.makedirs(DYAD_DIR, exist_ok=True)
     for raga in raga_pcds.keys():
 
         mean_pcd = np.mean(raga_pcds[raga], axis=0)
