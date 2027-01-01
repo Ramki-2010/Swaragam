@@ -1,0 +1,19 @@
+{
+ "kind": "B",
+ "library": "the 69 clips of v1.4.0",
+ "none_set": "the 204 full takes of the 17 development ragas",
+ "gate_lengths": [
+  30,
+  60,
+  360
+ ],
+ "cut": {
+  "30": 0.843301,
+  "60": 0.828332,
+  "120": 0.84077,
+  "180": 0.861216,
+  "240": 0.850073,
+  "360": 0.867241
+ },
+ "between": "60 to 360 s: linear interpolation between the fitted lengths; 30 to 60 s: score the first 30 s; under 30 s: no name; over 360 s: score the first 360 s"
+}

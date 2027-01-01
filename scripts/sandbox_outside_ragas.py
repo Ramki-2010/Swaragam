@@ -235,23 +235,34 @@ def final_rule():
         return json.load(fh)
 
 
+def rule_cut(rule, sec):
+    """Cut-off of the final rule at a length it gives, or interpolated between two of them (60 to 360 s)."""
+    k = sorted(int(x) for x in rule["cut"])
+    if sec not in k and not 60 < sec < 360:
+        raise ValueError("no cut-off for %s s" % sec)
+    return float(np.interp(sec, k, [rule["cut"][str(x)] for x in k]))
+
+
 def main(mode):
+    global LENGTHS
     from sandbox_tonic_test import _git_commit, _versions       # here: its imports read the local feature cache, which a fresh checkout lacks
     t0 = time.time()
     rule = final_rule() if mode == "sealed" else None
+    if mode == "sealed":                                     # the gate is at 30, 60 and 360 s; the others are reported
+        LENGTHS = (30, 60, 90, 120, 150, 180, 210, 240, 300, 360)
     lib, sets = Library(), known()
-    got = features(sets)
+    got = features(sets, LENGTHS)
     controls(lib, sets, got)
     if mode == "check":
         return print("%.0f s" % (time.time() - t0))
     d = os.path.join(T.RESULTS, time.strftime("run_%Y%m%d_%H%M%S_outside_" + mode))
     os.makedirs(d)                                          # before opening, so that an opening leaves a trace even if the run breaks
     dev = outside("development")
-    Gd = features({"dev": [(*o[:2], -1, o[2]) for o in dev]})["dev"]
+    Gd = features({"dev": [(*o[:2], -1, o[2]) for o in dev]}, LENGTHS)["dev"]
     O, G = dev, Gd
     if mode == "sealed":
         O = outside("sealed")
-        G = features({"sealed": [(*o[:2], -1, o[2]) for o in O]})["sealed"]
+        G = features({"sealed": [(*o[:2], -1, o[2]) for o in O]}, LENGTHS)["sealed"]
     res = {}
     once = {(i, sec): lib.answers(t[sec], -1) for i, t in enumerate(G) for sec in LENGTHS if t[sec]}
     mine = {(s, i, sec): lib.answers(got[s][i][sec], q[2]) for s, Q in sets.items() for i, q in enumerate(Q) for sec in LENGTHS if got[s][i][sec]}
@@ -285,7 +296,7 @@ def main(mode):
         if mode == "sealed":
             if rule["kind"] != kind:
                 continue
-            cut = {sec: rule["cut"][str(sec)] for sec in LENGTHS}
+            cut = {sec: rule_cut(rule, sec) for sec in LENGTHS}
         else:
             cut = {sec: cutoff([x[1] for (i, q), x in v.items() if q == sec]) for sec in LENGTHS}
         r = dict(cut=cut, outside=naming(O, G, lambda i, sec: v[i, sec][0] if v[i, sec][1] <= cut[sec] else None),
@@ -305,6 +316,10 @@ def main(mode):
         show("Rule %s, cut-offs %s" % (kind, {s: round(c, 4) for s, c in cut.items()}), r["outside"], r["ours"])
         print("  right names lost against R: %s (of %s); named with the cut-off set on the other ragas: %s; meets every condition: %s" % (r["loss"], base, r.get("other_ragas_cut"), r["meets_every_condition"]))
     res["calibrated"] = fits
+    if mode == "sealed":
+        r = fits[rule["kind"]]["outside"]
+        res["gate"] = {s: bool(r[s]["named"] <= MAX_NAMED * r[s]["of"]) for s in rule["gate_lengths"]}
+        print("\nGATE, at most 5%% named at each of %s s: %s -> %s" % (rule["gate_lengths"], res["gate"], "PASSED" if all(res["gate"].values()) else "FAILED"))
     with open(os.path.join(d, "result.json"), "w", encoding="utf-8") as fh:
         json.dump(dict(result=res, R=R, limits=[MAX_NAMED, MAX_LOSS], commit=_git_commit(), versions=_versions()), fh, indent=1, default=str, ensure_ascii=False)
     print("\nartifacts: %s  (%.0f s)" % (d, time.time() - t0))

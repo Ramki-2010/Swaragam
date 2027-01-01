@@ -102,3 +102,23 @@ The development half is now seen.
 
 **For the researcher.** Three ways on: (1) accept about 20 to 25% fewer right names for 5% false names; (2) allow about 10 to 15% false names for 10% fewer right names; (3) look for a better rule on the development half. Each needs a new decision before the sealed half may be opened.
 For (1) that includes the carry-over check, which this text added and the researcher did not set: B exceeds 5% there at 30 s and at full length, A at every length. Cut-offs exist only for takes of 30 s, 60 s and 360 s; lengths between have none.
+
+## 7. Final rule for the sealed half (2027-01-02, written and committed before it was opened)
+**Decided by the researcher after section 6:** option (1), rule B, with the 69 clips; tighten it until the carry-over check is at most 5% at 30, 60 and 360 s; give every length from 60 to 360 s a rule. This replaces the 10% limit on lost right names for this rule.
+Parameters: `docs/benchmark/outside_rule_final.json`, fitted on the development half only by `scripts/sandbox_outside_ruleb.py`.
+
+- **Tightening:** at each fitted length the cut-off names the largest number of development takes for which both the named share and the carried-over share are at most 5%. In the carry-over check the number allowed is rounded **up**. A first version rounded down and "passed" 30 s with an unchanged cut-off; it was dropped.
+- **Lengths:** fitted at 30, 60, 120, 180, 240 and 360 s. **60 to 360 s:** linear interpolation. **30 to 60 s:** score the first 30 s, because interpolation failed at 45 s (5.9% named, 6.4% carried over). Under 30 s no name; beyond 360 s the first 360 s.
+
+| Development half | 30 | 60 | 90 | 120 | 150 | 180 | 210 | 240 | 300 | 360 s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cut-off | 0.843 | 0.828 | 0.835 | 0.841 | 0.851 | 0.861 | 0.856 | 0.850 | 0.859 | 0.867 |
+| Named, % | 4.1 | 4.4 | 2.5 | 4.4 | 2.9 | 3.9 | 2.9 | 3.9 | 2.9 | 3.4 |
+| Carried over, % | 4.6 | 4.9 | 3.0 | 4.9 | 3.4 | 4.9 | 4.4 | 4.9 | 3.4 | 3.9 |
+| Right names on our ragas (R) | 24 (28) | 47 (64) | 64 (73) | 65 (74) | 65 (88) | 72 (97) | 69 (98) | 73 (101) | 81 (108) | 88 (115) |
+| Lost against R, % | 14 | 27 | 12 | 12 | 26 | 26 | 30 | 28 | 25 | 23 |
+
+90, 150, 210 and 300 s are interpolated and were not fitted.
+
+**The gate:** at most 5% of the sealed takes named at **each of 30, 60 and 360 s**. The other lengths are reported and decide nothing. One run; no change afterwards, whatever comes out.
+**What to expect:** drawing 17 ragas with replacement from the development half, about half of the draws (51%) pass at all three lengths. So a fail would not show that the rule is bad, and a pass would not show that the true rate is under 5%.
