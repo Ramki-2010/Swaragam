@@ -109,13 +109,12 @@ new recordings were scored, three fixes to the test script, the short-take and w
 - **New method, to try by hand:** `scripts/sandbox_tdms_try.py` analyses one recording with TDMS and the ratio rule. Separate from the home beta; it gives the recorded answers on the 25 new recordings.
 - **Tests:** 21 unit tests, all passing.
 - **Documents:** project status, action board, dataset notes, architecture, README and report page corrected where out of date; new records linked above; work plan `WORKPLAN_20270101.md`.
-- **Size:** 29 commits with this one; before it, 46 files changed, 3075 insertions(+), 65 deletions(-). The list: `git log e34e48e..auto/2027-01-01-workplan`.
+- **Size:** 30 commits with this one; about 46 files changed, 3075 insertions(+), 65 deletions(-). The list: `git log e34e48e..auto/2027-01-01-workplan`.
 
 ## 6. Access used
 - **Internet, reading only:** web searches and public pages by me and the agents. No project name or personal detail was meant to be sent; I did not audit every agent's search text.
 - **Downloads:** Saraga Audiovisual from Zenodo (record 17405610, CC BY-NC 4.0 as stated there): its metadata, and 52 files (26 recordings, voice and mix, first 6 minutes) on
-  `G:\Swaragam\Datasets\Audio\saraga_audiovisual\`. Of the complete files, **46 of 52 were there** when this was written, all with the right size, checksum and opening samples. The rest were still downloading; if that stops, `python scripts/fetch_saraga_audiovisual.py`
-  continues it (about 5 GB in all). No result depends on them. The agents' page reader kept copies of a few papers in its cache.
+  `G:\Swaragam\Datasets\Audio\saraga_audiovisual\`. **All 52 complete files are there too** (finished just after the session), with the right size, checksum and opening samples. No result depends on them. The agents' page reader kept copies of a few papers in its cache.
 - **This computer:** project folders on `D:` and `G:`; your saved home takes were analysed here and not sent out; one agent read the status of Tailscale without changing it.
 - **Deleted:** only unfinished pieces of my own downloads.
 - **Not used:** email, messages, accounts, payments, GitHub.
