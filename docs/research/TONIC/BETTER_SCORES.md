@@ -86,3 +86,15 @@ Run `Tonic results/run_20270101_184203_home_like`, commit `8139cc6`; control pas
 - **T from full takes would answer UNKNOWN to every take of 30 or 60 s.** A sparse surface lies far from everything. So an UNKNOWN rule must be set for the length of take it will judge, or
   use a measure that does not grow with sparseness, such as the distance relative to the second raga.
 - Same inspected clips and studio or concert sound: no evidence about home recordings.
+
+### 6a result (2027-01-01, run once): both are steady enough by the rule
+Run `Tonic results/run_20270101_184314_better_steadiness`; control passed (46, 59, 58). 62 external recordings, mean over 100 draws (5th to 95th percentile):
+
+| Sa error | | v1.5.0 | BC | TDMS |
+|---|---|---|---|---|
+| +/-3 cents | first raga changes | 4.3 (2-7) | **0.8** (0-2) | 2.8 (1-5) |
+| | right raga first | 46.5 (43-50) | 58.2 (57-59) | 58.4 (56-60) |
+| +/-9 cents | first raga changes | 7.9 (5-12) | **1.9** (0-4) | 3.7 (1-6) |
+| | right raga first | 43.7 (39-48) | 57.2 (55-59) | 58.2 (56-60) |
+
+The lead does not depend on an exact Sa. The same seen recordings, so this is not new evidence that the lead itself is real.

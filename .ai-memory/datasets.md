@@ -92,7 +92,7 @@
     Saraga loading is needed again. The project moved to its own
     `seed_carnatic` dataset.
   - Local metadata: `D:\Swaragam\datasets\saraga-master\` (184 songs, JSON + md5 only, NO audio)
-  - Audio status: NOT YET DOWNLOADED — needs Dunya API or Zenodo bulk download
+  - Audio status (older note; stems of some songs were obtained later, see `docs/research/Q-004/LICENCE_PREP.md`): NOT YET DOWNLOADED — needs Dunya API or Zenodo bulk download
   - Saraga scan results (target ragas):
     | Raga | Songs Available | Audio? |
     |---|---|---|
