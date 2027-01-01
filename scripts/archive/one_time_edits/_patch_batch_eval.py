@@ -1,3 +1,8 @@
+# Guard added 2027-01-02: this script rewrites or moves project files and its one job is done.
+import os as _os, sys as _sys
+if _os.environ.get("SWARAGAM_RUN_ONE_TIME_EDIT") != _os.path.basename(__file__):
+    _sys.exit("STOP: %s changes project files and was meant to run once. Read it first; see scripts/archive/one_time_edits/README.md." % _os.path.basename(__file__))
+
 """Patch batch_evaluate.py: add per-file timeout + progress counter + elapsed time."""
 
 with open("batch_evaluate.py", "r", encoding="utf-8") as f:

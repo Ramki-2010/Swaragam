@@ -1,3 +1,8 @@
+# Guard added 2027-01-02: this script rewrites or moves project files and its one job is done.
+import os as _os, sys as _sys
+if _os.environ.get("SWARAGAM_RUN_ONE_TIME_EDIT") != _os.path.basename(__file__):
+    _sys.exit("STOP: %s changes project files and was meant to run once. Read it first; see scripts/archive/one_time_edits/README.md." % _os.path.basename(__file__))
+
 """
 HISTORICAL SNAPSHOT -- v1.3 lockdown script (2026-03-21). DO NOT RE-RUN.
 Weights 0.7/0.3 and 5-raga state recorded here are superseded by v1.3.1 (0.8/0.2, 7 ragas).

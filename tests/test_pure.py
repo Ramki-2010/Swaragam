@@ -2,18 +2,25 @@
 Fast checks of the pure functions: no audio, no dataset, no models.  Run: python -m unittest discover -s tests
 Expected values are worked out by hand from the definitions in ADR-023 and DRONE_METHOD.md, not copied from output.
 """
+import ast
+import csv
+import glob
 import os
+import subprocess
 import sys
 import unittest
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts")
+sys.path.insert(0, SCRIPTS)
 import beta_recognize as B                                                                          # noqa: E402
 import beta_server as S                                                                             # noqa: E402
 import fast_pyin                                                                                    # noqa: E402
+import outside_split                                                                                # noqa: E402
 import s72_features as S72                                                                          # noqa: E402
 import sandbox_better_scores as X                                                                   # noqa: E402
+import sandbox_outside_ragas as O                                                                   # noqa: E402
 import sandbox_tonic_common as T                                                                    # noqa: E402
 import v150_models as V                                                                             # noqa: E402
 
@@ -140,6 +147,46 @@ class Server(unittest.TestCase):
         self.assertTrue(S.local_request("192.168.1.5:8770", "http://192.168.1.5:8770"))
         self.assertFalse(S.local_request("evil.example:8770", None))
         self.assertFalse(S.local_request("127.0.0.1:8770", "http://evil.example"))
+
+
+class OutsideRagas(unittest.TestCase):
+    def test_cutoff_names_at_most_five_percent(self):
+        v = np.arange(1, 101) / 100                                                 # 100 takes: the 5 smallest may be named
+        self.assertAlmostEqual(O.cutoff(v), .055)
+        self.assertEqual(int((np.arange(1, 20) / 20 <= O.cutoff(np.arange(1, 20) / 20)).sum()), 0)     # 5% of 19 takes is less than one
+        self.assertLess(O.cutoff(np.full(40, 1.5)), 1)                             # an outside clip nearest of all is never named
+
+    def test_outside_clips_compete_only_for_second_place(self):
+        raga, d = np.array(["A", "A", "B"]), np.array([.2, .1, .4])
+        self.assertEqual(O.value(d, raga), ("A", .25))
+        self.assertEqual(O.value(d, raga, np.array([.2, .9])), ("A", .5))
+        self.assertEqual(O.value(d, raga, np.array([.05])), ("A", 2.))
+
+    def test_the_committed_split_is_the_seeded_one(self):
+        with open(outside_split.OUT, encoding="utf-8", newline="") as fh:
+            got = list(csv.DictReader(fh))
+        self.assertEqual(got, [{k: str(v) for k, v in r.items()} for r in outside_split.split()])
+        self.assertEqual(sum(r["half"] == "sealed" for r in got), 17)
+
+
+class Repository(unittest.TestCase):
+    def test_importing_production_scripts_makes_no_folder(self):
+        code = ("import os, sys; sys.path.insert(0, sys.argv[1]); made = []; real = os.makedirs; "
+                "os.makedirs = lambda p, *a, **k: made.append(str(p)) if 'pcd_results' in str(p) else real(p, *a, **k); "
+                "import aggregate_all_v12, batch_evaluate, batch_evaluate_random, extract_pitch_batch_v12 as E; "
+                "assert not made, made; assert os.path.samefile(E.BASE_DIR, os.path.dirname(sys.argv[1]))")
+        r = subprocess.run([sys.executable, "-c", code, SCRIPTS], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_one_time_edits_stop_first(self):
+        old = glob.glob(os.path.join(SCRIPTS, "archive", "one_time_edits", "*.py")) + [os.path.join(SCRIPTS, "_cleanup_duplicates.py")]
+        self.assertEqual(len(old), 17)
+        for p in old:
+            with open(p, encoding="utf-8-sig") as fh:
+                first = ast.parse(fh.read()).body[:2]
+            self.assertIsInstance(first[0], ast.Import, p)
+            self.assertIn("SWARAGAM_RUN_ONE_TIME_EDIT", ast.dump(first[1]), p)
+            self.assertIn("exit", ast.dump(first[1].body[0]), p)
 
 
 if __name__ == "__main__":
