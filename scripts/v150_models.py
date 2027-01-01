@@ -26,7 +26,9 @@ with contextlib.redirect_stdout(io.StringIO()):
 MODEL_VERSION = "v1.5.0"
 FEATURE_TYPE = "S72"
 MODELS = os.path.join(T.ROOT, "pcd_results", "beta_models", MODEL_VERSION)
-KEYS = ("pcd", "mean_up", "mean_down")
+KEYS = {"pcd": (72,), "mean_up": (5184,), "mean_down": (5184,)}
+RAGAS = 7
+MIN_FRAMES = 200                # as build_dataset_v140.py and beta_recognize.py; the gating-ratio limit is the caller's to check
 
 
 def sha256(path):
@@ -34,8 +36,14 @@ def sha256(path):
         return hashlib.sha256(fh.read()).hexdigest()
 
 
+def sha256_text(path):
+    """Of a script, with LF line endings: Git may rewrite them on checkout, which changes nothing that matters."""
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def features(cents):
-    """(pcd, up, down) with the dyads as vectors, the shape the production scorer takes (a matrix would score wrongly)."""
+    """(pcd, up, down) with the dyads as vectors, the shape the production scorer takes."""
     pcd, up, down = S72.features(cents)
     return pcd, up.ravel(), down.ravel()
 
@@ -46,7 +54,9 @@ def average(feats):
 
 
 def score(cents, models):
-    """Gated cents (on the tracker's 10-cent grid) -> ranking, margin and tier.  Off-grid pitch raises ValueError."""
+    """Gated cents (on the tracker's 10-cent grid) -> ranking, margin and tier.  Off-grid or too little pitch raises ValueError."""
+    if len(cents) < MIN_FRAMES:
+        raise ValueError("fewer than %d steady frames" % MIN_FRAMES)
     s = R._score_models(*features(cents), models, R.PCD_WEIGHT, R.DYAD_WEIGHT, pcd_weights=R.compute_pcd_weights(models))
     ranked = sorted(s.items(), key=lambda x: x[1], reverse=True)
     margin = float(ranked[0][1] - ranked[1][1])
@@ -55,17 +65,22 @@ def score(cents, models):
 
 
 def load(folder=MODELS):
-    """{raga: {pcd, mean_up, mean_down}}, or RuntimeError if missing, altered or of another kind."""
+    """{raga: {pcd, mean_up, mean_down}}, or RuntimeError if missing, altered, of another kind, or built by another
+    version of s72_features.py (old models would otherwise silently score new features)."""
     path = os.path.join(folder, "models.npz")
     try:
         with open(os.path.join(folder, "meta.json"), encoding="utf-8") as fh:
             meta = json.load(fh)
-        ok = (meta["model_version"], meta["feature_type"]) == (MODEL_VERSION, FEATURE_TYPE) and meta["models_sha256"] == sha256(path)
+        ok = (meta["model_version"], meta["feature_type"]) == (MODEL_VERSION, FEATURE_TYPE) \
+            and meta["models_sha256"] == sha256(path) and meta["script_sha256"]["s72_features.py"] == sha256_text(S72.__file__)
     except (OSError, KeyError, ValueError) as e:
         raise RuntimeError("v1.5.0 models missing or unreadable in %s (%s); run v150_models.py" % (folder, e))
     if not ok:
         raise RuntimeError("the models in %s are not the ones v150_models.py built" % folder)
     with np.load(path) as d:
+        shapes = {k: d[k].shape for k in d.files}
+        if len(meta["clips"]) != RAGAS or shapes != {r + "." + k: s for r in meta["clips"] for k, s in KEYS.items()}:
+            raise RuntimeError("the models in %s are incomplete or of the wrong shape" % folder)
         return {r: {k: d[r + "." + k] for k in KEYS} for r in meta["clips"]}
 
 
@@ -104,7 +119,7 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     meta = dict(model_version=MODEL_VERSION, feature_type=FEATURE_TYPE, dataset="v1.4.0", clips={r: len(v) for r, v in by.items()},
                 manifest_sha256_lf=MANIFEST_SHA256_LF, models_sha256=sha256(path), commit=_git_commit(),
-                script_sha256={f: sha256(os.path.join(here, f)) for f in ("v150_models.py", "s72_features.py")}, versions=_versions())
+                script_sha256={f: sha256_text(os.path.join(here, f)) for f in ("v150_models.py", "s72_features.py")}, versions=_versions())
     with open(os.path.join(MODELS, "meta.json"), "w", encoding="utf-8") as fh:
         json.dump(meta, fh, indent=1, default=str)
     print("built %d raga models in %s\n%s" % (len(by), MODELS, meta["clips"]))
