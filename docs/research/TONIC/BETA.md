@@ -117,3 +117,19 @@ Checked in the built-in browser at phone width (375 x 812) and by reading the pa
 | Fonts come from Google, so the page contacts Google and looks plainer offline | Open, known |
 | Recording inside the page needs a secure (https) address, so the singer records in another app and picks the file | Open, known |
 | The page is in English only | Open |
+
+## Upload to answer with real audio, and the three-note guard (2027-01-02)
+Script: `scripts/sandbox_beta_real_audio.py`.
+
+**Upload to answer.** The two phone recordings (m4a) in `pcd_results/home_takes/` went through the running server with the requests the page makes: held Sa measured (193.7 Hz, G), song analysed (58 s in 1.6 s), answer "not sure", equal to the answer without the server. The song is the played scale clip described above, not
+a singer, so this tests the path, not accuracy. *Not covered:* choosing a file in the browser itself, which needed an approval at the computer.
+
+**The guard refuses too much real singing (observed).** Share of takes cut from our own recordings that are refused only for having fewer than 3 steady notes:
+
+| | 30 s takes | 60 s takes |
+|---|---|---|
+| The 69 clips | 178 of 742 (24%) | 29 of 365 (8%) |
+| The 25 new recordings | 60 of 279 (22%) | 6 of 138 (4%) |
+
+None was refused for too little singing. These are trained singers with many ornaments, so few notes stay on one 10-cent step; plain home singing may pass more often, and no home singer was tested. The guard was added to stop held notes from getting a raga name, and it does.
+**Not changed.** Options for the researcher: keep it and ask for at least a minute; or count a note as steady within a wider band than one 10-cent step, which needs a rule and a check that held notes are still refused.

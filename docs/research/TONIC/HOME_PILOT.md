@@ -62,3 +62,8 @@ Why 60 seconds: with the ratio rule, 34 of our 69 clips got their right name fro
 - Scored once with v1.4 (the beta), v1.5.0 and TDMS with R = 0.7549, each at 30 s, 60 s and full. For each song: right, wrong, not sure, refused; and whether the cause is the Sa or the raga.
 - The page refuses a song when the singer answers "No, it is another raga"; outside songs are therefore scored with the scripts, not the page.
 - **The pilot succeeds if** all recordings could be used, the sheet was filled in before analysis, and the Sa distances are known for all three singers. That decides whether the full test (7 singers, 28 songs) can start. The raga answers are reported song by song and decide nothing.
+
+## 8. Intake tool (2027-01-02)
+`scripts/home_pilot_intake.py S1 --new` makes the singer's folder and an empty sheet. `scripts/home_pilot_intake.py S1` then refuses to do anything until the sheet (raga names, shruti, consent date) is complete and all nine recordings are there; it stores the sheet's fingerprint, checks that
+songs last at least 60 seconds, and reports the three Sa and the Pa. It names no raga. Tried with synthetic recordings only. Section 6 must be filled in first.
+In section 7, rule B of `OUTSIDE_RAGAS_DRAFT.md` is not added: it failed its gate.
