@@ -71,3 +71,18 @@ home takes work (no phone, no room, no singer's own Sa); failing would be a stro
 - **An earlier, similar idea failed.** Q-003 Phase 1-F (2026-12-13) replaced the dot product by a cosine on the old 70 clips: right raga first 40 to 41, verdict Refuted. Different Sa, features and similarity
   (BC is not a cosine) may explain the difference; not tested.
 - BC was chosen from four similarities on recordings already seen; "nothing tuned" holds for its settings, not for its choice. The 62 hold no Abhogi.
+
+### 6b result (2027-01-01, run once): the lead survives short takes and a wrong Sa; the cut-off does not
+Run `Tonic results/run_20270101_184203_home_like`, commit `8139cc6`; control passed (48, 61, 64). Right raga first of 69, v1.5.0 / BC / TDMS:
+
+| Take | Sa exact | 10 cents off | 20 cents off | 30 cents off | Beyond T, Sa exact |
+|---|---|---|---|---|---|
+| 30 s | 40 / 50 / 46 | 38 / 48 / 44 | 34 / 44 / 42 | 30 / 41 / 42 | 69 of 69 |
+| 60 s | 37 / 51 / 55 | 40 / 49 / 54 | 39 / 46 / 51 | 34 / 44 / 47 | 69 |
+| 120 s | 45 / 57 / 58 | 43 / 57 / 58 | 39 / 52 / 54 | 35 / 44 / 51 | 53 |
+| full | 48 / 61 / 64 | 49 / 60 / 62 | 43 / 54 / 60 | 37 / 45 / 56 | 12 |
+
+- **BC and TDMS lead v1.5.0 in all 16 cells (observed).** TDMS loses least when Sa is off on full takes; BC is ahead at 30 s with Sa within 20 cents.
+- **T from full takes would answer UNKNOWN to every take of 30 or 60 s.** A sparse surface lies far from everything. So an UNKNOWN rule must be set for the length of take it will judge, or
+  use a measure that does not grow with sparseness, such as the distance relative to the second raga.
+- Same inspected clips and studio or concert sound: no evidence about home recordings.
