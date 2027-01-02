@@ -145,3 +145,12 @@ Between the gate's lengths (reported, not part of the gate) rule B names 5.4% at
 **Corrections to section 8, 2027-01-02, same day** (the text above is left as written):
 1. "Removing it after the fact would not turn the fail into a pass" is **wrong**. Without Sriranjani rule B names 8 of 187 (4.3%), 6 of 192 (3.1%) and 9 of 192 (4.7%), all under 5%. This is known only after the fact and changes nothing: the gate was set on all 17 ragas and **failed**. It shows how much the result hangs on one raga.
 2. "About a fifth to a seventh as many" should read **about a quarter to a seventh** of v1.5.0's (14 of 92, 12 of 68, 16 of 70).
+
+## 9. Sriranjani joins the "none of these" set; 6-minute cap (rules written 2027-01-02, before the run)
+**Ordered by the researcher** after section 8 and after the second sealed set was fixed (`SEALED_SET_2.md`, commit `3ca0c82`). Script: `scripts/sandbox_outside_rule2.py`. Everything used here has been seen; nothing here is a test.
+- **Set:** the 204 full takes of the development ragas plus the 12 of Sriranjani. The other 16 ragas of the first sealed half stay out; further relatives are a later decision.
+- **Library:** the 69 clips of v1.4.0. **Cap:** no library clip longer than 360 s. The 69 already end at 360 s, so the cap changes no number here; the script now stops if a longer clip comes in.
+- **Cut-offs must be fitted again,** because the set changed: same procedure as section 7, on the takes of the 18 ragas in the set. Each take is judged without its own raga and its own singer.
+- **Reported, whatever comes out:** (1) the 16 other ragas, old rule and new: in neither set and not fitted on, but seen; (2) Sriranjani as an *unknown* raga (its own clips taken out: this shows what a further relative like it would meet) and as a *known relative* (only its own singer out: this shows what adding it buys);
+  (3) right and wrong names on our ragas, Abhogi apart, because Sriranjani's clips may take Abhogi's names.
+- **The result is a candidate,** saved as `docs/benchmark/outside_rule_candidate2.json`. `outside_rule_final.json` and section 8 stay as they are. It is not final before the pitch question of `SEALED_SET_2.md` s.4 is settled.

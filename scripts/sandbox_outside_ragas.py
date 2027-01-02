@@ -28,6 +28,7 @@ SPLIT = os.path.join(T.ROOT, "docs", "benchmark", "outside_ragas_split.csv")
 FINAL = os.path.join(T.ROOT, "docs", "benchmark", "outside_rule_final.json")
 LENGTHS = (30, 60, 360)                                 # seconds from the start; 360 is the longest the system listens to ("full")
 R = 0.7549                                              # run_20270101_190239_tdms_relative, set on the 69 clips only
+MAX_CLIP_SECONDS = 360                                  # no library clip may be longer (researcher, 2027-01-02; LENGTH_DIAGNOSTIC.md section 4)
 MAX_NAMED, MAX_LOSS = .05, .10                          # the researcher's limits, 2027-01-02
 RECORDED = {"69": {30: [20, 2, 47], 60: [34, 2, 33], 360: [47, 1, 21]}, "62": {360: [48, 1, 13]}, "25": {360: [20, 0, 5]}}
 RECORDED_V150 = {"69": [33, 4, 32], "62": [22, 3, 37], "25": [16, 0, 9]}
@@ -139,6 +140,8 @@ class Library:
         for r in rows_of(OUT_MANIFEST):
             with np.load(os.path.join(OUT_FEAT, r["feature_file"])) as d:
                 self.F14.append(B.R_features(d["cents_gated"]))
+                if (len(d["f0"]) - 1) * 512 / 22050 > MAX_CLIP_SECONDS:
+                    stop("library clip longer than %d s: %s" % (MAX_CLIP_SECONDS, r["clip"]))
 
     def models(self, F, skip, keys):
         use = np.arange(len(self.raga)) != skip
