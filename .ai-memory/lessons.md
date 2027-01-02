@@ -921,3 +921,13 @@
 - **Date**: 2027-01-02
 - **Context**: Adding complete recordings raised false names from 33 to 54 of 204. One 40-minute Bhairavi recording caused 19 of the 21; no 6-minute part of it did (`docs/research/TONIC/LENGTH_DIAGNOSTIC.md` s.1).
 - **Rule**: Before explaining a raga as a "sink", count which clip is nearest. Be careful with clips of very different length; why length matters is not established, and this is one recording.
+
+### L-065: A Guard Has Two Sides -- Check What It Lets Through and What It Turns Away Before Setting It
+- **Date**: 2027-01-02
+- **Context**: The home beta's three-note check was to refuse held notes without refusing real singing. Set from held notes alone it was perfect on them and refused more than half of real takes (`docs/research/TONIC/BETA.md`, last section). Counting held notes was the wrong measure; asking whether nearly the whole take is one note worked.
+- **Rule**: Before fixing a threshold, look whether the two groups are apart at all in the measure used. Run the whole path after a change as well: the unit tests passed while the server could not send its answer.
+
+### L-066: A Hard Example Costs Differently in the Library and in the Calibration
+- **Date**: 2027-01-02
+- **Context**: Sriranjani's 12 clips in the "none of these" set cost 3 of 88 right names. Refitting the cut-offs with Sriranjani as one of 18 unknowns cost 15 more (`docs/research/TONIC/OUTSIDE_RAGAS_DRAFT.md` s.9).
+- **Rule**: When a class is added to a rule, report the effect of its data and the effect of recalibrating on it separately.

@@ -242,7 +242,7 @@ features computed from the unchecked Sa; review each before starting it.
 - TDMS with a ratio rule for UNKNOWN: on the 62 external recordings 48 correct, 1 wrong, 13 UNKNOWN, and 16 still named with their raga removed (v1.5.0: 22 / 3 / 37 and 30). Exploratory, on recordings already seen; home singing is
   untested (`docs/research/TONIC/BETTER_SCORES.md` s.9-10).
 
-**Session 2027-01-02** (two written plans by the researcher; the first part is merged and pushed, the second is on local branch `auto/2027-01-02-sealed-gate`, not pushed beyond commit `fd42db2`):
+**Session 2027-01-02** (two written plans by the researcher; the first part is merged and pushed, the later parts are on branch `auto/2027-01-02-sealed-gate`, pushed, not merged):
 - **Ragas never taught, measured for the first time on real ones** (204 recordings of 17 ragas). Given a name, always wrong, at 30 s / 60 s / up to 6 minutes: v1.4 45 / 49 / 38%, v1.5.0 44 / 45 / 36%, TDMS with the ratio rule 7 / 12 / 20%. The researcher's limits are 5% false
   names and 10% of right names lost; no rule tried met both on these ragas (`docs/research/TONIC/OUTSIDE_RAGAS_DRAFT.md` s.6).
 - **Later the same day the other 17 ragas were opened, once, with a final rule (B, "none of these" set): FAILED.** It names 7.0 / 5.9 / 7.8% at 30 s / 60 s / full length against the limit of 5% (v1.5.0: 46 / 33 / 34%). Nothing adopted, no TDMS ADR; no unopened outside raga is left in this data set (same file, s.7-8).
@@ -252,6 +252,9 @@ features computed from the unchecked Sa; review each before starting it.
 - Prepared, waiting for the researcher: home pilot and consent text (`docs/research/TONIC/HOME_PILOT.md`), licence checklist (`docs/research/Q-004/LICENCE_PREP.md` s.16). Full report: `docs/research/SESSION_REPORT_20270102.md`.
 - Second part, `docs/research/SESSION_REPORT_20270102B.md`: a staging draft for v1.7.0 (`docs/research/DATASET-NEXT/V170_STAGING_DRAFT.md`; 16 of the 25 clips without a licence can be replaced); one long Bhairavi recording causes most of the extra false names when complete recordings are used; a 6-minute cap is proposed
   (`docs/research/TONIC/LENGTH_DIAGNOSTIC.md`); the home beta's three-note check refuses 8% of 60 s and 24% of 30 s takes of trained singers (`docs/research/TONIC/BETA.md`); steady notes speak against Saveri being sung with Thodi's ga and ni, with one control failed (Q-003 log); BUG-025 changes no count of right ragas in v1.5.0, BC or TDMS (v1.4 path not tested).
+- **Third part, decisions of the researcher carried out** (handoff `.ai-memory/session_summary_20270102C.md`): a **second sealed set** is fixed and unopened, 111 recordings of 76 ragas (`docs/research/TONIC/SEALED_SET_2.md`); Hindolam and Hamsadhwani are in it and cannot join v1.7.0. Sriranjani joined the "none of these" set as a
+  candidate rule: fewer false names, but a fifth to a half fewer right ones (`docs/research/TONIC/OUTSIDE_RAGAS_DRAFT.md` s.9). Library clips are capped at 6 minutes. The home beta's three-note check now refuses 2 to 6% of takes of trained singers instead of 4 to 24%, and every held note tried. BUG-025 is closed for v1.5.0, BC and TDMS.
+  v1.7.0 stays a draft and Bhairavi keeps its clips.
 
 ### Proven Dead Ends (do not re-attempt)
 - Abhogi per-raga weight overrides (0% at all weights -- L-044)

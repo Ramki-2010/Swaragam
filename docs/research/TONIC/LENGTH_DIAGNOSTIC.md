@@ -60,3 +60,6 @@ Right / wrong names on our 156 takes, each rule tightened until both shares are 
 - **Length-normalised ratio, (d1 - b) / (d2 - b) with b = 2.24 / seconds and one cut-off, 0.608:** 4.6 / 4.9 / 5.4 / 3.9 / 5.4 / 5.4% named and 27 / 52 / 60 / 66 / 75 / 85 right at the six lengths. That is close to rule B with one cut-off and no "none of these" set.
   **But carried over to ragas it was not set on it names 3.6 / 4.9 / 6.9 / 4.4 / 5.9 / 5.9%,** over the limit at three lengths. An idea to try, not a solution.
 - **None of these recovers the right names R gives while staying at 5%.** Rule B, the best founded of them, failed on the sealed ragas (`OUTSIDE_RAGAS_DRAFT.md` s.8). A further test needs outside ragas nobody has opened, and this data set has none left.
+
+## 4. Decided, 2027-01-02
+The researcher adopted the cap proposed in section 1: **no clip in the TDMS library is longer than 6 minutes.** `scripts/sandbox_outside_ragas.py` stops if one is. The 69 clips of v1.4.0 already meet it; the version of candidate v1.6.0 with complete recordings (`manifest_v160_full_candidate.csv`) does not and is no longer a candidate for the library.

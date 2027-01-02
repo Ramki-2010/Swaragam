@@ -1,0 +1,20 @@
+{
+ "status": "CANDIDATE, not final: see SEALED_SET_2.md section 4",
+ "kind": "B",
+ "library": "the 69 clips of v1.4.0, at most 360 s each",
+ "none_set": "the 204 full takes of the 17 development ragas and the 12 of Sriranjani",
+ "gate_lengths": [
+  30,
+  60,
+  360
+ ],
+ "cut": {
+  "30": 0.812684,
+  "60": 0.754193,
+  "120": 0.765128,
+  "180": 0.76817,
+  "240": 0.793582,
+  "360": 0.819328
+ },
+ "between": "60 to 360 s: linear interpolation between the fitted lengths; 30 to 60 s: score the first 30 s; under 30 s: no name; over 360 s: score the first 360 s"
+}

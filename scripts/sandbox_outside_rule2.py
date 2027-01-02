@@ -61,7 +61,7 @@ def main():
     for w in use:
         for sec in KNOTS:
             x, n = named(w, sec, ~isdev & ~new)
-            print("  %-16s %3d s  named %2d of %d = %.1f%%  %s" % (w, sec, len(x), n, 100 * len(x) / n, dict(Counter(a for a, _ in x).most_common(4))))
+            print("  %-16s %3d s  named %2d of %d = %.1f%%  %s" % (w, sec, len(x), n, 100 * len(x) / n, dict(Counter(str(a) for a, _ in x).most_common(4))))
     print("the 12 Sriranjani recordings: named as an unknown raga (own raga out of the set), and as a known relative (only the own singer out)")
     for sec in KNOTS:
         a = [len(named(w, sec, new)[0]) for w in use]
@@ -74,6 +74,17 @@ def main():
             x = [(t, g) for t, g, r in mine[w, sec] if r <= cuts[w][sec]]
             line.append("%s %d / %d, Abhogi %d" % (w, sum(t == g for t, g in x), sum(t != g for t, g in x), sum(t == g == "Abhogi" for t, g in x)))
         print("  %3d s  %s;  R %d, Abhogi takes %d" % (sec, ";  ".join(line), base[sec], sum(t == "Abhogi" for t, _, _ in mine["before", sec])))
+    print("added AFTER the result, to take it apart: Sriranjani's clips in the set, but cut-offs of two other kinds")
+    for what in ("cut-offs as before", "cut-offs fitted on the 17 development ragas only"):
+        for sec in KNOTS:
+            i = [k for k in np.flatnonzero(isdev) if V["with Sriranjani", sec][k]]
+            v, g = np.array([V["with Sriranjani", sec][k][1] for k in i]), raga[i]
+            cut = first[sec] if what.endswith("before") else RB.fit(v, g)[0]
+            near = [val(G[k][sec], -1, use["with Sriranjani"], raga[k], singer[k], True)[1] for k in np.flatnonzero(new) if G[k][sec]]
+            hit = lambda mask: sum(V["with Sriranjani", sec][k][1] <= cut for k in np.flatnonzero(mask) if V["with Sriranjani", sec][k])
+            x = [(t, r) for t, r, c in mine["with Sriranjani", sec] if c <= cut]
+            print("  %-48s %3d s  cut-off %.4f  development %d (carried %d) of %d, the 16 others %d, Sriranjani as unknown %d, as known relative %d;  ours %d / %d, Abhogi %d" % (
+                what, sec, cut, hit(isdev), RB.carried(v, g, int((v <= cut).sum())), len(v), hit(~isdev & ~new), hit(new), sum(r <= cut for r in near), sum(t == r for t, r in x), sum(t != r for t, r in x), sum(t == r == "Abhogi" for t, r in x)))
     if sys.argv[1:] == ["write"]:
         if os.path.exists(OUT):
             O.stop("the candidate exists already")

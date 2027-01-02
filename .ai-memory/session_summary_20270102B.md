@@ -2,6 +2,7 @@
 
 > **Handoff, not a source of truth.** It links to state and copies none. If it disagrees with `PROJECT_STATUS.md`, `PROJECT_STATUS.md` wins (CLAUDE.md §4a).
 > When a newer `session_summary_*.md` exists, this one is historical.
+> **Superseded the same day** by `session_summary_20270102C.md`.
 
 ## Read first
 1. `CLAUDE.md`, then `PROJECT_STATUS.md` ("Session 2027-01-02").

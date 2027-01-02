@@ -154,3 +154,29 @@ Between the gate's lengths (reported, not part of the gate) rule B names 5.4% at
 - **Reported, whatever comes out:** (1) the 16 other ragas, old rule and new: in neither set and not fitted on, but seen; (2) Sriranjani as an *unknown* raga (its own clips taken out: this shows what a further relative like it would meet) and as a *known relative* (only its own singer out: this shows what adding it buys);
   (3) right and wrong names on our ragas, Abhogi apart, because Sriranjani's clips may take Abhogi's names.
 - **The result is a candidate,** saved as `docs/benchmark/outside_rule_candidate2.json`. `outside_rule_final.json` and section 8 stay as they are. It is not final before the pitch question of `SEALED_SET_2.md` s.4 is settled.
+
+### Result (2027-01-02, commit of the rules `2361d8e`; nothing here is a test)
+| | 30 s | 60 s | 120 s | 180 s | 240 s | 360 s |
+|---|---|---|---|---|---|---|
+| Cut-off, before / now | 0.843 / 0.813 | 0.828 / 0.754 | 0.841 / 0.765 | 0.861 / 0.768 | 0.850 / 0.794 | 0.867 / 0.819 |
+| The 16 other ragas named, before / now (of 187, then 192) | 8 / 5 | 6 / 2 | 7 / 1 | 13 / 2 | 9 / 3 | 9 / 4 |
+| Sriranjani named as an unknown raga, before / now (of 12) | 6 / 5 | 6 / 5 | 7 / 6 | 8 / 6 | 7 / 6 | 7 / 6 |
+| Sriranjani named as a known relative, now (of 12) | 1 | 0 | 0 | 0 | 0 | 0 |
+| **Right names on our ragas, before / now** | 24 / 14 | 47 / 24 | 65 / 42 | 72 / 48 | 73 / 59 | 88 / 70 |
+| of these Abhogi (10 takes) | 8 / 2 | 9 / 3 | 9 / 3 | 9 / 5 | 9 / 6 | 9 / 5 |
+
+- **Observed: adding Sriranjani stops Sriranjani,** and it costs about half of the right names at 60 s and a fifth at full length. Abhogi, its nearest relative, loses most.
+- **Observed: it does not help against the next raga of that kind.** With its own clips taken out, Sriranjani still gets a name in 5 or 6 of 12 recordings. Each close relative has to be added itself.
+
+**Taken apart after the result** (so descriptive): Sriranjani's clips in the set, but cut-offs fitted on the 17 development ragas only, without treating Sriranjani as an unknown:
+| | 30 s | 60 s | 120 s | 180 s | 240 s | 360 s |
+|---|---|---|---|---|---|---|
+| Right names on our ragas | 22 | 43 | 56 | 70 | 71 | 85 |
+| of these Abhogi | 4 | 5 | 6 | 7 | 7 | 6 |
+| The 16 other ragas named | 9 | 5 | 5 | 10 | 7 | 7 |
+| Sriranjani as unknown / known relative | 7 / 1 | 6 / 1 | 7 / 0 | 8 / 0 | 7 / 0 | 7 / 0 |
+
+- **So the clips cost little** (88 to 85 right names at full length, 47 to 43 at 60 s), apart from Abhogi. **Nearly all of the loss comes from the refitted cut-offs:** one hard raga of 18 uses up most of the 5% that may be named, and the cut-off tightens for everyone.
+- *For the researcher:* (a) the candidate as fitted: safest, about a fifth to a half fewer right names; (b) the clips in the set with the cut-offs of the 17: keeps the names, and will again fail on an unseen raga one note away from ours. A new sealed test cannot make both true.
+  Recommended: settle the pitch question of `SEALED_SET_2.md` s.4 first, then choose, then commit one rule.
+- **The cap changed nothing here:** the longest of the 69 clips is 360.0 s. It takes effect when longer recordings are added. No claim of an improvement is made for it.

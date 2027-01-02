@@ -53,3 +53,5 @@ One raga, Sriranjani (Abhogi plus one note), makes up 6, 6 and 7 of rule B's 14,
 4. **BUG-025:** close it for v1.5.0, BC and TDMS?
 5. **Letter to MTG:** send it, text in `Q-004/LICENCE_PREP.md` s.16. **Pilot:** fill section 6 of `TONIC/HOME_PILOT.md`. **Board entry:** append the package's `provenance_entry.md`.
 6. **Push** the branch `auto/2027-01-02-sealed-gate`?
+
+**Answered by the researcher the same day:** 1 (b); 2 stays a draft, Bhairavi not reduced; 3 widen the band; 4 closed for the three; 5 the researcher sends the letter and fills section 6 of the pilot, the board entry may be appended; 6 push. What came of it: `.ai-memory/session_summary_20270102C.md`.
