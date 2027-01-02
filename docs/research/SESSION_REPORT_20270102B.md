@@ -42,7 +42,7 @@ One raga, Sriranjani (Abhogi plus one note), makes up 6, 6 and 7 of rule B's 14,
 
 ## 4. Not done or not verified
 - Choosing a file in the browser itself: still untried, it needs an approval at the computer.
-- Board entry: incomplete. The hashes are in `provenance_entry.md` of the package, which I am not allowed to read.
+- Board entry: incomplete. The hashes are in `provenance_entry.md` of the package, which I am not allowed to read. **Completed 2027-01-02:** the researcher appended it.
 - No new audio downloaded; singers' and songs' names come from the collection, no raga label was checked against a second source.
 - No home singer was tested.
 

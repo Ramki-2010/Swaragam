@@ -128,3 +128,38 @@ Review Board smoke-test and runtime-validation runs, and the 2026-10-13 Q-003 Re
 Packages derived from the migrated exports exist in `review_board_archive/`. Entering them
 here is a separate decision for the researcher. ADR-019, ADR-020 and L-055 cite "session
 records outside the repository"; until those runs are entered here, that citation gap remains.
+
+### 2027-01-01 - better_scores_plan
+
+- **Kind:** live
+- **Question:** Is the evidence for TDMS/BC strong enough to lead the work plan, and is its order right?
+- **Repository HEAD at run:** `b384b91b5d9b8f838fe9b51457757e9c721c6ed8`
+- **Roster source:** roster file
+- **Reviewers:**
+  - `a231687577ac4273c` - Challenger - type `board-reviewer`, enforcement `tool` - OK
+  - `a4477546fb6a19b3d` - Measurement correctness - type `board-reviewer`, enforcement `tool` - OK
+  - `a4bec36e31abb2d79` - Statistics and evidence strength - type `board-reviewer`, enforcement `tool` - OK
+  - `ae4557baf8350aba7` - Carnatic musicology - type `board-reviewer`, enforcement `tool` - OK
+  - `adc48bf3b5f8a8ce3` - Home singer and product value - type `board-reviewer`, enforcement `tool` - OK
+  - `a34e489110293590d` - Governance and sequencing - type `board-reviewer`, enforcement `tool` - OK
+- **Isolation verification:** No reviewer file-access call named session logs, subagent logs or review_board_archive (parent search of all six transcripts)
+- **Package:** `review_board_archive/2027-01-01/better_scores_plan_1847` (local, untracked)
+- **SHA256SUMS.txt:** `7f44261f9d3dc24ce8f1768de248d2379a42e1ab07a0bfba05415d4cc8d65a63` (26 files)
+- **Key artifacts (sha256):**
+  - `roster.json`: `77e4d5afbb1c74cc910d62a30be2d385212f970db8f010e930e5912dd88a56b5`
+  - `manifest.json`: `c5b483eb058c7eb8af1963310008d0d210ba12bdec69bde5bdba1879113b32b2`
+  - `secret_scan_report.json`: `b657ce1d3f181633d70d164146bc1ee6f3e5e9a4319336e66e87475a649830f0`
+  - `brief_review_board_brief_20270101_1842.md`: `a1c1288aab800a45a2dbc7733b92087e47852fabaa07b43c2f35c527c3ff60f2`
+  - `report_review_board_report_20270101_1842.md`: `228aada097de94b482cc82f9b817da8022dc97859142c1875cba2862db8c676d`
+  - `reviewer_reports/1_Challenger.md`: `4b04f6c0de49af6072063809de388218d433394e2930218b0444dae62c968637`
+  - `reviewer_reports/2_Measurement_correctness.md`: `bd7446c93d6f8b8d677b2b189f621ade0027c4c2b83764ce0bd1cd368c2dc7e2`
+  - `reviewer_reports/3_Statistics_and_evidence_strength.md`: `27ece52a67bf94589868ebd77c7c160d432864c4bfa0547154fb10cdc0538373`
+  - `reviewer_reports/4_Carnatic_musicology.md`: `2be2792fc9701c7caa86a192e4f1f948bfdfaed564a88bb0c3d0df5035b14e12`
+  - `reviewer_reports/5_Home_singer_and_product_value.md`: `7bf738eef33da4184456dbcadaeee21fa1d45a329617e2181b48284a8af87d93`
+  - `reviewer_reports/6_Governance_and_sequencing.md`: `d789c1202c3a4f145a4d03c1f92d44b5d4fa6a5ee55c78acf8bb26ff2c44bd10`
+- **Secret scan:** 0 findings (best-effort)
+- **Limitations:** none recorded
+- **Addendum (2027-01-02):**
+  - **Completes the incomplete entry** of the same heading above. The researcher appended the generated text from the package; the assistant, which may not read the package, added only this addendum and blank lines. Cite the two entries together.
+  - **Still an exploratory review record, not experimental proof** (researcher, 2027-01-02). No canonical document may cite it as evidence for a result.
+  - The hashes were **not** re-checked against the package by the assistant. The recorded HEAD exists in this repository (commit of 2027-01-01).

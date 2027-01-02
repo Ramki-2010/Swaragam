@@ -242,7 +242,7 @@ features computed from the unchecked Sa; review each before starting it.
 - TDMS with a ratio rule for UNKNOWN: on the 62 external recordings 48 correct, 1 wrong, 13 UNKNOWN, and 16 still named with their raga removed (v1.5.0: 22 / 3 / 37 and 30). Exploratory, on recordings already seen; home singing is
   untested (`docs/research/TONIC/BETTER_SCORES.md` s.9-10).
 
-**Session 2027-01-02** (two written plans by the researcher; the first part is merged and pushed, the later parts are on branch `auto/2027-01-02-sealed-gate`, pushed, not merged):
+**Session 2027-01-02** (two written plans by the researcher; the first part is merged and pushed, the later parts were merged on 2027-01-02, once the board entry was complete):
 - **Ragas never taught, measured for the first time on real ones** (204 recordings of 17 ragas). Given a name, always wrong, at 30 s / 60 s / up to 6 minutes: v1.4 45 / 49 / 38%, v1.5.0 44 / 45 / 36%, TDMS with the ratio rule 7 / 12 / 20%. The researcher's limits are 5% false
   names and 10% of right names lost; no rule tried met both on these ragas (`docs/research/TONIC/OUTSIDE_RAGAS_DRAFT.md` s.6).
 - **Later the same day the other 17 ragas were opened, once, with a final rule (B, "none of these" set): FAILED.** It names 7.0 / 5.9 / 7.8% at 30 s / 60 s / full length against the limit of 5% (v1.5.0: 46 / 33 / 34%). Nothing adopted, no TDMS ADR; no unopened outside raga is left in this data set (same file, s.7-8).
