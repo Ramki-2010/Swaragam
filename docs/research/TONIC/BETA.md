@@ -133,3 +133,13 @@ a singer, so this tests the path, not accuracy. *Not covered:* choosing a file i
 
 None was refused for too little singing. These are trained singers with many ornaments, so few notes stay on one 10-cent step; plain home singing may pass more often, and no home singer was tested. The guard was added to stop held notes from getting a raga name, and it does.
 **Not changed.** Options for the researcher: keep it and ask for at least a minute; or count a note as steady within a wider band than one 10-cent step, which needs a rule and a check that held notes are still refused.
+
+## A wider band for the three-note check (rule written 2027-01-02, before any refusal was counted with it)
+**Decided by the researcher:** widen the band per note; a single held note must still be refused; no clear target for the share of refusals was set.
+- **Old:** a note is held if 5 frames in a row (0.12 s) sit on the same 10-cent step; notes are told apart by rounding to semitones.
+- **New:** 5 frames in a row may spread over a **band** of cents. Two notes count as different only if they lie at least **75 cents** apart (three quarters of a semitone), so a note that wavers across a border between semitones stays one.
+  To look like three notes, one held note must wander over more than 150 cents.
+- **The band is set from held notes alone:** the widest of 10, 20, 30, 40, 50 and 60 cents that refuses **every** imitated held note and the real held Sa in `home_takes`. Script: `scripts/sandbox_beta_notes.py held`. Imitated: 30 s, a new breath every 4 s, at 20 places within a semitone,
+  vibrato of up to 50 cents either way at 4 to 7 per second, slow wander of up to 20 cents (standard deviation), each breath starting up to 200 cents too low and rising within 0.1 to 0.5 s.
+- Then the refusals of real singing are counted once (`sandbox_beta_real_audio.py guard`) and reported as they are.
+- Only this check changes. Scoring, its steady notes (`s72_features.py`) and the margins do not.

@@ -35,6 +35,8 @@ MIN_FRAMES, MIN_GATING = 200, 0.05          # the limits build_dataset_v140.py u
 # Fewest notes in any Carnatic raga (M. Balamuralikrishna's three-note ragas; secondary source, Wikipedia): a definition, not a tuned figure.  It stops held
 # notes, which the scoring would name.  Passing it does not show that the input is a raga: glides and random notes pass.
 MIN_NOTES = 3
+# What counts as a held note: rule and its reasons in docs/research/TONIC/BETA.md, last section.  Used by this check only, never by the scoring.
+NOTE_FRAMES, NOTE_BAND, NOTE_APART = S72.MIN_RUN, 10.0, 75.0       # about 0.12 s; cents; cents
 
 
 def sa_to_hz(text):
@@ -108,9 +110,24 @@ def extract(audio_path):
     return f0, voiced
 
 
-def distinct_notes(gated):
-    """How many different semitones above Sa are held for at least S72.MIN_RUN frames, octaves ignored."""
-    return len(set(np.round(S72._steady_notes(gated) / 100).astype(int) % 12))
+def distinct_notes(gated, band=None):
+    """How many different notes are held: stretches of NOTE_FRAMES frames that stay within NOTE_BAND cents, then the most of them that lie at least NOTE_APART
+    cents from each other, octaves ignored.  A note that wavers across the border between two semitones stays one note."""
+    c = np.asarray(gated, dtype=float)
+    if len(c) < NOTE_FRAMES:
+        return 0
+    w = np.lib.stride_tricks.sliding_window_view(c, NOTE_FRAMES)
+    d = (w - w[:, :1] + 600) % 1200 - 600
+    steady = np.ptp(d, axis=1) <= (NOTE_BAND if band is None else band) + 1e-6
+    notes = np.unique(np.round((w[:, 0] + np.median(d, axis=1))[steady], 3) % 1200)
+    most = 0
+    for first in notes:
+        rest, n, last = np.sort((notes - first) % 1200), 0, -NOTE_APART
+        for x in rest:
+            if x - last >= NOTE_APART - 1e-6 and (n == 0 or 1200 - x >= NOTE_APART - 1e-6):
+                n, last = n + 1, x
+        most = max(most, n)
+    return most
 
 
 def recognise_pitch(f0, voiced, sa_hz, models):
