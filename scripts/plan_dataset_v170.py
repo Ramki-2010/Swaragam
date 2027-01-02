@@ -16,6 +16,7 @@ import zipfile
 from collections import Counter, defaultdict
 
 import fetch_saraga_audiovisual as F
+import sealed_set_2 as Z
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BENCH = os.path.join(ROOT, "docs", "benchmark")
@@ -118,7 +119,8 @@ def main(meta, saved=None):
         ok = min(singers, songs) >= NEED
         print("%-17s recordings %d, with a voice track %d, singers %d, songs %d -> %s" % (g, len(x), len(voice), singers, songs, "enough" if ok else "too few"))
         if ok:
-            table += [dict(clip="(new)", raga=g, status="new raga", source="zenodo 17405610", source_entry=r["voice"], singer=r["singer"], title=r["title"], bytes=r["bytes"], licence="CC BY-NC 4.0 (Zenodo record)",
+            held = F.plain(g) in Z.sealed_ragas()                # decided 2027-01-02: a raga of the second sealed set may not join the library
+            table += [dict(clip="(new)", raga=g, status="held back: sealed set 2" if held else "new raga", source="zenodo 17405610", source_entry=r["voice"], singer=r["singer"], title=r["title"], bytes=r["bytes"], licence="CC BY-NC 4.0 (Zenodo record)",
                            licence_ready="yes", what_is_missing="download, Sa, copy check, label check") for r in voice]
     with open(OUT, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, COLUMNS, restval="", lineterminator="\n")

@@ -21,8 +21,33 @@ import outside_split                                                            
 import s72_features as S72                                                                          # noqa: E402
 import sandbox_better_scores as X                                                                   # noqa: E402
 import sandbox_outside_ragas as O                                                                   # noqa: E402
+import sealed_set_2 as Z                                                                             # noqa: E402
 import sandbox_tonic_common as T                                                                    # noqa: E402
 import v150_models as V                                                                             # noqa: E402
+
+
+class SecondSealedSet(unittest.TestCase):
+    """SEALED_SET_2.md: no raga of ours, none of the 34 opened ones, and nothing of it in a library."""
+    BENCH = os.path.join(os.path.dirname(SCRIPTS), "docs", "benchmark")
+
+    def rows(self, name):
+        with open(os.path.join(self.BENCH, name), encoding="utf-8", newline="") as fh:
+            return list(csv.DictReader(fh))
+
+    def test_only_new_ragas(self):
+        for r in self.rows("sealed_set_2.csv"):
+            self.assertIsNone(Z.verdict([r["raga_as_labelled"]]), r["title"])
+        opened = {Z.raga_of(r["raga"]) for r in self.rows("outside_ragas_split.csv")}
+        self.assertFalse(opened & Z.sealed_ragas())
+        self.assertFalse(Z.OURS & Z.sealed_ragas())
+
+    def test_nothing_sealed_in_a_library_or_plan(self):
+        held = {r["entry"] for r in self.rows("sealed_set_2.csv")}
+        for path in glob.glob(os.path.join(self.BENCH, "*.csv")):
+            for r in self.rows(os.path.basename(path)):
+                if os.path.basename(path) != "sealed_set_2.csv" and "source_entry" in r and not r.get("status", "").startswith("held back"):
+                    self.assertNotIn(r["source_entry"], held, path)
+                    self.assertNotIn(Z.raga_of(r.get("raga_label") or r.get("raga") or ""), Z.sealed_ragas(), path)
 
 
 class MelodySurface(unittest.TestCase):

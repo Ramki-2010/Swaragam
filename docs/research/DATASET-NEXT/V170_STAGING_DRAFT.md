@@ -55,3 +55,9 @@ Counted only where a separate voice track exists; near-identical titles count as
 2. New recordings: download, Sa from the drone, copy check against our clips, and a second source for each raga label (one label in this collection was already contradicted).
 3. A test set must be set aside first. The 34 outside ragas of Zenodo 7278506 are all seen, and Behag, Khamas, Varali, Purvikalyani, Kharaharapriya and Reetigowla are among them: a raga that joins the library can no longer count as an outside raga.
 4. Length of library clips: see `TONIC/LENGTH_DIAGNOSTIC.md`.
+
+## 6. Decisions of the researcher, 2027-01-02 (later the same day)
+- **This stays a staging draft.** v1.4.0 stays intact for internal research while the licence answer is awaited. **Bhairavi is not reduced:** it keeps its 11 clips for now, so the table of section 2 ("6 clips after") is not carried out.
+- **No new raga joins until a second sealed set is fixed.** It is fixed since (`TONIC/SEALED_SET_2.md`), and it holds **Hindolam and Hamsadhwani: neither can join v1.7.0.** The 8 Hindolam rows of the list now read "held back: sealed set 2"; `plan_dataset_v170.py` does the same by itself.
+- Still free by section 3, because they were opened earlier: Behag, Purvikalyani, Varali, Kharaharapriya. Adding them is not decided.
+- **Library clips: at most 6 minutes each** (`TONIC/LENGTH_DIAGNOSTIC.md` s.4).
