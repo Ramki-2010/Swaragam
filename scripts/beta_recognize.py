@@ -2,8 +2,8 @@
 Home-beta recogniser: the singer gives Sa; features match the v1.4.0 models.
 
 Differs from recognize_raga_v12.py in three ways only: Sa is supplied (never estimated), the repaired
-stability gate is applied, as it was to the models, and a take that sits almost wholly on fewer than MIN_NOTES
-notes is refused.  Scoring, weights and margins are
+stability gate is applied, as it was to the models, and a take that stays almost wholly within fewer than MIN_NOTES
+narrow regions is refused.  Scoring, weights and margins are
 imported from recognize_raga_v12.py unchanged.  Not a baseline; v1.3.2 stays canonical.
 
 Usage: python scripts/beta_recognize.py AUDIO --sa D#        (note name, A4 = 440)
@@ -34,6 +34,7 @@ NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 MIN_FRAMES, MIN_GATING = 200, 0.05          # the limits build_dataset_v140.py uses
 # Fewest notes in any Carnatic raga (M. Balamuralikrishna's three-note ragas; secondary source, Wikipedia): a definition, not a tuned figure.  It stops held
 # notes, which the scoring would name.  Passing it does not show that the input is a raga: glides and random notes pass.
+# It counts regions (below), so neighbouring notes count together: Sa, Ri and Ga alone are 2.
 MIN_NOTES = 3
 # A note is a region of NOTE_WIDTH cents: one held note stays one even if it wavers by a semitone either way.  The notes of a take are the fewest such regions that
 # hold NOTE_COVER of its kept frames.  Set from held notes: docs/research/TONIC/BETA.md, last section.  Used by this check only, never by the scoring.
@@ -137,8 +138,8 @@ def recognise_pitch(f0, voiced, sa_hz, models):
         return dict(status="couldnt_process", reason="not enough steady singing", **info)
     info["distinct_notes"] = distinct_notes(gated)
     if info["distinct_notes"] < MIN_NOTES:
-        return dict(status="couldnt_process", reason="nearly all of it sits on one or two notes; sing a song or a longer "
-                    "phrase, best for a minute or more", **info)
+        return dict(status="couldnt_process", reason="the singing stays within too narrow a range of notes; sing a song or a "
+                    "longer phrase, best for a minute or more", **info)
     return dict(score(*R_features(gated), models), **info)
 
 

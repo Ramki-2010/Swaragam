@@ -167,3 +167,8 @@ None was refused for too little singing. These are trained singers with many orn
 - **Nothing else changed:** every take that passes gets the same raga and margin as before; leave-one-out is still 32 / 8 / 29; the phone recording gets the same "not sure".
 - The page now asks for **at least a minute** of singing; until now it named only the upper limit.
 - *Limits:* imitated held notes, one real one, and trained singers. No home singer was tested. Passing the check still does not show that the input is a raga.
+
+**Limits found in a review the same day:**
+- **The check counts regions, not notes.** Notes that lie close together share a region: a take on Sa, Ri2 and Ga3 alone counts as 2 and is refused, although it has three notes (the old check let it pass). A take has to spread over more than about four semitones. The unit test for three notes had been changed to wider notes; the Sa-Ri-Ga case is back in it, with its true result.
+- The refusal now says that the take stays within a narrow range, not that it holds one or two notes.
+- The second draw of held notes was on screen before 92% was chosen. A third draw made afterwards: 3,600 of 3,600 refused, least share in one region 93.2%.

@@ -33,3 +33,10 @@ List: `docs/benchmark/sealed_set_2.csv`. Script: `scripts/sealed_set_2.py`. **No
 ## 4. Needed before it is opened: the pitch must match
 The "none of these" set and all cut-offs were made from the **published** pitch of Zenodo 7278506. These recordings, like our 69 clips, would use **our own** tracker. That alone could pull them towards our clips and cause false names.
 *Not measured.* It can be, without touching this set: the same collection has 83 recordings with a voice track of ragas already opened (Behag 9, Varali 7, Kharaharapriya 6, Purvikalyani 8 and others). They would have to be downloaded, which the researcher has not authorised; the 2027-01-01 go-ahead covered our seven ragas.
+
+## 5. Corrections, 2027-01-02, same day (text above left as written; the list and the gate are unchanged)
+1. Section 1, "No single raga can carry the result": **wrong.** Hindolam has 8 recordings and about 5 names are allowed, so Hindolam alone can make the test fail. That is why it is also reported apart.
+2. Section 1, "Used before": **incomplete for Hamsadhwani.** Two recordings were used, not one. *Alapana_HAM_Test.wav* was one of the early test files and was scored again and again while settings of the v1.x system were tried (`.ai-memory/datasets.md`, `.ai-memory/bugs.md` BUG-001 and BUG-009, `scripts/sandbox_phase1_pcd_only.py`, `sandbox_phase2_alpha.py`, `test_dyad_weights.py`).
+   The other, *Sadabalarupapi Shlokam*, was also made voice-only, kept as a seed clip (never in a model) and evaluated on 2026-03-21, when it was called Kalyani once.
+   So "no rule was fitted on them" holds for the distance rules R, A and B. For the weights and margins of v1.x, which v1.4 and v1.5.0 still use, it is **not established.** Whether the alapana is one of the three test recordings is not established either; its source is not recorded.
+3. For a clean reading the result is therefore also given **without Hamsadhwani.** It stays in the gate.

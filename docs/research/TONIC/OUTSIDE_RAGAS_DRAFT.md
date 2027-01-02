@@ -180,3 +180,8 @@ Between the gate's lengths (reported, not part of the gate) rule B names 5.4% at
 - *For the researcher:* (a) the candidate as fitted: safest, about a fifth to a half fewer right names; (b) the clips in the set with the cut-offs of the 17: keeps the names, and will again fail on an unseen raga one note away from ours. A new sealed test cannot make both true.
   Recommended: settle the pitch question of `SEALED_SET_2.md` s.4 first, then choose, then commit one rule.
 - **The cap changed nothing here:** the longest of the 69 clips is 360.0 s. It takes effect when longer recordings are added. No claim of an improvement is made for it.
+
+**Corrections to section 9, 2027-01-02, same day** (text above left as written):
+1. "It does not help against the next raga of that kind" was **not observed.** When Sriranjani is judged as an unknown, its own clips are taken out, so it meets the same set as before and only the cut-off differs. This run cannot show whether Sriranjani's clips help against another relative. "Each close relative has to be added itself" does not follow.
+2. Option (b) "will again fail" should read **may fail.**
+3. The cap is checked for the 69 clips only. The comparison with complete recordings in the same script is kept as it was, to reproduce sections 6 and 8; a library built elsewhere has to check its own clips.

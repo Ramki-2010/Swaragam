@@ -155,6 +155,7 @@ class Pitch(unittest.TestCase):
         self.assertEqual(B.distinct_notes(np.repeat([0.0, 1200.0, 300.0, 700.0], 50)), 3)     # the octave is the same note
         self.assertEqual(B.distinct_notes(np.repeat([740.0, 760.0, 1190.0, 10.0], 50)), 2)    # wavering across a semitone border, and across Sa, adds none
         self.assertEqual(B.distinct_notes(np.repeat([500.0, 590.0, 700.0], [6, 6, 400])), 1)  # a slide into a note adds none
+        self.assertEqual(B.distinct_notes(np.repeat([0.0, 200.0, 400.0], 50)), 2)             # a known limit: neighbouring notes share a region (BETA.md)
         self.assertEqual(B.distinct_notes(np.zeros(0)), 0)
 
     def test_held_note_is_refused_before_scoring(self):

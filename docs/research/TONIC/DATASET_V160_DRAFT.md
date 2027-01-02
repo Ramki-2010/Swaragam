@@ -91,3 +91,5 @@ Listening to the complete recording instead of its first 6 minutes (25 recording
 
 **Added 2027-01-02, against section 7's preference for the complete version:** with the ratio rule at full length, the complete version names 54 of 204 recordings of ragas never taught, the first-6-minute version 33, the 69 clips alone 41
 (`OUTSIDE_RAGAS_DRAFT.md` section 6). Which version is the better candidate is open again. The researcher decided that v1.6.0 is not adopted with v1.5.0.
+
+**2027-01-02, decided by the researcher:** library clips are at most 6 minutes long (`LENGTH_DIAGNOSTIC.md` s.4). This overrides section 7's preference for the complete version.
