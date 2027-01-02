@@ -149,3 +149,21 @@ None was refused for too little singing. These are trained singers with many orn
 **Second rule, written after that result and still before any refusal of real singing was counted:** a slide is short, so a note must also be held long enough.
 - **Band: 50 cents** (25 either way, the drift the stability gate itself allows). 75 cents apart as before.
 - **Share:** a note counts only if steady stretches within 37.5 cents of it make up a given share of all kept frames. The share is the smallest whole percent that refuses **every** imitated held note and the real held Sa. It is then tried on imitated held notes drawn anew (another seed); what passes there is reported.
+
+**Second result: refuses held notes, but also most real singing.** A share of 7% refused every held note, also with another seed. It then refused 56% of 30 s and 52% of 60 s takes of the 69 clips (72 and 65% of the 25). Dropped. Ornamented singing rarely rests on any one note.
+
+**Third rule, in use. Written after those refusals were seen,** so the percentages below describe it and do not test it. The question is turned round: is nearly the whole take one or two held notes?
+- A note is a region of **200 cents**, so a held note stays one note even when it wavers by a semitone either way. The notes of a take are the fewest regions that hold **92%** of its kept frames; under 3, no name.
+- **92% comes from the held notes:** each of the 3,600 had at least 92.5% of itself in one region. It was chosen after a look at real takes with 75 to 90%.
+
+| Refused only by this check | 30 s: old | 30 s: now | 60 s: old | 60 s: now |
+|---|---|---|---|---|
+| The 69 clips | 178 of 742 (24%) | 30 (4%) | 29 of 365 (8%) | 8 (2%) |
+| The 25 new recordings | 60 of 279 (22%) | 17 (6%) | 6 of 138 (4%) | 4 (3%) |
+
+- **Held notes:** all 3,600 refused, and another 3,600 drawn anew (old check: 29 and 27 slipped through). Two held notes in one take: all 1,800 pairs refused, twice. The real held Sa, sent as a song through the running server, is refused.
+- **Some takes changed the other way:** 32 that passed before are now refused (13 + 7 of the 69 clips, 9 + 3 of the 25).
+- **More answers also means more wrong ones:** of the 246 takes now let through, scored with models that contain the 69 clips, 147 get the right name, 18 a wrong one and 81 none. The 69 clips are in the models, so this is not accuracy.
+- **Nothing else changed:** every take that passes gets the same raga and margin as before; leave-one-out is still 32 / 8 / 29; the phone recording gets the same "not sure".
+- The page now asks for **at least a minute** of singing; until now it named only the upper limit.
+- *Limits:* imitated held notes, one real one, and trained singers. No home singer was tested. Passing the check still does not show that the input is a raga.

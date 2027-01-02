@@ -2,7 +2,7 @@
 Home-beta recogniser: the singer gives Sa; features match the v1.4.0 models.
 
 Differs from recognize_raga_v12.py in three ways only: Sa is supplied (never estimated), the repaired
-stability gate is applied, as it was to the models, and a take with fewer than MIN_NOTES different steady
+stability gate is applied, as it was to the models, and a take that sits almost wholly on fewer than MIN_NOTES
 notes is refused.  Scoring, weights and margins are
 imported from recognize_raga_v12.py unchanged.  Not a baseline; v1.3.2 stays canonical.
 
@@ -35,8 +35,9 @@ MIN_FRAMES, MIN_GATING = 200, 0.05          # the limits build_dataset_v140.py u
 # Fewest notes in any Carnatic raga (M. Balamuralikrishna's three-note ragas; secondary source, Wikipedia): a definition, not a tuned figure.  It stops held
 # notes, which the scoring would name.  Passing it does not show that the input is a raga: glides and random notes pass.
 MIN_NOTES = 3
-# What counts as a held note: rule and its reasons in docs/research/TONIC/BETA.md, last section.  Used by this check only, never by the scoring.
-NOTE_FRAMES, NOTE_BAND, NOTE_APART, NOTE_SHARE = S72.MIN_RUN, 50.0, 75.0, 1.0       # about 0.12 s; cents; cents; share of the kept frames (1.0 = not set yet)
+# A note is a region of NOTE_WIDTH cents: one held note stays one even if it wavers by a semitone either way.  The notes of a take are the fewest such regions that
+# hold NOTE_COVER of its kept frames.  Set from held notes: docs/research/TONIC/BETA.md, last section.  Used by this check only, never by the scoring.
+NOTE_WIDTH, NOTE_COVER = 200, 0.92
 
 
 def sa_to_hz(text):
@@ -110,27 +111,20 @@ def extract(audio_path):
     return f0, voiced
 
 
-def distinct_notes(gated, share=None):
-    """How many different notes are held.  Stretches of NOTE_FRAMES frames that stay within NOTE_BAND cents are steady; a note counts if steady stretches around it
-    make up NOTE_SHARE of all kept frames; the answer is the most such notes that lie at least NOTE_APART cents from each other, octaves ignored.
-    A note that wavers across the border between two semitones stays one, and a short slide into a note adds none."""
-    c, share = np.asarray(gated, dtype=float), NOTE_SHARE if share is None else share
-    if len(c) < NOTE_FRAMES:
-        return 0
-    w = np.lib.stride_tricks.sliding_window_view(c, NOTE_FRAMES)
-    d = (w - w[:, :1] + 600) % 1200 - 600
-    steady = np.ptp(d, axis=1) <= NOTE_BAND + 1e-6
-    notes, n = np.unique(np.round(w[:, 0] + np.median(d, axis=1), 3)[steady] % 1200, return_counts=True)
-    near = np.abs((notes[:, None] - notes[None] + 600) % 1200 - 600) < NOTE_APART / 2
-    notes = notes[near @ n >= share * len(c)]
-    most = 0
-    for first in notes:
-        k, last = 1, 0.0
-        for x in np.sort((notes - first) % 1200):
-            if x - last >= NOTE_APART - 1e-6 and 1200 - x >= NOTE_APART - 1e-6:
-                k, last = k + 1, x
-        most = max(most, k)
-    return most
+def note_cover(gated):
+    """Share of the kept frames in the fullest region of NOTE_WIDTH cents, in the two fullest together, and so on; octaves ignored."""
+    h = np.bincount(np.round(np.asarray(gated) / 10).astype(int) % 120, minlength=120).astype(float)
+    total, k, out = max(h.sum(), 1), NOTE_WIDTH // 10 + 1, []
+    while h.sum() > 0:
+        s = np.convolve(np.r_[h, h[:k - 1]], np.ones(k), "valid")
+        h[(np.argmax(s) + np.arange(k)) % 120] = 0
+        out.append(1 - h.sum() / total)
+    return out
+
+
+def distinct_notes(gated):
+    """How many note regions are needed to hold NOTE_COVER of the kept frames."""
+    return int(sum(x < NOTE_COVER for x in note_cover(gated))) + 1 if len(gated) else 0
 
 
 def recognise_pitch(f0, voiced, sa_hz, models):
@@ -143,8 +137,8 @@ def recognise_pitch(f0, voiced, sa_hz, models):
         return dict(status="couldnt_process", reason="not enough steady singing", **info)
     info["distinct_notes"] = distinct_notes(gated)
     if info["distinct_notes"] < MIN_NOTES:
-        return dict(status="couldnt_process", reason="fewer than 3 different steady notes; sing a longer phrase or the "
-                    "full scale, holding some notes", **info)
+        return dict(status="couldnt_process", reason="nearly all of it sits on one or two notes; sing a song or a longer "
+                    "phrase, best for a minute or more", **info)
     return dict(score(*R_features(gated), models), **info)
 
 

@@ -5,6 +5,7 @@ Expected values are worked out by hand from the definitions in ADR-023 and DRONE
 import ast
 import csv
 import glob
+import json
 import os
 import subprocess
 import sys
@@ -151,12 +152,16 @@ class Pitch(unittest.TestCase):
 
     def test_distinct_notes(self):
         self.assertEqual(B.distinct_notes(np.full(50, 700.0)), 1)
-        self.assertEqual(B.distinct_notes(np.repeat([0.0, 1200.0, 200.0, 400.0], 5)), 3)      # the octave is the same note
+        self.assertEqual(B.distinct_notes(np.repeat([0.0, 1200.0, 300.0, 700.0], 50)), 3)     # the octave is the same note
+        self.assertEqual(B.distinct_notes(np.repeat([740.0, 760.0, 1190.0, 10.0], 50)), 2)    # wavering across a semitone border, and across Sa, adds none
+        self.assertEqual(B.distinct_notes(np.repeat([500.0, 590.0, 700.0], [6, 6, 400])), 1)  # a slide into a note adds none
+        self.assertEqual(B.distinct_notes(np.zeros(0)), 0)
 
     def test_held_note_is_refused_before_scoring(self):
         f0 = np.full(400, 330.0)
         r = B.recognise_pitch(f0, np.ones(400, bool), 220.0, {})
         self.assertEqual((r["status"], r["distinct_notes"]), ("couldnt_process", 1))
+        json.dumps(r)                                                                         # the server sends it as JSON
 
     def test_fast_pyin_equals_librosa(self):
         import librosa

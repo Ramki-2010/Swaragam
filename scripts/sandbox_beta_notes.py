@@ -1,7 +1,7 @@
 """
 The home beta's three-note check, set from held notes only.  Rule: docs/research/TONIC/BETA.md, last section.
 
-    python scripts/sandbox_beta_notes.py held     how long a note must be held so that every held note, imitated and real, is refused
+    python scripts/sandbox_beta_notes.py held     how much of a held note, imitated or real, lies in one note region; what one and two notes give
     python scripts/sandbox_beta_notes.py same     answers of takes that pass the old and the new check are equal, and which takes change sides
 """
 import glob
@@ -15,7 +15,6 @@ import beta_recognize as B
 import s72_features as S72
 import sandbox_tonic_common as T
 
-SHARES = [k / 100 for k in range(1, 21)]
 FPS = 22050 / 512
 
 
@@ -50,22 +49,21 @@ def imitated(seed):
 
 
 def held_notes():
-    x = list(imitated(0))
-    print("%d imitated held notes; old check lets %d through" % (len(x), sum(old_count(g) >= B.MIN_NOTES for g in x)))
     real = []
     for p in glob.glob(os.path.join(T.ROOT, "pcd_results", "home_takes", "Sa*")):
         f0, v = B.extract(p)
         for sa in (200., B.measure_sa(p)["sa_hz"]):
             keep, c = T.gate_repaired(f0, sa, v.astype(bool))
             real.append(c[keep])
-    for s in SHARES:
-        n = [B.distinct_notes(g, s) for g in x]
-        r = [B.distinct_notes(g, s) for g in real]
-        print("  held for %2.0f%% of the time: lets %d through, most notes counted %d; real held Sa: %s notes" % (100 * s, sum(k >= B.MIN_NOTES for k in n), max(n), r))
-        if max(n + r) < B.MIN_NOTES:
-            y = [B.distinct_notes(g, s) for g in imitated(1)]
-            return print("smallest share that refuses all: %.0f%%; drawn anew, %d of %d pass" % (100 * s, sum(k >= B.MIN_NOTES for k in y), len(y)))
-    print("no share up to 20% refuses all")
+    for seed in (0, 1):
+        x = list(imitated(seed))
+        one = [B.note_cover(g)[0] for g in x]
+        two = [(B.note_cover(np.r_[a, b + 500 * (-1) ** k]) + [1.])[1] for k, (a, b) in enumerate(zip(x[::2], x[1::2]))]      # one take, two held notes a fourth or a fifth apart
+        print("drawn with seed %d, %d held notes: least share in one region %.3f, 1st percentile %.3f; the same for two held notes, %d pairs, in two regions %.3f, %.3f" % (
+            seed, len(x), min(one), np.percentile(one, 1), len(two), min(two), np.percentile(two, 1)))
+        print("  refused with %d%%: %d of %d, two notes %d of %d; the old check refuses %d" % (100 * B.NOTE_COVER, sum(B.distinct_notes(g) < B.MIN_NOTES for g in x), len(x), sum(t >= B.NOTE_COVER for t in two), len(two),
+                                                                                             sum(old_count(g) < B.MIN_NOTES for g in x)))
+    print("real held Sa: %s" % [round(float(B.note_cover(g)[0]), 3) for g in real])
 
 
 def same():
