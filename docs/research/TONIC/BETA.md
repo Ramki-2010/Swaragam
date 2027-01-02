@@ -143,3 +143,9 @@ None was refused for too little singing. These are trained singers with many orn
   vibrato of up to 50 cents either way at 4 to 7 per second, slow wander of up to 20 cents (standard deviation), each breath starting up to 200 cents too low and rising within 0.1 to 0.5 s.
 - Then the refusals of real singing are counted once (`sandbox_beta_real_audio.py guard`) and reported as they are.
 - Only this check changes. Scoring, its steady notes (`s72_features.py`) and the margins do not.
+
+**First result: no band passes** (`held`, commit `da7f526`). Of 3,600 imitated held notes, 126 pass as three notes even at 10 cents, most of them because the slide up at the start of a breath is counted as notes; the real held Sa counts as three from 40 cents. The old check also lets 29 through. So a wider band alone cannot do what was asked.
+
+**Second rule, written after that result and still before any refusal of real singing was counted:** a slide is short, so a note must also be held long enough.
+- **Band: 50 cents** (25 either way, the drift the stability gate itself allows). 75 cents apart as before.
+- **Share:** a note counts only if steady stretches within 37.5 cents of it make up a given share of all kept frames. The share is the smallest whole percent that refuses **every** imitated held note and the real held Sa. It is then tried on imitated held notes drawn anew (another seed); what passes there is reported.

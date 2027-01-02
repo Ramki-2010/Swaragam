@@ -1,7 +1,7 @@
 """
-The band of the home beta's three-note check, set from held notes only.  Rule: docs/research/TONIC/BETA.md, last section.
+The home beta's three-note check, set from held notes only.  Rule: docs/research/TONIC/BETA.md, last section.
 
-    python scripts/sandbox_beta_notes.py held     which bands refuse every held note, imitated and real
+    python scripts/sandbox_beta_notes.py held     how long a note must be held so that every held note, imitated and real, is refused
     python scripts/sandbox_beta_notes.py same     answers of takes that pass the old and the new check are equal, and which takes change sides
 """
 import glob
@@ -15,7 +15,7 @@ import beta_recognize as B
 import s72_features as S72
 import sandbox_tonic_common as T
 
-BANDS = (10, 20, 30, 40, 50, 60)
+SHARES = [k / 100 for k in range(1, 21)]
 FPS = 22050 / 512
 
 
@@ -41,32 +41,31 @@ def old_count(g):
     return len(set(np.round(S72._steady_notes(g) / 100).astype(int) % 12))
 
 
-def held_notes():
-    rng, most, n = np.random.default_rng(0), {b: 0 for b in BANDS}, 0
-    bad, old = {b: [] for b in BANDS}, 0
+def imitated(seed):
+    """Kept frames of 3600 imitated held notes."""
+    rng = np.random.default_rng(seed)
     for place, vib, rate, wander, (scoop, rise) in itertools.product(range(0, 100, 5), (0, 15, 30, 50), (4, 5.5, 7), (0, 10, 20), ((0, .1), (100, .1), (100, .3), (200, .1), (200, .3), (200, .5))):
-        if vib == 0 and rate != 4:
-            continue
-        g = gated(held(place, vib, rate, wander, scoop, rise, rng), 200.)
-        n, old = n + 1, old + (old_count(g) >= B.MIN_NOTES)
-        for b in BANDS:
-            k = B.distinct_notes(g, b)
-            most[b] = max(most[b], k)
-            if k >= B.MIN_NOTES:
-                bad[b].append((vib, wander, scoop, rise))
-    print("%d imitated held notes; old check lets %d through" % (n, old))
-    real = {}
+        if vib or rate == 4:
+            yield gated(held(place, vib, rate, wander, scoop, rise, rng), 200.)
+
+
+def held_notes():
+    x = list(imitated(0))
+    print("%d imitated held notes; old check lets %d through" % (len(x), sum(old_count(g) >= B.MIN_NOTES for g in x)))
+    real = []
     for p in glob.glob(os.path.join(T.ROOT, "pcd_results", "home_takes", "Sa*")):
         f0, v = B.extract(p)
         for sa in (200., B.measure_sa(p)["sa_hz"]):
             keep, c = T.gate_repaired(f0, sa, v.astype(bool))
-            real[os.path.basename(p), round(sa)] = {b: B.distinct_notes(c[keep], b) for b in BANDS}
-    for b in BANDS:
-        x = bad[b]
-        print("  band %2d cents: lets %d through, most notes counted %d; of those, by rise (cents, s): %s;  real held Sa: %s notes" % (
-            b, len(x), most[b], {k: sum(y[2:] == k for y in x) for k in sorted({y[2:] for y in x})}, [r[b] for r in real.values()]))
-    ok = [b for b in BANDS if not bad[b] and all(r[b] < B.MIN_NOTES for r in real.values())]
-    print("widest band that refuses all: %s" % (max(ok) if ok else "none"))
+            real.append(c[keep])
+    for s in SHARES:
+        n = [B.distinct_notes(g, s) for g in x]
+        r = [B.distinct_notes(g, s) for g in real]
+        print("  held for %2.0f%% of the time: lets %d through, most notes counted %d; real held Sa: %s notes" % (100 * s, sum(k >= B.MIN_NOTES for k in n), max(n), r))
+        if max(n + r) < B.MIN_NOTES:
+            y = [B.distinct_notes(g, s) for g in imitated(1)]
+            return print("smallest share that refuses all: %.0f%%; drawn anew, %d of %d pass" % (100 * s, sum(k >= B.MIN_NOTES for k in y), len(y)))
+    print("no share up to 20% refuses all")
 
 
 def same():

@@ -36,7 +36,7 @@ MIN_FRAMES, MIN_GATING = 200, 0.05          # the limits build_dataset_v140.py u
 # notes, which the scoring would name.  Passing it does not show that the input is a raga: glides and random notes pass.
 MIN_NOTES = 3
 # What counts as a held note: rule and its reasons in docs/research/TONIC/BETA.md, last section.  Used by this check only, never by the scoring.
-NOTE_FRAMES, NOTE_BAND, NOTE_APART = S72.MIN_RUN, 10.0, 75.0       # about 0.12 s; cents; cents
+NOTE_FRAMES, NOTE_BAND, NOTE_APART, NOTE_SHARE = S72.MIN_RUN, 50.0, 75.0, 1.0       # about 0.12 s; cents; cents; share of the kept frames (1.0 = not set yet)
 
 
 def sa_to_hz(text):
@@ -110,23 +110,26 @@ def extract(audio_path):
     return f0, voiced
 
 
-def distinct_notes(gated, band=None):
-    """How many different notes are held: stretches of NOTE_FRAMES frames that stay within NOTE_BAND cents, then the most of them that lie at least NOTE_APART
-    cents from each other, octaves ignored.  A note that wavers across the border between two semitones stays one note."""
-    c = np.asarray(gated, dtype=float)
+def distinct_notes(gated, share=None):
+    """How many different notes are held.  Stretches of NOTE_FRAMES frames that stay within NOTE_BAND cents are steady; a note counts if steady stretches around it
+    make up NOTE_SHARE of all kept frames; the answer is the most such notes that lie at least NOTE_APART cents from each other, octaves ignored.
+    A note that wavers across the border between two semitones stays one, and a short slide into a note adds none."""
+    c, share = np.asarray(gated, dtype=float), NOTE_SHARE if share is None else share
     if len(c) < NOTE_FRAMES:
         return 0
     w = np.lib.stride_tricks.sliding_window_view(c, NOTE_FRAMES)
     d = (w - w[:, :1] + 600) % 1200 - 600
-    steady = np.ptp(d, axis=1) <= (NOTE_BAND if band is None else band) + 1e-6
-    notes = np.unique(np.round((w[:, 0] + np.median(d, axis=1))[steady], 3) % 1200)
+    steady = np.ptp(d, axis=1) <= NOTE_BAND + 1e-6
+    notes, n = np.unique(np.round(w[:, 0] + np.median(d, axis=1), 3)[steady] % 1200, return_counts=True)
+    near = np.abs((notes[:, None] - notes[None] + 600) % 1200 - 600) < NOTE_APART / 2
+    notes = notes[near @ n >= share * len(c)]
     most = 0
     for first in notes:
-        rest, n, last = np.sort((notes - first) % 1200), 0, -NOTE_APART
-        for x in rest:
-            if x - last >= NOTE_APART - 1e-6 and (n == 0 or 1200 - x >= NOTE_APART - 1e-6):
-                n, last = n + 1, x
-        most = max(most, n)
+        k, last = 1, 0.0
+        for x in np.sort((notes - first) % 1200):
+            if x - last >= NOTE_APART - 1e-6 and 1200 - x >= NOTE_APART - 1e-6:
+                k, last = k + 1, x
+        most = max(most, k)
     return most
 
 
